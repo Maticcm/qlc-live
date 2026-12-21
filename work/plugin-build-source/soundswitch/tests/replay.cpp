@@ -43,8 +43,9 @@ int main(int argc, char **argv) {
         }
         const auto out=SchoolRig::render(logical,patch);
         if (out.size()!=512 || out.mid(300)!=QByteArray(212,0)) return 8;
-        for (int a:{105,106,107,116,126,127,128,141,142,143,144,145,167,197,233,234,235,265,266,267})
+        for (int a:{105,106,107,116,126,127,128,141,142,143,144,167,197,233,234,235,265,266,267})
             if (out.at(a-1)) return 9;
+        if (out.at(144)!=0 && out.at(144)!=9) return 13;
         int n=0;
         for(int a:{101,115,121,168,198,232,264}) {
             if (uchar(out.at(a-1))>patch.limit) return 10;

@@ -14,7 +14,7 @@
 - Offline native translation covered 10,190 steps in both shows. All seven continuous fixture lanes participated and the two effects remained off. WAV durations were 212427 and 195140 ms. The 15 and 14 contiguous cues ended 13 and 20 ms after the respective audio, within one 40 ms sequence step. No full physical playback of both tracks.
 - Software checks cover the USB protocol, manual cue expiry, gate depths and rates, all loops, stop and blackout. The operator reported emergency shutdown access. No verified physical Wookie emission, release or emergency stop. Keep it inhibited. Pending checks also include long-run stability, controller hardware, room geometry, fine motion, projection identification and final audience levels.
 
-## Superfly and PicoSpot follow-up
+## Earlier strobe measurements before the white-bank timing fix
 
 With the room reported clear, the Micro ran brief 1 Hz checks at 100% strobe depth and reduced conventional intensity. The camera faced the truss at about 30 frames/s. The first test showed the free-running PicoSpot shutters emitting brief pulses. Switching the dimmer and shutter together restored shared dark intervals. The Superfly colored beams responded on the same clock when enabled. The physical white rows lit on channel 145 and extinguished after release.
 
@@ -22,4 +22,16 @@ With Derby 5 off and FX5 deselected, 126 video frames showed both inner spots, b
 
 The Live view was checked using an offscreen Qt render of console state. The live camera and test files stay private.
 
-A further 137-frame check at the same requested rate with all eight lanes selected and the colored derby enabled showed two distinct white intervals and three dimmer dips on the inner heads. The white bank went dark after release. It did not consistently follow the edges of the colored lights even with timing compensation. Exact synchronization of all emitters remains unresolved.
+A further 137-frame check at the same requested rate with all eight lanes selected and the colored derby enabled showed two distinct white intervals and three dimmer dips on the inner heads. The white bank went dark after release. It did not consistently follow the edges of the colored lights even with timing compensation. These results led to the next timing test.
+
+## Superfly white timing retest
+
+The Micro drove the eight conventional fixtures at 100% strobe depth, with reduced colored levels and fixed-intensity white LEDs. The Wookie stayed inhibited. A camera sampled the lenses at approximately 30 fps. A trial switching channel 145 between 0 and 255 gave just two white pulses for four dimmer dips at a requested 1.5 Hz. Values 9 and 189 improved repeated pulses. Keeping 9 as the inactive value while the rig is lit addresses a missed first pulse. This is measured behavior on this unit, not a manufacturer timing guarantee.
+
+| Requested Hz | Camera frames | White pulses | First white pulse | White after release |
+|---|---|---|---|---|
+| 1 | 139 | 3 | Seen | Off |
+| 1.5 | 139 | 4 | Seen | Off |
+| 2 | 141 | 6 | Seen | Off |
+
+The 9/189 profile with one frame of lead passed these short runs. The white bank, PARs and both pairs of heads tracked repeated cycles. Lens transitions sometimes differed by one or two camera frames. The camera cannot measure photometric extinction or certify higher rates. Direct white glare obscures the colored derby while white is on. The white bank uses fixed intensity.

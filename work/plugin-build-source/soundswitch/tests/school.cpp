@@ -15,8 +15,9 @@ int main() {
         src.fill(char(v));
         auto f=render(src,all);
         CHECK(f.size()==512);
+        CHECK(f.at(144)==0 || f.at(144)==9);
         for(int i=1;i<=512;++i)
-            if(!((i>=101&&i<=104)||(i==161||i==163||i==165||i==166||i==168||i==193||i==194||i==195||i==196||i==198)||(i>=111&&i<=115)||(i>=121&&i<=125)||i==141||i==142||i==144||
+            if(!((i>=101&&i<=104)||(i==161||i==163||i==165||i==166||i==168||i==193||i==194||i==195||i==196||i==198)||(i>=111&&i<=115)||(i>=121&&i<=125)||i==141||i==142||i==144||i==145||
                  (i>=225&&i<=228)||i==230||i==231||i==232||(i>=257&&i<=260)||i==262||i==263||i==264))
                 CHECK(!f.at(i-1));
         for(int i:{101,168,198,115,121,141,232,264}) CHECK(uchar(f.at(i-1))<=12);
@@ -29,6 +30,10 @@ int main() {
     CHECK(render(src,all).at(230)==80);
     src[236]=char(255);
     CHECK(render(src,all).at(230)==0);
+    CHECK(render(src,all).at(144)==9);
+    auto noFx=all;
+    noFx.derby=false;
+    CHECK(render(src,noFx).at(144)==0);
     OperatorCue cue;
     OperatorCue::Values values{2,48,0,0,0,64,64};
     std::array<std::uint8_t,512> sample{};
@@ -49,7 +54,7 @@ int main() {
     CHECK(!cue.valid(now));
     ManualGate gate;
     gate.whiteBank=true;
-    for (double hz:{1.,2.5,2.6,6.,12.,15.,20.}) {
+    for (double hz:{1.,1.5,2.,2.5,2.6,6.,12.,15.,20.}) {
         for (int depth:{0,25,50,75,100}) {
             gate.clear();
             for (int tick=0;tick<100;++tick) {
@@ -67,7 +72,7 @@ int main() {
                     CHECK(sample[a-1]==pico);
                     CHECK(sample[a]==(pico==0?10:0));
                 }
-                CHECK(sample[144]==(depth && (tick+10)%period<period/2?180:0));
+                CHECK(sample[144]==(depth ? ((tick+(period>=8?1:0))%period<period/2?189:9) : 0));
                 CHECK(sample[142]==0 && sample[300]==0);
             }
         }
@@ -79,7 +84,7 @@ int main() {
     CHECK(sample[144]==0); // Blackout cannot be relit by the gate.
     sample[167]=100;
     gate.apply(sample,now);
-    CHECK(sample[144]==180 && sample[140]==0);
+    CHECK(sample[144]==189 && sample[140]==0);
     gate.whiteBank=false;
     sample.fill(0);
     sample[167]=100;

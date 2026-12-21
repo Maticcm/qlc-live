@@ -110,6 +110,14 @@ inline QByteArray render(const QByteArray &data,const Patch &p) {
         put(141,level(131)); put(142,nearest(in(132),in(133),in(134),colours));
         put(144,in(135)==140 || in(135)==200 ? in(135) : 64);
     }
+    // Both 0 and 9 are blackout on Superfly XS CH5. On the measured unit
+    // idle 0 can lose the first flash. Keep 9 while conventional lights
+    // are live. True blackout, invalid profiles and disabled FX stay zero.
+    if (p.derby) {
+        for (int a:{101,115,121,141,168,198,232,264}) {
+            if (frame.at(a-1)) { put(145,9); break; }
+        }
+    }
     return frame;
 }
 }

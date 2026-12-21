@@ -26,11 +26,13 @@ struct ManualGate {
     void apply(std::array<std::uint8_t,512> &frame, Clock::time_point now) {
         if (!valid(now)) { clear(); return; }
         constexpr int masters[]={168,232,264,198,121,101,115,141};
-        // The separate Superfly white LEDs lagged by about 260 ms on camera.
-        // Lead the switch by ten writer frames. Never schedule after release.
-        if (whiteBank && (step+10)%period<period/2 &&
+        // The last digit changes response time even in CH5's steady bands.
+        // On this unit 9/189 followed the gate. 0/180 and 0/255 missed
+        // pulses. Lead by one writer tick to match measured lens transitions.
+        const int whitePhase=period>=8 ? (step+1)%period : step;
+        if (whiteBank &&
             std::any_of(frame.begin(),frame.end(),[](auto b){return b!=0;}))
-            frame[144]=180;
+            frame[144]=whitePhase<period/2 ? 189 : 9;
         for (int i=0;i<8;++i) {
             if (!(mask & (1<<i))) continue;
             const int a=masters[i]-1;
