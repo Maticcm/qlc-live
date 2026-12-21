@@ -12,7 +12,28 @@ let timer=setTimeout(()=>{child.kill();process.exit(1)},22000)
 srv.on('connection',w=>{
  const imgs=new Map(),titles=new Map(),alerts=[]
  const send=(event,i)=>w.send(JSON.stringify({event,context:String(i),payload:{settings:{key:i}}}))
- const hit=async(...ix)=>{for(const i of ix){send('keyDown',i);if(i!==298)send('keyUp',i)}await sleep(85);return await post()}
+ let sequence=0
+ const drain=()=>new Promise((resolve,reject)=>{
+  const id=String(++sequence)
+  const ack=data=>{
+   const {event,context}=JSON.parse(data)
+   if(event!=='testDrained'||context!==id)return
+   clearTimeout(deadline)
+   w.off('message',ack)
+   resolve()
+  }
+  const deadline=setTimeout(()=>{
+   w.off('message',ack)
+   reject(Error('XL queue did not drain within 500 ms'))
+  },500)
+  w.on('message',ack)
+  send('testDrain',id)
+ })
+ const hit=async(...ix)=>{
+  for(const i of ix){send('keyDown',i);if(i!==298)send('keyUp',i)}
+  await drain()
+  return post()
+ }
  const verify=(i,code)=>assert(imgs.get(i).endsWith(fs.readFileSync(dir+'images/'+i+'-'+code+'.png').toString('base64')),i+' mode '+code)
  w.on('message',async d=>{
   const {event,context,payload}=JSON.parse(d)
@@ -93,7 +114,7 @@ srv.on('connection',w=>{
    }
    await hit(92,318)
    t=await hit(298);assert.equal(t.loops[0],1)
-   send('keyUp',298);await sleep(85);assert.equal((await post()).loops[0],0)
+   send('keyUp',298);await drain();assert.equal((await post()).loops[0],0)
    await hit(318)
    t=await hit(304);assert.equal(t.loopBank,1)
    t=await hit(316);assert.equal(t.loopRate,3)

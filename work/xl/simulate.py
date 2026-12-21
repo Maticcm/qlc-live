@@ -30,6 +30,18 @@ async def run():
    text=(Path(plugin)/'plugin.mjs').read_text(encoding='utf-8-sig')
    assert 'port:18495' in text
    text=text.replace('port:18495','port:'+str(port)).replace("'./","'../"+plugin+"/")
+   # Only the temporary simulator copy acknowledges a queue barrier.
+   text+='''
+deck.addEventListener('message',({data})=>{
+ const {event,context}=JSON.parse(data)
+ if(event!=='testDrain')return
+ function check(){
+  if(busy||queue.length)return setTimeout(check,2)
+  send('testDrained',context,{})
+ }
+ check()
+})
+'''
    (d/'plugin.mjs').write_text(text)
    (d/'QLC DJ').mkdir()
    (d/'QLC DJ/live-session').write_text(mix.key)
