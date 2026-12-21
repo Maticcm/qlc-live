@@ -433,7 +433,7 @@ bool SoundSwitchDevice::openPort(int port, bool retryInitial)
         m_openPorts[static_cast<std::size_t>(port)] = true;
     }
 
-    if (firstPort && !openTransport() && !retryInitial)
+    if (firstPort && !openTransport() && (!retryInitial || kind() == SoundSwitchProtocol::DeviceKind::Micro))
     {
         std::lock_guard<std::mutex> dataLock(m_dataMutex);
         m_openPorts[static_cast<std::size_t>(port)] = false;
@@ -450,6 +450,17 @@ bool SoundSwitchDevice::openPort(int port, bool retryInitial)
     return true;
 }
 
+bool SoundSwitchDevice::manualCue(int action,const OperatorCue::Values &values)
+{
+    std::lock_guard<std::mutex> lock(m_dataMutex);
+    if (!m_openPorts[0] || m_state.load()!=State::Streaming ||
+        (action!=1 && action!=2)) {
+        m_cue.clear();
+        return false;
+    }
+    return m_cue.update(action==1,values,OperatorCue::Clock::now());
+}
+
 void SoundSwitchDevice::closePort(int port)
 {
     if (port < 0 || port >= outputCount())
@@ -460,6 +471,7 @@ void SoundSwitchDevice::closePort(int port)
     {
         std::lock_guard<std::mutex> dataLock(m_dataMutex);
         m_openPorts[static_cast<std::size_t>(port)] = false;
+        m_cue.clear();
         m_universes[static_cast<std::size_t>(port)].fill(0U);
         lastPort = !anyPortOpenLocked();
     }
@@ -727,6 +739,8 @@ void SoundSwitchDevice::run()
         {
             std::lock_guard<std::mutex> lock(m_dataMutex);
             frames = m_universes;
+            if (m_cue.active && warmupFrames==0 && m_openPorts[0])
+                m_cue.apply(frames[0],OperatorCue::Clock::now());
             openPorts = m_openPorts;
         }
 
@@ -756,6 +770,9 @@ void SoundSwitchDevice::run()
         {
             m_state.store(State::Fault);
             closeTransport(false);
+            // Never replay cached Micro levels after loss. Close and reselect to rearm.
+            if (kind() == SoundSwitchProtocol::DeviceKind::Micro)
+                break;
             continue;
         }
 

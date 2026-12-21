@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>QLC Live</Name>
+    <Version>1</Version>
+    <Author>QLC Live</Author>
+  </Creator>
+  <Manufacturer>Fractal Lights</Manufacturer>
+  <Model>Mini LED Gobo Spot 60W R (school subset)</Model>
+  <Type>Moving Head</Type>
+  <Channel Name="Pan">
+    <Group Byte="0">Pan</Group>
+    <Capability Min="0" Max="255">Pan</Capability>
+  </Channel>
+  <Channel Name="Tilt">
+    <Group Byte="0">Tilt</Group>
+    <Capability Min="0" Max="255">Tilt</Capability>
+  </Channel>
+  <Channel Name="Color">
+    <Group Byte="0">Colour</Group>
+    <Capability Min="0" Max="0">White</Capability>
+    <Capability Min="16" Max="16">Red</Capability>
+    <Capability Min="32" Max="32">Blue</Capability>
+    <Capability Min="48" Max="48">Green</Capability>
+    <Capability Min="64" Max="64">Purple</Capability>
+  </Channel>
+  <Channel Name="Unused 4">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Channel Name="Unused 5">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Channel Name="Dimmer">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">Dimmer</Capability>
+  </Channel>
+  <Channel Name="Unused 7">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Channel Name="Unused 8">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Channel Name="Unused 9">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Channel Name="Unused 10">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Mode Name="School subset">
+    <Channel Number="0">Pan</Channel>
+    <Channel Number="1">Tilt</Channel>
+    <Channel Number="2">Color</Channel>
+    <Channel Number="3">Unused 4</Channel>
+    <Channel Number="4">Unused 5</Channel>
+    <Channel Number="5">Dimmer</Channel>
+    <Channel Number="6">Unused 7</Channel>
+    <Channel Number="7">Unused 8</Channel>
+    <Channel Number="8">Unused 9</Channel>
+    <Channel Number="9">Unused 10</Channel>
+  </Mode>
+</FixtureDefinition>

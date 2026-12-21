@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>QLC Live</Name>
+    <Version>1</Version>
+    <Author>QLC Live</Author>
+  </Creator>
+  <Manufacturer>Cameo</Manufacturer>
+  <Model>Superfly XS (school subset)</Model>
+  <Type>Flower</Type>
+  <Channel Name="Dimmer">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">Dimmer</Capability>
+  </Channel>
+  <Channel Name="Color">
+    <Group Byte="0">Colour</Group>
+    <Capability Min="0" Max="0">Off</Capability>
+    <Capability Min="13" Max="13">Red</Capability>
+    <Capability Min="28" Max="28">Green</Capability>
+    <Capability Min="43" Max="43">Blue</Capability>
+    <Capability Min="58" Max="58">White</Capability>
+    <Capability Min="73" Max="73">Red green</Capability>
+    <Capability Min="88" Max="88">Red blue</Capability>
+    <Capability Min="118" Max="118">Green blue</Capability>
+  </Channel>
+  <Channel Name="Unused 3">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Channel Name="Index and rotation">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="64" Max="64">Static</Capability>
+    <Capability Min="140" Max="140">Slow</Capability>
+    <Capability Min="200" Max="200">Fast</Capability>
+  </Channel>
+  <Channel Name="Unused 5">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="0">Keep zero</Capability>
+  </Channel>
+  <Mode Name="School subset">
+    <Channel Number="0">Dimmer</Channel>
+    <Channel Number="1">Color</Channel>
+    <Channel Number="2">Unused 3</Channel>
+    <Channel Number="3">Index and rotation</Channel>
+    <Channel Number="4">Unused 5</Channel>
+  </Mode>
+</FixtureDefinition>

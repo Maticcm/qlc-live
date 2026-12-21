@@ -59,8 +59,8 @@ function draw(context,v){
   send('setImage',context,{target:0,image:cache.get(id)})
   v.id=id
  }
- if(a.k==='tap'){
-  const title=state?String(state.bpm):''
+ if(['tap','select','smartGate'].includes(a.k)){
+  const title=a.k==='tap'?(state?String(state.bpm):''):a.label
   if(title!==v.title){send('setTitle',context,{target:0,title});v.title=title}
  }
 }

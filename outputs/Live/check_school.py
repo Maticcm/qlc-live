@@ -1,0 +1,66 @@
+"""Run from the installed Live folder or a checkout. Does not open DMX or audio."""
+from pathlib import Path
+import time
+import xml.etree.ElementTree as ET
+import mix
+from autoloops import BOOK
+
+def check():
+    m = mix.Mixer()
+    m.send = lambda *args: None
+    m.act('group', 2)
+    assert m.s['mask'] == 112
+    m.act('gate', 2)
+    assert not m.s['strobing']
+    m.act('outputRoute', 'Micro')
+    m.act('derby', 1)
+    m.armed = 1
+    m.v[10] = 255
+    t = time.perf_counter()
+    m.linkTime = t
+    m.act('smartGate', ['ui', 1])
+    assert m.s['strobing']
+    m.act('smartGate', ['ui', -1])
+    assert not m.s['strobing']
+    m.act('smartGate', ['ui', 1])
+    m.act('smartGate', ['ui', 0])
+    assert m.s['locked']
+    m.act('black')
+    assert not m.s['strobing']
+    m.act('derby', 1)
+    assert len(BOOK) == 24
+    for k, score in enumerate(BOOK):
+        m.s['mask'] = 255
+        m.auto.clear(255)
+        m.auto.command('loop', [k, str(k)], m.beat, t)
+        for step in range(120):
+            t += .04
+            frame = m.frame(t)
+            assert all(0 <= v <= 255 for v in frame.values())
+            assert not any(frame.get(c) for c in range(301, 310))
+        assert k in m.s['loops'], score[0]
+    m.act('stop')
+    assert not m.s['derby']
+    m.act('bpm', 127)
+    m.act('qlcBpm', 132)
+    assert m.s['bpm'] == 127
+    m.act('follow', 1)
+    assert m.s['bpm'] == 132
+    assert abs(mix.tempo([0, .5, 1, 1.5], 155) - 120) < .1
+    m.act('sync')
+    assert m.beat == 0
+    root = ET.parse(Path(__file__).with_name('Live.qxw'))
+    assert {61, 161} <= {int(s.get('ID')) for s in root.findall('.//{*}Function[@Type="Show"]')}
+    steps = root.findall('.//{*}Function[@Type="Sequence"]/{*}Step')
+    assert steps
+    for step in steps:
+        fields = step.text.split(':')
+        for fixture, data in zip(fields[::2], fields[1::2]):
+            pairs = list(map(int, data.split(',')))
+            assert len(pairs) % 2 == 0 and all(0 <= v <= 255 for v in pairs[1::2])
+            if fixture == '204':
+                assert all(i < 4 for i in pairs[::2]), "FX arm bus collision"
+    print(f"24 loops, controls, tempo and {len(steps)} sequence steps passed")
+
+if __name__ == '__main__':
+    check()

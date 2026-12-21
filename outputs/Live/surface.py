@@ -22,7 +22,7 @@ FADERS = (
 )
 LOOKS = ['Air','Vocal','Break','Build','Drop','Peak','Cinema','Techno','House','Fest','Min','Outro']
 LABELS = (
-    ['Spot L','Spot iL','Spot iR','Spot R','PAR L','PAR iL','PAR iR','PAR R'],
+    ['Gobo L','Pico L','Pico R','Gobo R','12x3W','18x1W','PARty','SuperFX'],
     ['Select','Spots','PARs','Accent','Pulse','Stb Dpt','FX Rate','ColFade'],
     ['Red','Green','Blue','Spots','PARs','Motion','Rhythm','Color'],
     [LOOKS[i] for i in slots],
@@ -238,7 +238,7 @@ class Surface(legacy.XTouch):
         elif n==69: act('aim',8)
         elif 70<=n<=73: act('look',n-62)
         elif n in (75,76): act('shorten',1 if n==75 else -1)
-        elif n in (79,80): act('gate',n-78)
+        elif n in (79,80): act('strobeOff',0)
         elif n==90: act('flash',[9,1])
         elif n in (84,85): act('show',61 if n==84 else 161)
         elif 96<=n<=99: act('nudge',[[0,1],[0,-1],[-1,0],[1,0]][n-96])

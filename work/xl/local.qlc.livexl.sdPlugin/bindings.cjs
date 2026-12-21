@@ -1,5 +1,5 @@
 // Both the packager and plugin use this mapping. Every decision is made from the console snapshot.
-const masks=[255,15,240,102,153,51,204,0,85,170]
+const masks=[255,15,112,6,9,51,76,0,85,170]
 const spots=new Set(['motion','aim','zone','size','toggle'])
 const needTarget=new Set(['color','pair','cycle','motion','aim','zone','size','toggle','beat','clear','flash','mute','pulseTap','look'])
 function targets(s,a){
@@ -14,7 +14,7 @@ function status(s,a){
  if(k==='motion'&&x>=10&&!('transition' in s.lanes[0]))return 'dim'
  if(!L.length&&(needTarget.has(k)||(k==='speed'&&x!=='rate')||(k==='step'&&a.field!=='rate')))return 'dim'
  switch(k){
- case 'smartGate':return s.locked?'locked':s.strobing?1:s.live&&s.mask&&!s.black&&s.preview?0:'dim'
+ case 'smartGate':return 'dim'
  case 'follow':return s.qlcBpm?+s.follow:'dim'
  case 'loop':return !s.live||!s.mask?'dim':s.queued.includes(x)?'pending':+s.loops.includes(x)
  case 'loopBank':return 1

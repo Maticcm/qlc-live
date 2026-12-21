@@ -27,14 +27,14 @@ function pad(i){return {label:loops[i],icon:icons[i],k:'loop',x:i,tone:[mint,vio
 start()
 key('AutoLoops','infinity','page',9,ice)
 row.push(pad(0),pad(9),pad(11))
-key('Hit','sun','flash',[9,1],gold);key('Strobe','zap','smartGate',['xl',1],red)
+key('Hit','sun','flash',[9,1],gold);key('Disabled','zap','smartGate',['xl',1],red)
 key('Clear FX','eraser','clear',0,red);key('End roll','octagon','endPulse',0,red)
 key('Presets','layers','page',8,mint)
 list('look','Vocal Break Build','mic-vocal eclipse trending-up',[1,2,3]);roll()
 foot();speed('rate');key('Tempo','gauge','page',7,gold);end()
 start()
 for(let j=0;j<2;j++){
- for(let i=0;i<4;i++)key((j?'PAR ':'Spot ')+(i+1),j?'sun':'lamp-ceiling','select',4*j+i,j?gold:ice)
+ for(let i=0;i<4;i++)key(['Gobo L','Pico L','Pico R','Gobo R','12x3','18x1','PARty','Superfly'][4*j+i],j?'sun':'lamp-ceiling','select',4*j+i,j?gold:ice)
  list('group',j?'PARs Inner Outer None':'Spots Left Right All',j?'sun fold-horizontal unfold-horizontal circle-slash':'lamp-ceiling align-start-vertical align-end-vertical grid-2x2',j?[2,3,4,7]:[1,5,6,0])
 }
 foot();list('group','Odd Even Invert','columns-3 columns-4 flip-horizontal',[8,9,10]);key('Mute','volume-x','mute',0,red);end()

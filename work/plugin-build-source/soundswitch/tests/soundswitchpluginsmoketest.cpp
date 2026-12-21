@@ -12,6 +12,7 @@
 */
 
 #include <iostream>
+#include <QThread>
 
 #include "qlcioplugin.h"
 
@@ -66,8 +67,9 @@ int main(int argc, char *argv[])
         return 5;
     }
 
-    const qsizetype microIndex = names.indexOf(
+    qsizetype microIndex = names.indexOf(
         QStringLiteral("SoundSwitch Micro — DMX"));
+    if (microIndex < 0) microIndex = names.indexOf(QStringLiteral("SoundSwitch Micro V2 — DMX"));
     const qsizetype controlOneIndex = names.indexOf(
         QStringLiteral("SoundSwitch Control One — DMX 1"));
     const qsizetype controlOneSecondIndex = names.indexOf(
@@ -260,6 +262,7 @@ int main(int argc, char *argv[])
             static_cast<quint32>(primaryIndex), 0U);
         std::cout << "Open result: " << (opened ? "OPEN" : "BUSY/FAILED")
                   << '\n';
+        if (opened) QThread::msleep(4000);
         std::cout << "Status: "
                   << plugin->outputInfo(static_cast<quint32>(primaryIndex))
                          .toStdString()

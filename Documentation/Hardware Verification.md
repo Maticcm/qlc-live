@@ -1,0 +1,11 @@
+# Commissioning record
+
+**Limited commissioning only.** The event is not signed off. A camera on the dance floor facing the bar confirmed light at the fixtures. It cannot certify beam landing points, illuminance, flicker or laser safety.
+
+- The existing Micro V2 reported WinUSB, code 0. No driver change. Windows reported IsSigned false for the vendor device package. No signature policy changes. The pinned ZIP and pre-update DLL matched. A descriptor read found configuration 1, interface 0, bulk OUT 0x01 at 64 bytes.
+- The V2 smoke check recorded 132 accepted writes in four seconds, including startup traffic, with zero failed writes. This is not a calibrated DMX refresh measurement. The writer targets 25 ms per frame. The rig stayed connected at the operator's direction. The Wookie was reported unplugged during initial checks.
+- Camera checks confirmed individual PAR RGB, dedicated white on both RGBW units, Superfly red and blue, independent pan/tilt and light on both pairs, outer wheel positions and aggregate blackout. Group test showed red spots with blue PARs, an indexed red Superfly accent and then blue spots with red PARs.
+- Console startup was checked on local Art-Net. Live Micro routing was subsequently observed, then blackout and Stop All. The LED renderer launched on Intel UHD, 1920×1080 at 144 Hz reported, with the wall ready. No separate program display verified.
+- Offline tests cover 24 loops, software strobe press/release and lock/blackout, native protocols and allowlist, local operator cue expiry, manual tempo and follow and 10,190 sequence steps in Live.qxw. Both shows retain their original sequences and audio timing. The FX arm is absent from recorded steps. Full music playback, live transitions and tracking across DJ apps remain unverified.
+- Synthetic detector inputs 100, 128, 155 and 174 BPM returned 100, 128, 154.9 and 173.9. The selected endpoint is Realtek WASAPI loopback. A silent endpoint retains the last tempo.
+- Still pending: physical controller feedback, disconnect/reconnect under isolation, long-run stability, full room geometry, fine motion, projection pattern identification, final levels, separate wall display and supervised Wookie emission and shutdown tests. No physical strobe test.

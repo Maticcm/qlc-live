@@ -18,6 +18,7 @@
 */
 
 #include "soundswitchplugin.h"
+#include "schoolrig.h"
 
 #include "soundswitchdevice.h"
 #include "soundswitchmidiinput.h"
@@ -188,6 +189,31 @@ QStringList SoundSwitchPlugin::outputs()
 
 // Read only this native scanner's cached bindings. Polling every QLC+ driver
 // from the VC would block the GUI thread during fader and XY gestures.
+bool SoundSwitchPlugin::localCue(int action, const QVariantList &settings)
+{
+    if (!m_liveDesk) return false;
+    QMutexLocker lock(&m_mutex);
+    OperatorCue::Values values{};
+    SoundSwitchDevice *selected=nullptr;
+    int count=0;
+    for (const auto &binding:m_bindings) {
+        auto *device=binding.device;
+        if (!device || device->kind()!=SoundSwitchProtocol::DeviceKind::Micro) continue;
+        if (!action) device->manualCue(0,values);
+        if (m_presentDeviceUids.contains(device->uid()) && device->hasOpenPorts()) {
+            selected=device;
+            ++count;
+        }
+    }
+    if (!action || count!=1 || settings.size()!=7) return false;
+    for (int i=0;i<7;++i) {
+        bool ok=false;
+        values[i]=settings.at(i).toInt(&ok);
+        if (!ok) return selected->manualCue(0,values);
+    }
+    return selected->manualCue(action,values);
+}
+
 QVariantList SoundSwitchPlugin::microPorts() const
 {
     QMutexLocker lock(&m_mutex);
@@ -263,18 +289,8 @@ void SoundSwitchPlugin::writeUniverse(quint32 universe, quint32 output,
 
     if (m_liveDesk && binding.device->kind() == SoundSwitchProtocol::DeviceKind::Micro)
     {
-        // Live.qxw has four 10-channel PARs and four 28-channel spots.
-        // Never send the virtual laser, Capture proxies or unused addresses.
-        QByteArray rig(512, 0);
-        if (universe == 0)
-        {
-            for (int first : {100, 160, 192, 224, 256})
-            {
-                const int end = first + (first == 100 ? 40 : 28);
-                if (data.size() >= end)
-                    std::copy(data.constData() + first, data.constData() + end, rig.data() + first);
-            }
-        }
+        static const auto patch = SchoolRig::Patch::load();
+        const auto rig = universe == 0 ? SchoolRig::render(data, patch) : QByteArray(512, 0);
         binding.device->outputDmx(binding.port, rig);
         return;
     }

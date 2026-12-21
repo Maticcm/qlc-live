@@ -1,0 +1,36 @@
+{
+  "profile": "school-v1",
+  "limit": 20,
+  "A121-8": true,
+  "A101-7": true,
+  "d111-6": true,
+  "A225-11": true,
+  "A257-11": true,
+  "A141-5": true,
+  "A161-12": true,
+  "A193-basic": true,
+  "F1": {
+    "pan": 32,
+    "tilt": 48,
+    "panSpan": 16,
+    "tiltSpan": 22
+  },
+  "P4": {
+    "pan": 128,
+    "tilt": 120,
+    "panSpan": 18,
+    "tiltSpan": 24
+  },
+  "P7": {
+    "pan": 128,
+    "tilt": 120,
+    "panSpan": 18,
+    "tiltSpan": 24
+  },
+  "F9": {
+    "pan": 32,
+    "tilt": 48,
+    "panSpan": 16,
+    "tiltSpan": 22
+  }
+}

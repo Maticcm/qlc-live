@@ -44,7 +44,7 @@ class Mixer:
   import xml.etree.ElementTree as ET
   outputs=list(ET.parse(P/'Live.qxw').iter('{http://www.qlcplus.org/Workspace}Output'))
   self.preview=len(outputs)==1 and outputs[0].get('Plugin')=='ArtNet' and outputs[0].find('{http://www.qlcplus.org/Workspace}PluginParameters').get('outputIP')=='127.0.0.1'
-  self.s.update(riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
+  self.s.update(derby=False,derbyIndex=64,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
   self.gatePhase=0.;self.linkTime=0.;self.smart=None
   laser.init(self.s);self.laserClock=0.;self.laserCut=-1
   self.s.update(activeMotion=[0]*4,activeAim=[0]*4)
@@ -161,6 +161,7 @@ class Mixer:
  def selected(self):
   return [i for i in range(8) if self.s['mask']>>i&1]
  def act(self,k,x=0):
+  if k=='smartGate' and x[0]!='ui':return
   if k=='wall':
    self.wall.change(*x,self.beat,self.s['bpm'])
    if x[0]=='overall':self.applyMaster()
@@ -174,7 +175,13 @@ class Mixer:
   if k in ('drop','pulseTap','shorten','loop','black','gate','sync','flash','beat','motion','look','show','stop','freeze'):
    self.wall.stamp(k,x)
    if k=='black' and not v[14]:self.wall.cut=t+.12
+  if k=='derbyIndex':
+   self.s['derbyIndex']=clamp(int(x),6,255);return
+  if k=='derby':
+   self.s['derby']=bool(x) and self.s['outputRoute']=='Micro';return
+  if k in ('stop','black','reset','outputRoute','show'):self.s['derby']=False
   if k=='outputRoute':
+   self.endGate()
    s['outputRoute']=x
    if x!='Art-Net':laser.cut(self)
    return
@@ -633,6 +640,13 @@ class Mixer:
    self.sentLevels[i]=dim
    values=([dim,pan//256,pan%256,tilt//256,tilt%256,round(2.55*l['edge']),round(2.55*l['zoom']),0,255-r,255-blue,255-g,0,[0,16,35,54,73,91][l['gobo']]]+[0]*8+[255,0] if i<4 else [dim,r,g,blue])
    for offset,x in enumerate(values):out[base+offset]=x
+  # The fourth legacy PAR bus is an explicit Superfly accent on USB.
+  out[135]=out[136]=0
+  if s['outputRoute']=='Micro':
+   # Gate the effect to phrase starts in AutoLoops. Manual FX remain independent.
+   if not s['derby'] or (s['loops'][7]>=0 and self.auto.clock%8>=1):out[131]=0
+   out[135]=s.get('derbyIndex',64) if s.get('derby') else 0
+   out[136]=255 if s.get('derby') else 0
   laser.render(self,now,out)
   self.directAim=self.directLevel=self.directColor=0
   return out

@@ -28,6 +28,7 @@
 #include <QThread>
 
 #include <array>
+#include "operatorcue.h"
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -63,6 +64,7 @@ public:
     void updateIdentity(const SoundSwitchDeviceIdentity &identity);
     bool openPort(int port, bool retryInitial = false);
     QString outputState() const { return stateName(m_state.load()); }
+    bool manualCue(int action,const OperatorCue::Values &values);
     void closePort(int port);
     bool hasOpenPorts() const;
     void outputDmx(int port, const QByteArray &data);
@@ -93,6 +95,7 @@ private:
     static QString stateName(State state);
 
 private:
+    OperatorCue m_cue;
     mutable std::mutex m_dataMutex;
     mutable std::mutex m_lifecycleMutex;
     SoundSwitchDeviceIdentity m_identity;

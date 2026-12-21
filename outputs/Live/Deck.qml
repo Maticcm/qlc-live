@@ -7,6 +7,7 @@ Rectangle {
   id:route
   manager:typeof ioManager!=="undefined"?ioManager:null
   online:deck.online
+  onStatusChanged:if(online&&usb&&(status==="Fault"||status==="Disconnected"))cmd("strobeOff",0)
   onActiveChanged:if(online&&active!==s.outputRoute)cmd("outputRoute",active)
  }
 
@@ -63,6 +64,8 @@ Rectangle {
   property var loopBank
   property var resume
   property var direct
+  property var derby
+  property var derbyIndex
   property var outputRoute
   property var preview
   property var held
@@ -366,7 +369,7 @@ Rectangle {
  }
  property bool laserEditor:false
  readonly property bool laserReady:!route.usb&&online&&!!s.preview&&!!s.live&&!s.show&&!s.black&&s.gm>0
- readonly property string laserStatus:route.usb?"Art-Net only":!s.preview?"Preview unavailable":s.show?"Timecode":s.black?"Blackout":!s.live?"Go live first":!s.gm?"Master at zero":s.laserMode===0?"Off":s.laserLevel===0?"Level at zero":s.laserMode===1&&s.laserSource<0?"Waiting":!s.laserOn?"Rest":s.laserNames&&s.laserCue>=0?s.laserNames[s.laserCue]:"Ready"
+ readonly property string laserStatus:route.usb?(operatorPanel.sending?"DMX cue":operatorPanel.armed?"Armed":"Disarmed"):!s.preview?"Preview unavailable":s.show?"Timecode":s.black?"Blackout":!s.live?"Go live first":!s.gm?"Master at zero":s.laserMode===0?"Off":s.laserLevel===0?"Level at zero":s.laserMode===1&&s.laserSource<0?"Waiting":!s.laserOn?"Rest":s.laserNames&&s.laserCue>=0?s.laserNames[s.laserCue]:"Ready"
  readonly property var pageNames:["Live","Fixtures","Colors","Positions","Movement","Rhythm","Shows","Tempo","Presets","AutoLoops","Visuals"]
  readonly property var pageIcons:["layout-dashboard","sliders-vertical","palette","crosshair","orbit","audio-lines","clapperboard","gauge","layers","infinity","scan-line"]
  readonly property var lookNames:["Atmosphere","Vocal","Breakdown","Build","Drop","Peak","Cinema","Techno","House","Festival","Minimal","Outro"]
@@ -379,7 +382,7 @@ Rectangle {
  readonly property color keyBg:"#34373b"
  readonly property color paper:"#ebedef"
  readonly property string mono:"Consolas"
- function lamp(i){return (i<4?"S":"P")+"0"+(1+i%4)}
+ function lamp(i){return ["F1","P4","P7","F9","12x3","18x1","PAR8","FX5"][i]}
  function hue(i){return s.outputRGB?"#"+s.outputRGB[i]:s.lanes?"#"+s.lanes[i].a:"#999999"}
  function running(i){return !!s.loops&&s.loops[i]>=0}
  function unique(a){return a.filter((v,i)=>a.indexOf(v)===i)}
@@ -592,11 +595,11 @@ Rectangle {
    }
    Row{x:12;y:374;spacing:3
     Repeater{model:["All","Spots","PARs","None"]
-     Btn{width:69;height:36;label:modelData;fs:14;on:s.mask===[255,15,240,0][index];onGo:cmd("group",[0,1,2,7][index])}
+     Btn{width:69;height:36;label:modelData;fs:14;on:s.mask===[255,15,112,0][index];onGo:cmd("group",[0,1,2,7][index])}
     }
    }
    Repeater{model:["Left","Right","Inner","Outer","Odd","Even","Invert"]
-    Btn{x:12+72*(index%4);y:413+39*Math.floor(index/4);width:index===6?141:69;height:36;fs:14;label:modelData;on:s.mask===[51,204,102,153,85,170,-1][index];onGo:cmd("group",[5,6,3,4,8,9,10][index])}}
+    Btn{x:12+72*(index%4);y:413+39*Math.floor(index/4);width:index===6?141:69;height:36;fs:14;label:modelData;on:s.mask===[51,76,6,9,85,170,-1][index];onGo:cmd("group",[5,6,3,4,8,9,10][index])}}
    Rail{x:16;y:496;width:277;enabled:sel.length>0;label:!sel.length?"Select fixtures":same("level",val("level"))?"Intensity":"Intensity   ·   mixed";value:val("level");onEdit:v=>cmd("level",v)}
    Btn{x:12;y:542;width:92;height:37;label:"Mute";enabled:sel.length>0;on:!!s.mask&&(s.mute&s.mask)===s.mask;accent:"#ee8063";onGo:cmd("mute")}
 Btn{x:108;y:542;width:92;height:37;label:"Solo";hold:true;enabled:sel.length>0;on:!!s.solo;onGo:cmd("solo",1);onUp:cmd("solo",0)}
@@ -775,7 +778,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      Cap{x:438;y:379;text:"COLOR SPEED"}
      Choices{x:438;y:410;field:"crate";items:["Link","¼","½","1","2","4","8"];span:346;tall:43;enabled:sel.length>0}
      Btn{x:438;y:479;width:166;label:"Spots";on:s.mask===15;onGo:cmd("group",1)}
-     Btn{x:610;y:479;width:174;label:"PARs";on:s.mask===240;onGo:cmd("group",2)}
+     Btn{x:610;y:479;width:174;label:"PARs";on:s.mask===112;onGo:cmd("group",2)}
     }
     Item{visible:screen===4;anchors.fill:parent
      Cap{y:21;text:"MOTION PATH"}
@@ -852,11 +855,11 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        }}
      }
      Line{y:458;width:788}
-     Cap{y:485;text:"STROBE"}
-     Num{x:106;y:484;text:s.strobing?(s.locked?"Locked":"Held"):"Off";color:s.strobing?rose:dim}
-     Btn{x:233;y:471;width:170;height:52;label:"Hold strobe";hold:true;enabled:!!s.preview&&!s.show&&!s.black&&!s.locked&&!!(s.live&&sel.length>0||s.wallReady);on:!!s.strobing&&!s.locked;accent:rose;onGo:cmd("gate",1);onUp:cmd("gate",0)}
-     Btn{x:409;y:471;width:170;height:52;label:s.locked?"Unlock":"Lock";enabled:!!s.locked||!!(s.preview&&!s.black&&!s.show&&(s.live&&sel.length>0||s.wallReady));on:!!s.locked;accent:rose;onGo:cmd("gate",2)}
-     Btn{x:585;y:471;width:200;height:52;label:"End strobe";enabled:!!s.strobing;fg:rose;onGo:cmd("strobeOff")}
+     Cap{y:485;text:"SUPERFLY XS"}
+     Btn{x:160;y:471;width:145;height:52;label:s.derby?"Disarm FX":"Arm FX";enabled:route.usb&&!s.show&&!s.black;on:!!s.derby;onGo:cmd("derby",!s.derby)}
+     Repeater{model:["Static","Slow","Fast"]
+      Btn{x:310+index*120;y:471;width:115;height:52;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
+     Btn{x:670;y:471;width:115;height:52;label:"FX only";on:s.mask===128;onGo:{cmd("group",7);cmd("select",7)}}
     }
     Item{visible:screen===3;anchors.fill:parent
      Choices{x:0;y:9;span:786;items:forms;field:"aim";enabled:heads.length>0}
@@ -914,9 +917,9 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
     }
     Txt{x:422;y:111;font.family:"Consolas";font.pixelSize:18;color:mint;text:heads.length?"PAN "+pad.pan.toFixed(1)+"°    TILT "+pad.tilt.toFixed(1)+"°":"—"}
     Repeater{model:["spread","slew","zoom","edge"]
-     Rail{x:426;y:149+53*index;width:332;enabled:heads.length>0;label:["Fan  /  cross","Move speed","Zoom","Edge focus"][index];limit:index===0?70:100;zero:index===0?35:0;suffix:index===0?"°":"%";value:(index===0&&s.loops&&s.loops[firstSpot]>=0&&s.loopAim?(s.loopAim[firstSpot].spread||0):val(modelData))+zero;onEdit:v=>cmd(modelData,v-zero)}}
+     Rail{x:426;y:149+53*index;width:332;enabled:heads.length>0&&(!route.usb||index<2);label:["Fan  /  cross","Move speed","Zoom","Edge focus"][index];limit:index===0?70:100;zero:index===0?35:0;suffix:index===0?"°":"%";value:(index===0&&s.loops&&s.loops[firstSpot]>=0&&s.loopAim?(s.loopAim[firstSpot].spread||0):val(modelData))+zero;onEdit:v=>cmd(modelData,v-zero)}}
     Cap{x:421;y:366;text:"GOBO    /    WHEEL 1"}
-    Choices{x:419;y:405;field:"gobo";span:349;items:["Open","Ray","Sky","Tribal","Rock","Ice"];enabled:heads.length>0}
+    Choices{x:419;y:405;field:"gobo";span:349;items:["Open","Ray","Sky","Tribal","Rock","Ice"];enabled:heads.length>0&&!route.usb}
     Cap{x:18;y:467;text:"POSITION MEMORY"}
     Btn{x:18;y:491;width:113;height:42;label:writePos?"Pick slot":"Store";on:writePos;onGo:writePos=!writePos}
     Repeater{model:6
@@ -1013,6 +1016,80 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    }
    Rectangle{anchors.fill:parent;color:surface;visible:laserEditor
     MouseArea{anchors.fill:parent}
+    Rectangle {
+     id:operatorPanel
+     anchors.fill:parent
+     visible:route.usb
+     color:surface
+     z:10
+     property bool armed:false
+     property bool sending:false
+     property var values:[]
+     readonly property bool ready:visible && deck.online && !!s.live && !s.black && !s.show &&
+         !s.strobing && s.gm>0 && route.status==="Streaming" && !route.pending &&
+         Qt.application.state===Qt.ApplicationActive && !!route.hardware && !visuals && !outputMenu
+     function disarm(){
+      if(sending && route.hardware)route.hardware.localCue(0,[])
+      sending=false
+      armed=false
+     }
+     function settings(){
+      let v=[]
+      for(let i=0;i<7;i++){
+       let field=parameters.itemAt(i).entry
+       if(!field.acceptableInput)return []
+       v.push(Number(field.text))
+      }
+      return v
+     }
+     onReadyChanged:if(!ready)disarm()
+     onVisibleChanged:if(!visible)disarm()
+     Component.onDestruction:disarm()
+     Bar{title:"Wookie 200R   /   d301   /   9 CH"}
+     Btn{x:711;y:5;width:106;height:33;label:"Back";onGo:{operatorPanel.disarm();laserEditor=false}}
+     Txt{x:24;y:68;width:765;height:75;wrapMode:Text.WordWrap;font.pixelSize:19;color:paper
+      text:"Qualified operator only. Confirm the beam stop, exclusion zone and emergency interlock. Use only a verified cue. No audience scanning. DMX does not control laser power."}
+     Row{x:24;y:165;spacing:9
+      Repeater{id:parameters;model:["Pattern","Size","Roll X","Roll Y","Roll Z","X","Y"]
+       Item{width:102;height:92
+        property alias entry:input
+        Cap{text:modelData}
+        Rectangle{y:28;width:102;height:52;color:field;border.color:input.activeFocus?mint:rule
+         TextInput{id:input;anchors.fill:parent;horizontalAlignment:TextInput.AlignHCenter;verticalAlignment:TextInput.AlignVCenter
+          color:paper;font.pixelSize:22;readOnly:operatorPanel.armed;selectByMouse:true
+          validator:IntValidator{bottom:index<2?1:0;top:index===0?13:127}
+         }
+        }
+       }
+      }
+     }
+     Txt{x:24;y:258;width:770;height:55;wrapMode:Text.WordWrap;color:dim;font.pixelSize:16
+      text:"Pattern 1–13   ·   Size 1–127   ·   Rotation and position 0–127. All fields required. The visualizer's seven virtual beams are separate."}
+     Btn{x:24;y:332;width:295;height:78;label:operatorPanel.armed?"Disarm":"Verify and arm";enabled:operatorPanel.ready
+      onGo:{
+       if(operatorPanel.armed){operatorPanel.disarm();return}
+       operatorPanel.values=operatorPanel.settings()
+       operatorPanel.armed=operatorPanel.values.length===7
+      }}
+     Rectangle{x:337;y:332;width:455;height:78;color:operatorPanel.sending?rose:operatorPanel.armed?gold:field
+      Txt{anchors.centerIn:parent;color:operatorPanel.armed?ink:dim;text:operatorPanel.sending?"DMX CUE ACTIVE   /   RELEASE TO STOP":"Hold for supervised test   ·   2 s max"}
+      MouseArea{id:deadman;anchors.fill:parent;enabled:operatorPanel.ready&&operatorPanel.armed
+       onPressed:{
+        operatorPanel.sending=route.hardware.localCue(1,operatorPanel.values)
+        if(!operatorPanel.sending)operatorPanel.disarm()
+       }
+       onReleased:operatorPanel.disarm()
+       onCanceled:operatorPanel.disarm()
+       onExited:if(pressed)operatorPanel.disarm()
+      }
+     }
+     Timer{running:operatorPanel.sending;repeat:true;interval:50
+      onTriggered:if(!operatorPanel.ready||!deadman.pressed||!route.hardware.localCue(2,operatorPanel.values))operatorPanel.disarm()}
+     Timer{running:operatorPanel.armed;interval:10000;onTriggered:operatorPanel.disarm()}
+     Txt{x:24;y:445;width:762;height:65;wrapMode:Text.WordWrap;font.pixelSize:17;color:operatorPanel.sending?rose:dim
+      text:!operatorPanel.ready?"Requires Live, streaming Micro, positive master, no blackout, no show and no strobe.":operatorPanel.armed?"Armed for one hold. Release and use the physical interlock to stop.":"Disarmed. Enter all seven operator-approved parameters before arming."}
+    }
+
     Bar{title:"Wookie 200 R   /   Laser FX"}
     Num{x:324;y:12;color:dim;text:"CAPTURE PREVIEW   ·   RED";font.pixelSize:14}
     Btn{x:711;y:5;width:106;height:33;label:"Back";onGo:laserEditor=false}
@@ -1199,14 +1276,14 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    Btn{x:16;y:47;width:183;height:46;label:"Art-Net";on:route.active==="Art-Net";accent:lilac
     enabled:!route.pending&&(on||route.available("Art-Net"));onGo:if(!on)route.selectOutput("Art-Net")}
    Btn{x:206;y:47;width:224;height:46;label:"SoundSwitch Micro";on:route.usb;accent:gold
-    enabled:!route.pending&&(on||route.available("Micro"));onGo:if(!on)route.selectOutput("Micro")}
+    enabled:!route.pending&&(on||!!(s.black&&!s.show&&!s.live&&route.available("Micro")));onGo:if(!on)route.selectOutput("Micro")}
    Txt{x:17;y:100;text:"127.0.0.1    /    Port 0";font.pixelSize:14;color:dim}
    Txt{x:207;y:100;text:"USB    /    "+route.status;font.pixelSize:14;color:route.ready||route.status==="Streaming"?mint:route.usb?rose:dim}
    Line{x:16;y:130;width:414;height:1}
    Txt{x:16;y:140;width:414;height:54;wrapMode:Text.WordWrap;font.pixelSize:15;color:route.error?rose:dim
     text:route.error||(!route.active?"Check the Universe 1 patch in QLC+.":route.usb?
-     route.status==="Streaming"?"Physical DMX selected. Four spots and four PARs only. Laser simulation is excluded.":"Waiting for the selected Micro. Output resumes on reconnect. Choose Art-Net to cancel.":
-     route.ready?"Selecting Micro sends current levels to the rig. Check the fixture modes and addresses first.":
+     route.status==="Streaming"?"USB writer active. Check the rig visually. Wookie is manual only. Check the interlock.":"If USB fails, return to Art-Net, clear levels and reselect Micro.":
+     route.ready?"Press Stop All and engage blackout before selecting Micro. Check the physical patch.":
      route.status==="Multiple devices"?"Connect only the Micro you want to use.":route.status==="Plugin missing"?"SoundSwitch Hardware is unavailable. Check the installation.":"Plug in a SoundSwitch Micro. It appears automatically. Art-Net stays active until you switch.")
    }
   }

@@ -44,6 +44,7 @@ public:
 
     void init() override;
     Q_INVOKABLE QVariantList microPorts() const;
+    Q_INVOKABLE bool localCue(int action, const QVariantList &settings);
     QString name() const override;
     int capabilities() const override;
     QString pluginInfo() const override;
