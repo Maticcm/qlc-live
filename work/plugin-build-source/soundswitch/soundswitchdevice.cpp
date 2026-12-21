@@ -31,6 +31,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <thread>
 #include <cstring>
 #include <vector>
 
@@ -450,11 +451,19 @@ bool SoundSwitchDevice::openPort(int port, bool retryInitial)
     return true;
 }
 
+void SoundSwitchDevice::manualGate(int mask, double hz, int depth)
+{
+    std::lock_guard<std::mutex> lock(m_dataMutex);
+    if (!m_openPorts[0] || m_state.load()!=State::Streaming) mask=0;
+    if (mask) m_cue.clear();
+    m_gate.update(mask,hz,depth,ManualGate::Clock::now());
+}
+
 bool SoundSwitchDevice::manualCue(int action,const OperatorCue::Values &values)
 {
     std::lock_guard<std::mutex> lock(m_dataMutex);
     if (!m_openPorts[0] || m_state.load()!=State::Streaming ||
-        (action!=1 && action!=2)) {
+        m_gate.valid(ManualGate::Clock::now()) || (action!=1 && action!=2)) {
         m_cue.clear();
         return false;
     }
@@ -472,6 +481,7 @@ void SoundSwitchDevice::closePort(int port)
         std::lock_guard<std::mutex> dataLock(m_dataMutex);
         m_openPorts[static_cast<std::size_t>(port)] = false;
         m_cue.clear();
+        m_gate.clear();
         m_universes[static_cast<std::size_t>(port)].fill(0U);
         lastPort = !anyPortOpenLocked();
     }
@@ -715,6 +725,7 @@ void SoundSwitchDevice::closeTransport(bool blackout)
 void SoundSwitchDevice::run()
 {
     const auto frameInterval = std::chrono::milliseconds(25);
+    auto deadline=std::chrono::steady_clock::now();
     int warmupFrames = kind() == SoundSwitchProtocol::DeviceKind::Micro ? 50 : 2;
 
     while (!m_stopRequested.load())
@@ -739,6 +750,8 @@ void SoundSwitchDevice::run()
         {
             std::lock_guard<std::mutex> lock(m_dataMutex);
             frames = m_universes;
+            if (m_gate.mask && warmupFrames==0 && m_openPorts[0])
+                m_gate.apply(frames[0],frameStart);
             if (m_cue.active && warmupFrames==0 && m_openPorts[0])
                 m_cue.apply(frames[0],OperatorCue::Clock::now());
             openPorts = m_openPorts;
@@ -776,6 +789,14 @@ void SoundSwitchDevice::run()
             continue;
         }
 
+        if (kind()==SoundSwitchProtocol::DeviceKind::Micro) {
+            // Absolute deadlines avoid accumulating Windows sleep rounding.
+            deadline+=frameInterval;
+            const auto now=std::chrono::steady_clock::now();
+            if (deadline<=now) deadline=now+frameInterval;
+            std::this_thread::sleep_until(deadline);
+            continue;
+        }
         const auto elapsed = std::chrono::steady_clock::now() - frameStart;
         if (elapsed < frameInterval)
         {

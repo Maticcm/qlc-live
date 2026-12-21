@@ -5,7 +5,51 @@ import xml.etree.ElementTree as ET
 import mix
 from autoloops import BOOK
 
+def check_depth():
+    m = mix.Mixer()
+    m.send = lambda *args: None
+    m.act('outputRoute', 'Micro')
+    m.armed = 1
+    m.v[10] = 255
+    m.act('group', 0)
+    m.act('level', 100)
+    t = m.last = m.linkTime = time.perf_counter()
+    for _ in range(60):
+        t += .04
+        m.frame(t)
+    m.linkTime = t
+    m.act('derby', 1)
+    m.act('gate', 1)
+    assert m.s['strobing']
+    masters = (161, 225, 257, 193, 121, 101, 111, 131)
+    for hz in (1, 2.5, 2.6, 6, 12, 20):
+        m.act('strobeRate', hz)
+        for depth in (0, 25, 50, 75, 100):
+            m.act('strobeDepth', depth)
+            for phase in (.25, .5, .99, 0):
+                m.last = t
+                m.gatePhase = phase
+                frame = m.frame(t)
+                for i, address in enumerate(masters):
+                    base = m.wall.base[i]
+                    assert base > 0, (i, base)
+                    assert frame[address] == base
+                    expected = base if phase < .5 else round(base*(100-depth)/100)
+                    assert m.sentLevels[i] == expected, (hz, depth, phase, i)
+    m.act('gate', 0)
+    m.act('group', 2)
+    m.act('gate', 1)
+    m.last = t
+    m.gatePhase = .75
+    frame = m.frame(t)
+    assert m.sentLevels[4:7] == [0]*3
+    assert m.state()["gateMask"] == 112
+    assert all(frame[a] > 0 for a in masters[:4] + masters[7:])
+    m.act('strobeOff')
+    assert all(m.frame(t)[a] > 0 for a in masters)
+
 def check():
+    check_depth()
     m = mix.Mixer()
     m.send = lambda *args: None
     m.act('group', 2)

@@ -4,16 +4,16 @@ Offsets start at 1. Unlisted channels stay zero. Static colors use nearest norma
 
 | Fixture | Active slots | Kept at zero |
 |---|---|---|
-| #1 | Pan 1, tilt 3, color 5, master 8 | 2, 4, 6–7, 9–12 |
-| #9 | Pan 1, tilt 2, color 3, master 6 | 4–5, 7–12 |
+| #1 | Pan 1, tilt 3, color 5, gobo 6, master 8 | 2, 4, 7, 9–12 |
+| #9 | Pan 1, tilt 2, color 3, gobo 4, master 6 | 5, 7–12 |
 | #2 | Master 1, RGBW 2–5 | 6–8 |
 | #3 | Master 1, RGB 2–4 | 5–7 |
 | #8 | RGBW 1–4, master 5 | 6 |
-| #4 and #7 | Pan/tilt 1–2, fine 3–4, color 6, master 8 | 5, 7, 9–11 |
+| #4 and #7 | Pan/tilt 1–2, fine 3–4, color 6, gobo 7, master 8, manual shutter 9 | 5, 10–11 |
 | #5 | Master 1, color 2, indexing/rotation 4 | 3, 5 |
 | #6 | Separate supervised cue only | 301–309 in all ordinary frames |
 
-For the outer wheels use white 0, red 16, blue 32, green 48, purple 64. PicoSpot white, red, orange, yellow, green, blue, cyan and purple use 5, 16, 27, 38, 49, 60, 71 and 82. PicoSpot shutter 0 is open. Gobo output is parked at zero pending projection identification. RGBW splits the common RGB component into white. The Superfly uses static color centers 13, 28, 43, 58, 73, 88 and 118. Index 64 is stationary. Rotation 140 and 200 are unverified in motion. No independent direction control is documented in the installed QXF.
+For the outer wheels use white 0, red 16, blue 32, green 48, purple 64. PicoSpot white, red, orange, yellow, green, blue, cyan and purple use 5, 16, 27, 38, 49, 60, 71 and 82. PicoSpot shutter 0 is open. At full manual depth the native writer maps the rate to channel 9 using 10–255 for 1–25 Hz. The two free-running shutters may differ in phase. Partial depths use the master and may be smoothed by the fixture. Gobo 1 sends 16 on both outer wheels. Other outer selections default to open. PicoSpot selections 1–5 send 16, 32, 48, 64 and 80. Pattern identification requires observation of the projection. RGBW splits the common RGB component into white. The Superfly uses static color centers 13, 28, 43, 58, 73, 88 and 118. Index 64 is stationary. Rotation 140 and 200 are unverified in motion. No independent direction control is documented in the installed QXF.
 
 ## References
 

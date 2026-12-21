@@ -29,6 +29,7 @@
 
 #include <array>
 #include "operatorcue.h"
+#include "manualgate.h"
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -64,6 +65,7 @@ public:
     void updateIdentity(const SoundSwitchDeviceIdentity &identity);
     bool openPort(int port, bool retryInitial = false);
     QString outputState() const { return stateName(m_state.load()); }
+    void manualGate(int mask, double hz, int depth);
     bool manualCue(int action,const OperatorCue::Values &values);
     void closePort(int port);
     bool hasOpenPorts() const;
@@ -96,6 +98,7 @@ private:
 
 private:
     OperatorCue m_cue;
+    ManualGate m_gate;
     mutable std::mutex m_dataMutex;
     mutable std::mutex m_lifecycleMutex;
     SoundSwitchDeviceIdentity m_identity;

@@ -17,3 +17,5 @@ Audience left to right, universe 1. Retain the photographed addresses. Slots bel
 Live.qxw remains the logical bus for Capture, scenes and sequences. SchoolRig::render in the Live Micro plugin creates a fresh 512-byte universe. It ignores unassigned channels and virtual beams. Never send the logical Art-Net bus to a real node. The DLL only applies this translation when launched by QLC Live with QLC_LIVE_DESK set. Use the QLC Live shortcut.
 
 The extra editable QXF files describe the usable subset. They are for inspection. Keep them separate from the logical workspace. QLC+ already includes Cameo Wookie series, 9 Channel (150G/200R/600B).
+
+The installed physical.json requests Micro on launch under blackout with playback stopped. Check Streaming before releasing blackout. The conventional intensity ceiling is 255. This profile is specific to the photographed rig. On the development PC keep the Micro disconnected for visualization or set preferMicro to false in the deployed copy.

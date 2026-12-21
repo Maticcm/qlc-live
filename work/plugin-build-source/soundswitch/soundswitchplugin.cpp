@@ -189,6 +189,41 @@ QStringList SoundSwitchPlugin::outputs()
 
 // Read only this native scanner's cached bindings. Polling every QLC+ driver
 // from the VC would block the GUI thread during fader and XY gestures.
+bool SoundSwitchPlugin::retryMicro()
+{
+    if (!m_liveDesk) return false;
+    SoundSwitchDevice *selected=nullptr;
+    {
+        QMutexLocker lock(&m_mutex);
+        for (const auto &binding:m_bindings) {
+            auto *d=binding.device;
+            if (!d || d->kind()!=SoundSwitchProtocol::DeviceKind::Micro ||
+                !d->hasOpenPorts() || !m_presentDeviceUids.contains(d->uid())) continue;
+            if (selected || d->outputState()!=QStringLiteral("Fault")) return false;
+            selected=d;
+        }
+    }
+    if (!selected) return false;
+    selected->closePort(0);
+    return selected->openPort(0);
+}
+
+void SoundSwitchPlugin::manualGate(int mask, double hz, int depth)
+{
+    if (!m_liveDesk) return;
+    QMutexLocker lock(&m_mutex);
+    SoundSwitchDevice *selected=nullptr;
+    int count=0;
+    for (const auto &binding:m_bindings) {
+        auto *d=binding.device;
+        if (!d || d->kind()!=SoundSwitchProtocol::DeviceKind::Micro || !d->hasOpenPorts()) continue;
+        selected=d;
+        ++count;
+    }
+    if (count==1 && m_presentDeviceUids.contains(selected->uid()))
+        selected->manualGate(mask,hz,depth);
+}
+
 bool SoundSwitchPlugin::localCue(int action, const QVariantList &settings)
 {
     if (!m_liveDesk) return false;

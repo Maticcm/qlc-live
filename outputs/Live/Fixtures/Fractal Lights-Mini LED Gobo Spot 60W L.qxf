@@ -33,9 +33,10 @@
     <Capability Min="48" Max="48">Green</Capability>
     <Capability Min="64" Max="64">Purple</Capability>
   </Channel>
-  <Channel Name="Unused 6">
-    <Group Byte="0">Nothing</Group>
-    <Capability Min="0" Max="0">Keep zero</Capability>
+  <Channel Name="Static gobo">
+    <Group Byte="0">Gobo</Group>
+    <Capability Min="0" Max="0">Slot 0</Capability>
+    <Capability Min="16" Max="16">Slot 1</Capability>
   </Channel>
   <Channel Name="Unused 7">
     <Group Byte="0">Nothing</Group>
@@ -67,7 +68,7 @@
     <Channel Number="2">Tilt</Channel>
     <Channel Number="3">Unused 4</Channel>
     <Channel Number="4">Color</Channel>
-    <Channel Number="5">Unused 6</Channel>
+    <Channel Number="5">Static gobo</Channel>
     <Channel Number="6">Unused 7</Channel>
     <Channel Number="7">Dimmer</Channel>
     <Channel Number="8">Unused 9</Channel>

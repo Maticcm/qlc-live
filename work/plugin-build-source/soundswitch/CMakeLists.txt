@@ -65,3 +65,7 @@ endif()
 add_executable(school_test EXCLUDE_FROM_ALL tests/school.cpp schoolrig.h)
 target_link_libraries(school_test PRIVATE Qt6::Core)
 target_compile_features(school_test PRIVATE cxx_std_17)
+
+add_executable(school_replay EXCLUDE_FROM_ALL tests/replay.cpp schoolrig.h)
+target_link_libraries(school_replay PRIVATE Qt6::Core)
+target_compile_features(school_replay PRIVATE cxx_std_17)

@@ -65,13 +65,23 @@ def watch():
                     buf=np.empty(0,'f');recent.clear();bpm=quality=0
                     print('idle',flush=True)
                     continue
+                # Do not vote repeatedly on a frozen WASAPI buffer after playback stops.
+                if now-last>.18 or np.max(np.abs(buf[-int(.45*rate):]),initial=0)<.00015:
+                    recent.clear()
+                    continue
                 hit=detect(buf,rate) if len(buf)>=rate*4 else None
                 if not hit:
                     recent.clear();quality=0;print('listening',flush=True);continue
-                bpm,quality=hit;quality=min(.99,quality/2.35)
-                recent=(recent+[bpm])[-3:]
-                if len(recent)>=2 and max(recent)-min(recent)<1.5:
-                    print('tempo',round(float(np.median(recent)),1),quality,flush=True)
+                candidate,score=hit
+                if recent and abs(candidate-recent[-1])>=1.5:recent.clear()
+                recent=(recent+[candidate])[-5:]
+                # Lock quickly on new playback. Require sustained evidence to
+                # replace a valid clock during a breakdown or an audio tail.
+                votes=5 if bpm and abs(candidate-bpm)>max(3,bpm*.04) else 2
+                if len(recent)>=votes and max(recent)-min(recent)<1.5:
+                    bpm=round(float(np.median(recent)),1)
+                    quality=min(.99,score/2.35)
+                    print('tempo',bpm,quality,flush=True)
                 else:print('listening',flush=True)
         finally:stream.close()
 

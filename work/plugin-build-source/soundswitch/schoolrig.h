@@ -86,6 +86,7 @@ inline QByteArray render(const QByteArray &data,const Patch &p) {
             {0,255,0,48},{160,0,255,64}};
         aim(a,index,true);
         put(colour,nearest(255-in(a+8),255-in(a+10),255-in(a+9),colours));
+        put(colour+1,in(a+12)==16 ? 16 : 0);
         put(colour+3,in(a+21) ? level(a) : 0);
     };
     if (p.outerL) outer(161,0,165);
@@ -93,9 +94,12 @@ inline QByteArray render(const QByteArray &data,const Patch &p) {
     auto pico=[&](int a){
         constexpr Colour colours[]={{255,255,255,5},{255,0,0,16},{255,110,0,27},
             {255,255,0,38},{0,255,0,49},{0,0,255,60},{0,255,255,71},{160,0,255,82}};
-        // No guessed gobo indices, macros, shake or shutter pulses.
+        // Static gobo range only. No shake or rotation.
         aim(a,a==225?1:2,false);
         put(a+5,nearest(255-in(a+8),255-in(a+10),255-in(a+9),colours));
+        constexpr int marks[]={0,16,35,54,73,91};
+        for (int i=1;i<6;++i)
+            if (in(a+12)==marks[i]) put(a+6,i*16);
         put(a+7,in(a+21) ? level(a) : 0);
     };
     if (p.left) pico(225);

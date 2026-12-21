@@ -40,17 +40,23 @@
     <Capability Min="71" Max="71">Cyan</Capability>
     <Capability Min="82" Max="82">Purple</Capability>
   </Channel>
-  <Channel Name="Unused 7">
-    <Group Byte="0">Nothing</Group>
-    <Capability Min="0" Max="0">Keep zero</Capability>
+  <Channel Name="Static gobo">
+    <Group Byte="0">Gobo</Group>
+    <Capability Min="0" Max="0">Slot 0</Capability>
+    <Capability Min="16" Max="16">Slot 1</Capability>
+    <Capability Min="32" Max="32">Slot 2</Capability>
+    <Capability Min="48" Max="48">Slot 3</Capability>
+    <Capability Min="64" Max="64">Slot 4</Capability>
+    <Capability Min="80" Max="80">Slot 5</Capability>
   </Channel>
   <Channel Name="Dimmer">
     <Group Byte="0">Intensity</Group>
     <Capability Min="0" Max="255">Dimmer</Capability>
   </Channel>
-  <Channel Name="Unused 9">
-    <Group Byte="0">Nothing</Group>
-    <Capability Min="0" Max="0">Keep zero</Capability>
+  <Channel Name="Shutter">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="9">Open</Capability>
+    <Capability Min="10" Max="255">Strobe 1 to 25 Hz</Capability>
   </Channel>
   <Channel Name="Unused 10">
     <Group Byte="0">Nothing</Group>
@@ -67,9 +73,9 @@
     <Channel Number="3">Tilt fine</Channel>
     <Channel Number="4">Unused 5</Channel>
     <Channel Number="5">Color</Channel>
-    <Channel Number="6">Unused 7</Channel>
+    <Channel Number="6">Static gobo</Channel>
     <Channel Number="7">Dimmer</Channel>
-    <Channel Number="8">Unused 9</Channel>
+    <Channel Number="8">Shutter</Channel>
     <Channel Number="9">Unused 10</Channel>
     <Channel Number="10">Unused 11</Channel>
   </Mode>

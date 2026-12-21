@@ -44,6 +44,8 @@ class Mixer:
   import xml.etree.ElementTree as ET
   outputs=list(ET.parse(P/'Live.qxw').iter('{http://www.qlcplus.org/Workspace}Output'))
   self.preview=len(outputs)==1 and outputs[0].get('Plugin')=='ArtNet' and outputs[0].find('{http://www.qlcplus.org/Workspace}PluginParameters').get('outputIP')=='127.0.0.1'
+  profile=P/'physical.json'
+  self.s['preferMicro']=profile.exists() and json.loads(profile.read_text(encoding='utf-8-sig')).get('preferMicro') is True
   self.s.update(derby=False,derbyIndex=64,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
   self.gatePhase=0.;self.linkTime=0.;self.smart=None
   laser.init(self.s);self.laserClock=0.;self.laserCut=-1
@@ -161,7 +163,9 @@ class Mixer:
  def selected(self):
   return [i for i in range(8) if self.s['mask']>>i&1]
  def act(self,k,x=0):
-  if k=='smartGate' and x[0]!='ui':return
+  if k=='usbStatus':
+   self.s['usbStatus']=str(x)[:40];return
+  if k=='smartGate' and (not isinstance(x,list) or len(x)!=2 or x[0]!='ui'):return
   if k=='wall':
    self.wall.change(*x,self.beat,self.s['bpm'])
    if x[0]=='overall':self.applyMaster()
@@ -237,7 +241,7 @@ class Mixer:
    return
   if k in ('flash','gate','pulseTap','shorten','drop','solo') and s['show']:return
   # Validate the discrete controls at the boundary, before the next DMX frame.
-  limits={'bank':5,'beatOrder':3,'order':3,'motion':12,'aim':8,'beat':9,'blend':4,
+  limits={'bank':5,'beatOrder':3,'order':3,'motion':12,'aim':10,'beat':9,'blend':4,
           'mrate':6,'brate':6,'crate':6,'gobo':5,'easing':2,'look':11,'slot':7,
           'pair':7,'select':7,'group':10,'zone':5,'recallScene':7,'recallPos':5}
   if k in limits and (type(x)!=int or not 0<=x<=limits[k]):return
@@ -325,7 +329,9 @@ class Mixer:
    if s['strobing']:self.push.set()
   elif k=='riseMs':s[k]=clamp(int(x),0,200)
   elif k=='pulseDepth':s[k]=clamp(int(x),0,100)
-  elif k=='strobeDepth':s[k]=clamp(int(x),0,100)
+  elif k=='strobeDepth':
+   s[k]=clamp(int(x),0,100)
+   if s['strobing']:self.push.set()
   elif k=='gate':
    if x==0:
     if self.heldGate:self.endGate()
@@ -463,6 +469,7 @@ class Mixer:
    s[field]=unique.pop() if len(unique)==1 else -1
   s['stored']={k:[bool(a) for a in v] for k,v in self.book.items()}
   s['outputRGB']=[bytes(round(clamp(v)) for v in buf[1:]).hex() for buf in self.light]
+  s['gateMask']=self.gateMask
   s['loopClock']=round(self.auto.clock,3)
   s['wallReady']=bool(self.wall.c['enabled'] and self.wall.c['echo'] and not self.wall.c['black'] and time.perf_counter()-self.wall.seen<1)
   s['wallLinked']=bool(self.wall.c['linkLoops'])
@@ -516,7 +523,7 @@ class Mixer:
     state=self.state()
     if partial:
      if request.get('light') and request['rev']==self.revision:
-      state={k:state[k] for k in ('page','pageSeq','count','positions','meters','pulseGlow','pulsePhase','gm','black','live','strobing','locked','laserOn','laserPattern','laserMode','laserSource','laserCue','laserRays')}
+      state={k:state[k] for k in ('page','pageSeq','count','positions','meters','pulseGlow','pulsePhase','gm','black','live','strobing','locked','gateMask','hz','strobeDepth','laserOn','laserPattern','laserMode','laserSource','laserCue','laserRays')}
      # A single local console receives only changed bindings. A lost reply forces a full refresh.
      sync=request['rev']==self.revision and self.revision!=0
      changed={k:v for k,v in state.items() if not sync or self.cache.get(k)!=v}
@@ -618,26 +625,23 @@ class Mixer:
    dim,r,g,blue=[round(clamp(x)) for x in buf]
    if rolling and live and not hit:
     dim=round(clamp(rollDim))
-   # Gate only the final master channel. Leave the color and movement buffers intact.
-   self.wall.base[i]=dim
-   if s['strobing'] and self.gateMask>>i&1 and self.preview and not self.v[14]:
-    # The wall receives the same clock, independently of fixture selection.
-    depth=s['strobeDepth']
-    rank=(self.gateMask&((1<<i)-1)).bit_count()
-    fast=s['hz']>2.5
-    phase=(self.gatePhase+(.25*(rank%4) if fast else 0))%1
-    if phase>=.5:dim=round(dim*(1-depth/100*(min(.42,3./s['hz']) if fast else 1.)))
    if (s['solo'] and not (s['solo']>>i&1)) or (s['mute']>>i&1) or (i<4 and self.moving[i]):dim=0
    if i<4:dim=round(dim*self.travel[i].fade)
-   # Restrict repeated large onsets after combining accent, pulse, gate and loop.
+   # Restrict repeated large onsets from accent, pulse and loop.
    guard=self.wall
    if not live or self.v[14]:dim=0
    elif dim>guard.previous[i]+54:
     if now-guard.lastRise[i]<.50:dim=min(dim,guard.previous[i]+round(280*dt))
     else:guard.lastRise[i]=now
    guard.previous[i]=dim
-   if not s['strobing'] or (i<4 and self.moving[i]) or s['mute']>>i&1 or (s['solo'] and not (s['solo']>>i&1)):guard.base[i]=dim
+   # Limit the underlying look, then apply the manual gate. The dark half
+   # must not feed back into the next bright half or the wall's base level.
+   guard.base[i]=dim
+   if s['strobing'] and self.gateMask>>i&1 and self.preview and self.gatePhase>=.5:
+    dim=round(dim*(100-s['strobeDepth'])/100)
    self.sentLevels[i]=dim
+   # Micro applies all selected masters atomically on its own frame clock.
+   if s['outputRoute']=='Micro':dim=guard.base[i]
    values=([dim,pan//256,pan%256,tilt//256,tilt%256,round(2.55*l['edge']),round(2.55*l['zoom']),0,255-r,255-blue,255-g,0,[0,16,35,54,73,91][l['gobo']]]+[0]*8+[255,0] if i<4 else [dim,r,g,blue])
    for offset,x in enumerate(values):out[base+offset]=x
   # The fourth legacy PAR bus is an explicit Superfly accent on USB.

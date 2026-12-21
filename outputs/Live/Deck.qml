@@ -7,7 +7,13 @@ Rectangle {
   id:route
   manager:typeof ioManager!=="undefined"?ioManager:null
   online:deck.online
-  onStatusChanged:if(online&&usb&&(status==="Fault"||status==="Disconnected"))cmd("strobeOff",0)
+  onStatusChanged:{
+   if(online&&usb&&(status==="Fault"||status==="Disconnected")){
+    operatorPanel.disarm()
+    cmd("stop",0)
+   }
+   if(online)cmd("usbStatus",status)
+  }
   onActiveChanged:if(online&&active!==s.outputRoute)cmd("outputRoute",active)
  }
 
@@ -66,6 +72,8 @@ Rectangle {
   property var direct
   property var derby
   property var derbyIndex
+  property var usbStatus
+  property var preferMicro
   property var outputRoute
   property var preview
   property var held
@@ -110,6 +118,7 @@ Rectangle {
   property var solo
   property var stored
   property var strobeDepth
+  property var gateMask
   property var strobing
   property var taps
   property var trim
@@ -174,6 +183,19 @@ Rectangle {
  property var inflight:null
  property double last:Date.now()
  property bool online:false
+ property bool gateSent:false
+ property bool startupRouteChecked:false
+ Timer{
+  interval:750
+  running:deck.online&&!deck.startupRouteChecked&&s.preferMicro!==undefined
+  onTriggered:{
+   deck.startupRouteChecked=true
+   route.scan()
+   cmd("usbStatus",route.status)
+   if(s.preferMicro && s.black && !s.live && !s.show && route.available("Micro"))
+    route.selectOutput("Micro")
+  }
+ }
  property bool fallback:false
  property bool storeMode:false
  property int tab:0
@@ -256,6 +278,10 @@ Rectangle {
     if((update.fields.page!==undefined&&screen!==s.page||visuals&&revision!==0&&update.fields.pageSeq!==undefined)&&!queue.some(a=>a[0]==="page"))navigate(s.page,false)
     fallback=false
     acknowledged=batch;revision=update.rev;last=Date.now();online=true
+    const gate=!!(route.usb && route.status==="Streaming" && s.live && !s.black && !s.show && s.strobing && s.gateMask)
+    if((gate||gateSent) && route.hardware && route.hardware.manualGate)
+     route.hardware.manualGate(gate?s.gateMask:0,s.hz||1,s.strobeDepth||0)
+    gateSent=gate
    }else revision=0
    if(queue.length||needsRead)pump()
   }
@@ -375,7 +401,7 @@ Rectangle {
  readonly property var lookNames:["Atmosphere","Vocal","Breakdown","Build","Drop","Peak","Cinema","Techno","House","Festival","Minimal","Outro"]
  readonly property var lookIcons:["cloud","mic-vocal","eclipse","trending-up","arrow-down-to-line","mountain","film","boxes","house","sparkles","minus","sunset"]
  readonly property var banks:["Fixtures","Parameters","Color","Playback","Motion","Rhythm"]
- readonly property var forms:["Straight","Fan","Tight","Cross","Focus","High","Left","Right","Offset"]
+ readonly property var forms:["Straight","Fan","Tight","Cross","Focus","High","Left","Right","Offset","Double X","Parallel"]
  readonly property color surface:"#232528"
  readonly property color field:"#17191c"
  readonly property color rule:"#3b3e42"
@@ -465,7 +491,7 @@ Rectangle {
     Rectangle{x:19;y:3;width:2;height:13;color:paper}
    }
   }
-  Num{y:77;anchors.horizontalCenter:parent.horizontalCenter;color:paper;text:(d.title==="STROBE Hz"?d.current.toFixed(1):Math.round(d.current))+d.suffix}
+  Num{y:77;anchors.horizontalCenter:parent.horizontalCenter;color:paper;text:(d.title==="STROBE Hz"?(route.usb?40/Math.round(40/Math.max(1,d.current)):d.current).toFixed(1):Math.round(d.current))+d.suffix}
   MouseArea{id:turn;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.SizeVerCursor;preventStealing:true
    property real origin;property real start
    function change(v){let next=Math.max(d.low,Math.min(d.high,d.title==="STROBE Hz"?Math.round(v*10)/10:Math.round(v)));d.local=next;cmd(d.param,next);d.releaseId=submitted}
@@ -856,7 +882,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      }
      Line{y:458;width:788}
      Cap{y:485;text:"SUPERFLY XS"}
-     Btn{x:160;y:471;width:145;height:52;label:s.derby?"Disarm FX":"Arm FX";enabled:route.usb&&!s.show&&!s.black;on:!!s.derby;onGo:cmd("derby",!s.derby)}
+     Btn{x:160;y:471;width:145;height:52;label:s.derby?"FX ON":"FX OFF";enabled:route.usb&&!s.show&&!s.black;on:!!s.derby;onGo:cmd("derby",!s.derby)}
      Repeater{model:["Static","Slow","Fast"]
       Btn{x:310+index*120;y:471;width:115;height:52;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
      Btn{x:670;y:471;width:115;height:52;label:"FX only";on:s.mask===128;onGo:{cmd("group",7);cmd("select",7)}}
@@ -919,7 +945,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
     Repeater{model:["spread","slew","zoom","edge"]
      Rail{x:426;y:149+53*index;width:332;enabled:heads.length>0&&(!route.usb||index<2);label:["Fan  /  cross","Move speed","Zoom","Edge focus"][index];limit:index===0?70:100;zero:index===0?35:0;suffix:index===0?"°":"%";value:(index===0&&s.loops&&s.loops[firstSpot]>=0&&s.loopAim?(s.loopAim[firstSpot].spread||0):val(modelData))+zero;onEdit:v=>cmd(modelData,v-zero)}}
     Cap{x:421;y:366;text:"GOBO    /    WHEEL 1"}
-    Choices{x:419;y:405;field:"gobo";span:349;items:["Open","Ray","Sky","Tribal","Rock","Ice"];enabled:heads.length>0&&!route.usb}
+    Choices{x:419;y:405;field:"gobo";span:349;items:route.usb?((s.mask&9)?["Open","G1"]:["Open","G1","G2","G3","G4","G5"]):["Open","Ray","Sky","Tribal","Rock","Ice"];enabled:heads.length>0}
     Cap{x:18;y:467;text:"POSITION MEMORY"}
     Btn{x:18;y:491;width:113;height:42;label:writePos?"Pick slot":"Store";on:writePos;onGo:writePos=!writePos}
     Repeater{model:6
@@ -1275,14 +1301,17 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    Btn{x:395;y:7;width:39;height:29;label:"\u00d7";fs:20;base:field;onGo:outputMenu=false}
    Btn{x:16;y:47;width:183;height:46;label:"Art-Net";on:route.active==="Art-Net";accent:lilac
     enabled:!route.pending&&(on||route.available("Art-Net"));onGo:if(!on)route.selectOutput("Art-Net")}
-   Btn{x:206;y:47;width:224;height:46;label:"SoundSwitch Micro";on:route.usb;accent:gold
-    enabled:!route.pending&&(on||!!(s.black&&!s.show&&!s.live&&route.available("Micro")));onGo:if(!on)route.selectOutput("Micro")}
+   Btn{x:206;y:47;width:224;height:46;label:route.usb&&route.status==="Fault"?"Retry USB":"SoundSwitch Micro";on:route.usb;accent:gold
+    enabled:!route.pending&&(on||!!(s.black&&!s.show&&!s.live&&route.available("Micro")));onGo:{
+     if(!on)route.selectOutput("Micro")
+     else if(route.status==="Fault"&&s.black&&!s.live&&!s.show)route.hardware.retryMicro()
+    }}
    Txt{x:17;y:100;text:"127.0.0.1    /    Port 0";font.pixelSize:14;color:dim}
    Txt{x:207;y:100;text:"USB    /    "+route.status;font.pixelSize:14;color:route.ready||route.status==="Streaming"?mint:route.usb?rose:dim}
    Line{x:16;y:130;width:414;height:1}
    Txt{x:16;y:140;width:414;height:54;wrapMode:Text.WordWrap;font.pixelSize:15;color:route.error?rose:dim
     text:route.error||(!route.active?"Check the Universe 1 patch in QLC+.":route.usb?
-     route.status==="Streaming"?"USB writer active. Check the rig visually. Wookie is manual only. Check the interlock.":"If USB fails, return to Art-Net, clear levels and reselect Micro.":
+     route.status==="Streaming"?"USB writer active. Check the rig visually. Wookie is manual only. Check the interlock.":"On fault, Stop All, engage blackout, reconnect and press Retry USB.":
      route.ready?"Press Stop All and engage blackout before selecting Micro. Check the physical patch.":
      route.status==="Multiple devices"?"Connect only the Micro you want to use.":route.status==="Plugin missing"?"SoundSwitch Hardware is unavailable. Check the installation.":"Plug in a SoundSwitch Micro. It appears automatically. Art-Net stays active until you switch.")
    }

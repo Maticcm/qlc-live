@@ -44,6 +44,8 @@ public:
 
     void init() override;
     Q_INVOKABLE QVariantList microPorts() const;
+    Q_INVOKABLE bool retryMicro();
+    Q_INVOKABLE void manualGate(int mask, double hz, int depth);
     Q_INVOKABLE bool localCue(int action, const QVariantList &settings);
     QString name() const override;
     int capabilities() const override;

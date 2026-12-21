@@ -38,6 +38,10 @@ class Session:
   for k in defaults:
    self.values[k]=int((await self.read('getWidgetStatus|'+str(k))).split('|')[3])
   self.values[14]=int((await self.read('getWidgetStatus|14')).split('|')[3])
+  if self.mix.s['preferMicro'] and not self.values[14]:
+   await self.ws.send('14|255')
+   await asyncio.sleep(.2)
+   self.values[14]=int((await self.read('getWidgetStatus|14')).split('|')[3])
   self.mix.send=self.action
   self.server=await asyncio.start_server(self.mix.http,"127.0.0.1",18495)
   self.ready=True

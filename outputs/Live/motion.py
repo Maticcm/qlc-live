@@ -16,10 +16,12 @@ def formation(i,k):
     if k==2:return aim_at(i,(-3.7,-1.15,1.15,3.7)[i],15,6.7)
     if k==3:return aim_at(i,(3.75,1.35,-1.35,-3.75)[i],13,6.7 if abs(x)>1 else 5.3)
     if k==4:return aim_at(i,0,11,6.4)
+    if k==9:return ((22,-12,12,-22)[i],(10,18,18,10)[i])
+    if k==10:return (0,0)
     if k==8:return aim_at(i,x+(-3.2,1.1,-1.1,3.2)[i],12,5.1+1.4*i)
     return (0 if k<6 else -21 if k==6 else 21,35 if k==5 else 15)
 
-POSES=tuple(tuple(formation(i,k) for i in range(4)) for k in range(9))
+POSES=tuple(tuple(formation(i,k) for i in range(4)) for k in range(11))
 def center(l,i):
     return l['xy'] if l['xy'] is not None else POSES[l['aim']][i]
 
