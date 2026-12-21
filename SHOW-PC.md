@@ -497,7 +497,16 @@ Documentation/
     Backup and Recovery.md
 ```
 
-Save all source modifications locally and prepare them for synchronization with the existing GitHub repository. Preserve the original working installation and maintain a usable rollback option. Keep local music, credentials, personal state and device serials out of public source control.
+### Required GitHub handoff to the development PC
+
+**You are authorized and required to commit and push all project changes made on the show PC to [Maticcm/qlc-live](https://github.com/Maticcm/qlc-live).** The development PC must be able to pull the completed work later. Preserve the original installation and rollback backup locally.
+
+1. At the start, locate or clone the repository, verify the remote URL and fetch the latest `main`. Preserve existing local edits. If you work directly in the installed application, copy your final changes back into the corresponding source files in the checkout.
+2. Include all changes to the console, engine, native plugin source, fixture definitions, DMX patch, calibration values, QLC+ workspaces, controller mappings, AutoLoops, shows, LED wall, installer, build scripts and documentation. Record any driver, rebuild or deployment steps needed to reproduce the working setup on the development PC. Use portable paths and keep the original visualization profile available.
+3. Review the staged diff and check for missed new files. This repository is public. Exclude credentials, tokens, private keys, device serials, machine-specific paths, unrelated local changes, music, vendor installers, private backups, logs, caches and incidental build outputs. Keep the source and build instructions needed to reproduce any changed binaries.
+4. Commit with descriptive messages and push to `origin/main`. Fetch again before pushing and preserve any newer work. Never force-push. If branch protection or conflicting changes prevent a safe push to `main`, push a separate `show-pc-YYYYMMDD-HHMM` branch and report that it still needs merging.
+5. Verify the pushed commit on GitHub against the local commit SHA and check that all intended changes are committed. In the final report, provide the branch, full commit SHA, clickable commit link, exact sync command for the development PC and any required rebuild or installation steps.
+6. If authentication or connectivity prevents pushing, keep the local commits, finish independent work and retry. Report any remaining blocker and the exact recovery command. A local commit alone does not complete the GitHub handoff.
 
 ## 21. Execution priorities
 
@@ -512,6 +521,7 @@ Save all source modifications locally and prepare them for synchronization with 
 9. Verify LED wall integration.
 10. Adapt the timecoded shows.
 11. Complete reliability checks and documentation.
+12. **Push all project changes to GitHub and verify the remote commit as required in section 20.** Include completed changes even if some physical checks remain pending, and document their status.
 
 Avoid spending hours polishing secondary functionality while basic physical lighting output is still broken.
 
