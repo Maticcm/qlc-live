@@ -147,6 +147,10 @@ class Director:
   else:self.level=min(self.level,4)
   sync=c['sync']*.01
   self.light4=tuple(sat((levels[j]+levels[4+j])*.8) if active else .26+.11*math.cos(self.t*1.35+j) for j in range(4))
+  # Carry the four rig columns into the material, with a quick rise and a softer tail.
+  old=getattr(self,'columns',(0.,)*4)
+  self.columns=tuple(smooth(a,b,dt,38 if b>a else 145) for a,b in zip(old,self.light4 if active else (0.,)*4))
+  self.columnGain=sync*(c['direction']*.01)
   self.aim4=tuple(clamp(x[0]/42,-1.,1.)*sync*c['direction']*.01 if semantic or d['show'] else 0. for x in d['aim'])
   mix=[0.]*4
   for k,v in values.items():
@@ -211,13 +215,13 @@ class Director:
   if self.current<0 or d['take']!=self.seq:
    self.previous=self.current if self.current>=0 else c['live'];self.seq=d['take']
    self.current=d['c']['live'];self.start=self.age if self.previous!=self.current else -10
-   self.span=c['duration']*.001;self.transition=c['transition'];self.since=self.age
+   self.span=d['c']['duration']*.001;self.transition=d['c']['transition'];self.since=self.age
   self.phase=sat((self.age-self.start)/self.span)
   if self.transition==7:self.phase=1.
   if self.age-self.since<.08 or self.current<0 or self.age<.2:
    self.family=int(d['bpm']<120 or c['style']==4 or (self.level<=2 and self.pal[0][0]>self.pal[0][2]))
-  self.next=self.choose(d)
-  if not score and c['auto'] and not c['hold'] and not self.black and self.age-self.since>=c['residence'] and top['waiting']<0:
+  self.next=d['songNext'] if d.get('songNext') is not None else self.choose(d)
+  if not d['show'] and not score and c['auto'] and not c['hold'] and not self.black and self.age-self.since>=c['residence'] and top['waiting']<0:
    if self.stage not in ('Release','Suspension','Sustain') and (self.section in ('build','break') or self.age-self.since>c['residence']*(1.55-.42*self.energy)):
     self.pick=self.next
 

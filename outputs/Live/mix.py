@@ -180,7 +180,7 @@ class Mixer:
   self.s['inks']=[PALETTES[k][0] if k in PALETTES else score[2] for k,score in enumerate(BOOK)]
   self.s['motifs']=[[(a|b).bit_count() for a,b in zip(*score[3])] for score in BOOK]
   self.blendFrom=[None]*8
-  self.deckSeen=0.
+  self.deckSeen=0.;self.transport=0
   self.s['resume']=False
   self.savedMix=load_file(lastMix,None,lambda data:snapshot(data,True))
   if self.savedMix:
@@ -258,8 +258,9 @@ class Mixer:
   self.beat+=delta+correction
   self.laserClock+=(delta+correction)*rates[self.s["rate"]]*rates[self.s["laserSpeed"]]
   self.auto.tick(delta+correction)
-  for token in list(self.auto.holds):
-   if t-(self.deckSeen if token.startswith('xl') else self.linkTime)>1.5:self.auto.holds.pop(token,None)
+  for token in (*self.auto.holds,*self.auto.presses):
+   seen=self.deckSeen if token.startswith('xl') else self.linkTime
+   if t-seen>1.5:self.auto.release(token)
   self.anchor+=correction
   return min(.05,dt)
  def selected(self):
@@ -300,6 +301,11 @@ class Mixer:
    if not pair(x):return
    self.wall.change(*x,self.beat,self.s['bpm'])
    if x[0]=='overall':self.applyMaster()
+   return
+  if k=='deckReset':
+   # A quick plugin reconnect can beat the heartbeat timeout and lose a key-up.
+   for token in (*self.auto.holds,*self.auto.presses):
+    if token.startswith('xl'):self.auto.release(token)
    return
   if k=='page':
    if type(x)==int and 0<=x<10:
@@ -363,7 +369,7 @@ class Mixer:
    self.laserClock=self.auto.clock=0.
    self.auto.origins.clear()
    self.auto.pending=[None]*8
-   self.auto.holds.clear()
+   self.auto.holds.clear();self.auto.presses.clear()
   if k=='resumeRig':
    self.endGate();self.act('endPulse');self.drop=[None]*8
    s.update(deepcopy(self.savedMix));s['hz']=clamp(s['hz'],1.,20.);s['follow']=False;s.update(solo=0,frozen=False,recall=-1)
@@ -377,7 +383,15 @@ class Mixer:
   if k=='show':
    if x and x==s['show']:return
    self.act('stop');s['show']=x;self.push.set();return
-  if k=='stop':s['show']=0;self.moving=[False]*4
+  if k=='stop':
+   if s['show'] and self.wall.fresh(t):
+    # Re-enter live coordinates at the last measured pose. Never resume pre-show velocity.
+    self.aim=[[clamp(p,-65,65),clamp(q,-68,43)] for p,q in self.wall.pan]
+    self.vel=[[0.,0.] for _ in range(4)]
+    self.travel=[Travel() for _ in range(4)]
+   self.transport+=1
+   self.wall.begin=self.wall.ext=0.
+   s['show']=0;self.moving=[False]*4
   if k=='live' and s['show']:self.act('stop')
   if k in ('stop','black','live','reset','clear','drop','look','slot'):self.endGate()
   if k not in ('group','select','recallScene','bank','side','gm','solo','live','black','flash','storeScene','storePos'):s['recall']=-1
@@ -593,9 +607,9 @@ class Mixer:
    s[field]=unique.pop() if len(unique)==1 else -1
   s['stored']={k:[bool(a) for a in v] for k,v in self.book.items()}
   now=time.perf_counter()
-  readback=bool(s['show'] and self.wall.ext>=self.wall.begin and now-self.wall.ext<.45)
-  s['showMs']=max(0,int((now-self.wall.begin)*1000)) if readback else 0
-  light=self.wall.dm if readback else self.light
+  readback=s['show'] and self.wall.fresh(now)
+  s['showMs']=max(0,int((now-self.wall.begin)*1000)) if s['show'] and self.wall.begin else 0
+  light=self.wall.dm if readback else ([[0]*4]*8 if s['show'] else self.light)
   aim=self.wall.pan if readback else self.aim
   levels=[row[0] for row in light] if s['show'] else self.sentLevels
   if s['show'] and s['outputRoute']=='Micro':levels[7]=0

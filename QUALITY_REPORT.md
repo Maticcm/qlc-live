@@ -1,4 +1,15 @@
-# QLC Live 1.5 · release candidate
+# QLC Live 1.5.1 · release candidate
+
+**Software checks passed. Physical commissioning is outstanding.** [Audit](QUALITY_AUDIT.md) · [Regression results](Documentation/Regression.md) · [Update](Documentation/Updates.md) · [Show PC checklist](Documentation/Commissioning.md)
+
+The follow-up to 1a3716c adds nine verified corrections including Q26 and one creative refinement. Across 36 entries, 32 corrections were rechecked, two visual changes reviewed and two observations remain open. No P0 or P1 issue remains reproducible in the tested software configuration.
+
+- Rechecked queue cancellation, temporary overrides and XL disconnects in simulation. Repeated blackout, rapid track changes and return to Live through QLC+ on loopback. Both muted songs completed with zero stale readings across 1,591 samples.
+- Inspected [interrupted takes before](Documentation/QA/wall-before.png) and [after](Documentation/QA/wall-after.png), [24 AutoLoops](Documentation/QA/wall-loops.png) and the new Autopilot cues for [Faded](Documentation/QA/faded-score.jpg) and [WINSON](Documentation/QA/winson-score.jpg). These are GPU renders. The score sheets use recorded telemetry.
+- Moving recurring SoundSwitch discovery off the main thread eliminated all 13 Art-Net gaps above 40 ms in a matched loopback test. The maximum fell from 57.0 to 25.2 ms. Recheck under production load.
+- Q25 and Q27 remain open. Vendor Qt diagnostics persist and the running Stream Deck host could retain the old plugin. Quit it from the tray and relaunch before use. Verify the USB adapter, real fixtures, controllers, projection, audio latency and emergency controls on site.
+
+## Previous 1.5 verification
 
 **Software regression passed. Event sign-off remains open.** Compared with 9d32574 on Windows x64, QLC+ 5.3.0 and an RTX 3080. [Issue register](QUALITY_AUDIT.md) · [Test record](Documentation/Regression.md) · [Inventory](Documentation/Inventory.md) · [Update](Documentation/Updates.md) · [Commissioning](Documentation/Commissioning.md)
 

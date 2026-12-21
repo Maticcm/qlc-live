@@ -42,10 +42,22 @@ constexpr quint32 kPriorityLookChannelBase = 600;
 constexpr quint32 kPriorityLookChannelCount = 32;
 }
 
+// SetupAPI enumeration can stall the GUI and Art-Net for several frames.
+// Only enumerate on the worker. All device changes stay on the plugin thread.
+class SoundSwitchScan final : public QThread
+{
+public:
+    using QThread::QThread;
+    QList<SoundSwitchDeviceIdentity> found;
+    void run() override { found = enumerateSoundSwitchDevices(); }
+};
+
 SoundSwitchPlugin::~SoundSwitchPlugin()
 {
     if (m_rescanTimer != nullptr)
         m_rescanTimer->stop();
+    if (m_scan)
+        m_scan->wait();
 
     QVector<SoundSwitchDevice *> devices;
     {
@@ -67,7 +79,8 @@ void SoundSwitchPlugin::init()
     m_midiInput = new SoundSwitchMidiInput(this);
     connect(m_midiInput, &SoundSwitchMidiInput::valueChanged,
             this, &SoundSwitchPlugin::midiValueChanged);
-    rescanDevices();
+    // QLC+ needs existing bindings synchronously when restoring its patch.
+    applyDevices(enumerateSoundSwitchDevices());
     m_rescanTimer = new QTimer(this);
     m_rescanTimer->setInterval(2000);
     connect(m_rescanTimer, &QTimer::timeout,
@@ -664,9 +677,21 @@ void SoundSwitchPlugin::rescanDevices()
     if (feedbackRequired && m_midiInput != nullptr)
         m_midiInput->ensureFeedbackConnected();
 
-    const QList<SoundSwitchDeviceIdentity> found =
-        enumerateSoundSwitchDevices();
+    if (m_scan)
+        return;
+    m_scan = new SoundSwitchScan(this);
+    connect(m_scan, &QThread::finished, this, [this] {
+        auto *scan = m_scan;
+        scan->wait();
+        applyDevices(scan->found);
+        m_scan = nullptr;
+        scan->deleteLater();
+    }, Qt::QueuedConnection);
+    m_scan->start();
+}
 
+void SoundSwitchPlugin::applyDevices(const QList<SoundSwitchDeviceIdentity> &found)
+{
     QStringList previousUids;
     QStringList currentUids;
     {

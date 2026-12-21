@@ -250,7 +250,7 @@ Rectangle {
  function cmd(k,x=0){
   if(!online)return
   if(k==="stop"||k==="black"){
-   pendingDrag=null;queue=queue.filter(a=>a[0]==="stop"||a[0]==="black")
+   pendingDrag=null;queue=queue.filter(a=>a[0]==="stop"||a[0]==="black"||a[0]==="loopUp"||a[0]==="strobeOff")
    storeMode=false;writePos=false;writeCue=false
   }
   submitted++

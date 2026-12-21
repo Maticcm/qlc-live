@@ -31,6 +31,7 @@
 #include <array>
 
 class SoundSwitchDevice;
+class SoundSwitchScan;
 class SoundSwitchMidiInput;
 
 class SoundSwitchPlugin final : public QLCIOPlugin
@@ -86,6 +87,7 @@ private:
 
     bool bindingAt(quint32 output, OutputBinding &binding) const;
     void rebuildBindingsLocked();
+    void applyDevices(const QList<struct SoundSwitchDeviceIdentity> &found);
 
 private:
     const bool m_liveDesk = qEnvironmentVariableIsSet("QLC_LIVE_DESK");
@@ -94,6 +96,7 @@ private:
     QSet<QString> m_presentDeviceUids;
     QVector<OutputBinding> m_bindings;
     QTimer *m_rescanTimer{nullptr};
+    SoundSwitchScan *m_scan{nullptr};
     SoundSwitchMidiInput *m_midiInput{nullptr};
     QSet<quint32> m_midiUniverses;
     QSet<quint32> m_feedbackUniverses;

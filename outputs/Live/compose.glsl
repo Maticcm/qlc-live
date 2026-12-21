@@ -9,7 +9,8 @@ uniform vec2 safe,zoom,flip;
 uniform vec3 first,second;
 uniform float turn;
 uniform vec2 size;
-uniform bool blackout,freeze,raw;
+uniform bool blackout,freeze,raw,interrupted;
+uniform float ceiling;
 uniform bool heroA,heroB;
 uniform vec3 gate,gateColor;
 vec3 paint(sampler2D pic,vec2 p,bool hero){
@@ -70,13 +71,15 @@ void main(){
   }else if(pattern==2)col=vec3(floor(p.x*11.)/13.);
   else if(pattern==3)col=vec3(p.x<.333?1.:0.,p.x>=.333&&p.x<.667?1.:0.,p.x>=.667?1.:0.)*.65;
   else {
-   col=mixOut(p);
+   col=interrupted?paint(nowTex,p,heroB):mixOut(p);
    if(!raw && gate.x<.5 && any(greaterThan(gateColor,vec3(0.))))opacity=gate.y;
   }
  }
  // Smooth scenery only. A flash never enters the next frame's history.
  col=clamp(col,0.,1.)*intensity;
- if(!raw)col=prev+clamp(col-prev,-vec3(dt*3.85),vec3(dt*3.6));
+ // A re-take starts in output space. The saved frame already has the crop and color transform.
+ if(interrupted)col=mix(texture(beforeTex,uv).rgb,col,smoothstep(0.,1.,phase));
+ if(!raw)col=min(vec3(ceiling),prev+clamp(col-prev,-vec3(dt*3.85),vec3(dt*3.6)));
  clean=vec4(col,1.);
  frag=vec4(mix(col,gateColor*intensity,opacity),1.);
 }

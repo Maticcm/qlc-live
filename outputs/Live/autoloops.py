@@ -124,10 +124,31 @@ class Loops:
   for i in range(8):
    if mask>>i&1:self.base[i]=self.pending[i]=None
   for token,(_,targets) in list(self.presses.items()):
-   if any(mask>>i&1 for i in targets):del self.presses[token]
+   for i in list(targets):
+    if mask>>i&1:del targets[i]
+   if not targets:del self.presses[token]
   for key,(m,item) in list(self.holds.items()):
    if m&~mask:self.holds[key]=(m&~mask,item)
    else:del self.holds[key]
+ def release(self,token,now=None):
+  self.holds.pop(token,None)
+  pressed=self.presses.pop(token,None)
+  if not pressed or (now is not None and now-pressed[0]<.60):return
+  for i,(base,pending,serial) in pressed[1].items():
+   # If a newer temporary cue covers this one, unwind its saved layer too.
+   for _,targets in self.presses.values():
+    if i not in targets:continue
+    a,b,newer=targets[i]
+    if newer<=serial:continue
+    if b and b[2]==serial:targets[i]=(base,pending,newer)
+    elif a and a[2]==serial:targets[i]=(base,b or pending,newer)
+   if self.pending[i] and self.pending[i][2]==serial:
+    # While the key was down the earlier base may already have changed.
+    self.pending[i]=pending
+   elif self.base[i] and self.base[i][2]==serial:
+    self.base[i],self.pending[i]=base,self.pending[i] or pending
+   elif not self.pending[i] and not self.base[i]:
+    self.base[i],self.pending[i]=base,pending
  def command(self,k,x,beat,now):
   s=self.s;mask=s['mask']
   if k=='loopAim':
@@ -140,12 +161,7 @@ class Loops:
      if mask>>i&1:s['loopPaint'][i]=x
    return
   if k=='loopUp':
-   self.holds.pop(str(x),None)
-   pressed=self.presses.pop(str(x),None)
-   if pressed and now-pressed[0]>=.60:
-    for i,(base,pending,serial) in pressed[1].items():
-     current=self.pending[i] or self.base[i]
-     if current is None or current[2]==serial:self.base[i],self.pending[i]=base,pending
+   self.release(str(x),now)
    return
   if k in ('loopStop','loopOff'):
    self.clear(255 if k=='loopStop' else mask);return
@@ -166,8 +182,9 @@ class Loops:
     off=all((self.pending[i] or self.base[i] or (-1,))[0]==n for i in range(8) if mask>>i&1)
     for i in range(8):
      if mask>>i&1:
-      if off:self.base[i]=self.pending[i]=None
-      else:self.pending[i]=item
+      if not off:self.pending[i]=item
+      elif self.pending[i]:self.pending[i]=None
+      else:self.base[i]=None
    return
   limits={'loopRate':(0,4),'loopSize':(0,100),'loopEnergy':(0,100),'loopPhase':(0,100),'loopFade':(100,1600),'loopRelease':(0,1600),'loopQuant':(0,2),'loopMode':(0,1),'loopReverse':(0,1),'loopBank':(0,1)}
   if k in limits and type(x)==int:s[k]=clamp(x,*limits[k])

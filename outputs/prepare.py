@@ -48,7 +48,7 @@ if not (APP/'QtQuick/Controls/Basic/ScrollBar.qml').is_file():raise RuntimeError
 g=w.g
 if not g.init():raise RuntimeError('No desktop OpenGL context. Check the display driver.')
 try:
- g.window_hint(g.VISIBLE,0);g.window_hint(g.CONTEXT_VERSION_MAJOR,3);g.window_hint(g.CONTEXT_VERSION_MINOR,3)
+ g.window_hint(g.VISIBLE,0);g.window_hint(g.CONTEXT_VERSION_MAJOR,3);g.window_hint(g.CONTEXT_VERSION_MINOR,3);g.window_hint(g.OPENGL_PROFILE,g.OPENGL_CORE_PROFILE)
  win=g.create_window(640,360,'Check',None,None)
  if not win:raise RuntimeError('OpenGL 3.3 required. Install the GPU driver and try again.')
  g.make_context_current(win);g.swap_interval(0)
@@ -58,6 +58,7 @@ try:
  for i in range(len(library)):
   d.current=i
   r.render(d,c,(640,360),i%2==0)
+  if not max(r.out[1].read(components=3)):raise RuntimeError('Empty wall scene: '+library[i][0])
  r.ctx.finish()
  assert r.ctx.error=='GL_NO_ERROR' and max(r.out[2].read(components=3))>0
  print('LED wall verified. All 33 scenes rendered offscreen.')

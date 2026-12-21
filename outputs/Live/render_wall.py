@@ -91,6 +91,7 @@ class Renderer:
   self.hero=Hero(ctx,VERT);self.material={}
   self.tile=self.target((320,180));self.cue=self.target((480,270));self.pre=self.target((480,270),True);self.sample=self.target((480,270))
   self.noise=np.zeros((128,3),'f');self.custom=None;self.q=100
+  self.lastTake=None;self.blending=False;self.interrupted=False
   self.budget=0.;self.samples=0;self.queries=[];self.lastAdjust=-15
  def target(self,size,depth=False,history=False):
   # Program and unflashed history share a single draw. Preview needs only one attachment.
@@ -100,7 +101,9 @@ class Renderer:
  def resize(self,size):
   if self.custom==size:return
   temp=[self.target(size,i<2,history=i>=2) for i in range(4)]
-  if self.out:self.copy(self.out[2],temp[2],-1)
+  if self.out:
+   self.copy(self.out[2],temp[2],-1)
+   if self.interrupted:self.copy(self.out[0],temp[0])
   for f in self.out:
    self.material.pop(f.glo,None)
    if f.depth_attachment:f.depth_attachment.release()
@@ -136,7 +139,7 @@ class Renderer:
   cap=min(.87,c['ceiling']*.01)
   level=1. if raw else c['overall']*.01*min(cap,c['master']*.01*D.gain)
   safe=c['safe']*.005
-  setu(p,heroA=self.material.get(before.glo,False),heroB=self.material.get(after.glo,False),gate=D.gate,gateColor=D.gateColor,beforeTex=0,nowTex=1,historyTex=2,groups=3,phase=1. if raw else D.phase,contrast=c['contrast']*.01,intensity=level,
+  setu(p,interrupted=self.interrupted and not raw,ceiling=1. if raw else cap*c['overall']*.01,heroA=self.material.get(before.glo,False),heroB=self.material.get(after.glo,False),gate=D.gate,gateColor=D.gateColor,beforeTex=0,nowTex=1,historyTex=2,groups=3,phase=1. if raw else D.phase,contrast=c['contrast']*.01,intensity=level,
    spatial=D.spatial,chase=D.chase,scatter=D.env['scatter']*c['sync']*.01,dt=D.dt,groupGain=c['sync']*.005,
    transition=D.transition,pattern=0 if raw else c['pattern'],safe=(safe,safe),zoom=tuple((1-c[k]*.02)*100/c['fit'] for k in ('cropX','cropY')),
    flip=(1.-2*c['flipX'],1.-2*c['flipY']),first=D.pal[0],second=D.pal[1],turn=c['turn']*math.pi*.5,
@@ -165,8 +168,17 @@ class Renderer:
   a,b,old,new=self.out
   self.update(D,c)
   if not D.black and not D.frozen:
-   if D.phase<1:self.draw(D.previous,a)
+   if self.lastTake!=D.seq:
+    # On a re-take start at the clean displayed composite, not the skipped destination.
+    self.interrupted=self.blending and D.phase<1
+    if self.interrupted:self.copy(old,a,-1)
+    self.lastTake=D.seq
+   self.blending=D.phase<1
+   if not self.blending:self.interrupted=False
+   elif not self.interrupted:self.draw(D.previous,a)
    self.draw(D.current,b)
+  elif D.black:
+   self.blending=self.interrupted=False
   self.compose(D,c,a,b,old,new)
   if monitor:
    self.draw(c['cue'],self.pre)
@@ -230,6 +242,21 @@ def test(R,D):
   if c['black']:assert max(R.out[2].read(components=3))==0
   if i%90==0:R.ctx.finish()
  R.ctx.finish();print('7200 simulated frames',time.perf_counter()-t,R.ctx.error)
+ # Restart a dissolve twelve frames in. The new transition must begin at the
+ # displayed clean composite, even if the skipped scene is much brighter.
+ c.update(transition=0,duration=1600,overall=100,master=100,ceiling=85,black=0,echo=0,mode=0,pattern=0)
+ D=Director()
+ for i in range(90):
+  now=t+122+i/60;d=m.wall.packet(m,now)
+  dest=25 if i<60 else 27 if i<72 else 29
+  d['c']=dict(c,live=dest,ceiling=10 if i>=85 else 85)
+  d['take']=dest;D.queue.append(d);D.frame(now)
+  R.render(D,d['c'],(640,360),False)
+  if i==71:before=R.out[2].read(components=3)
+  if i==72:assert before==R.out[2].read(components=3)
+  if i==85:assert max(R.out[2].read(components=3))<=26
+ assert max(before)>26 and R.ctx.error=='GL_NO_ERROR'
+ print('Interrupted wall transition and immediate ceiling passed')
 def main():
  global cache
  sim='--test' in sys.argv

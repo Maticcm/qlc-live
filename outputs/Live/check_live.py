@@ -103,13 +103,38 @@ def exercise(m, clock):
         m.act('loopStop');advance()
         assert m.s['loops']==[-1]*8
     print('24 full phrases with LED scores, max sampled head 1 deg/s',*[round(x,2) for x in travel])
-    m.act('loop',[4,'uiA']);advance()
+    m.act('loop',[4,'uiA']);advance();m.act('loopUp','uiA')
     m.act('loop',[7,'uiB']);advance(.72);m.act('loopUp','uiB');advance()
     assert m.s['loops']==[4]*8
-    m.act('loopMode',1);m.act('loop',[8,'xlA']);advance()
+    m.act('loopQuant',2);m.act('sync');advance(.13)
+    for expected in [6,-1]:
+        m.act('loop',[6,'ui6']);advance();m.act('loopUp','ui6')
+        assert m.s['queued']==[expected]*8 and m.s['loops']==[4]*8
+    m.act('loopQuant',0)
+    m.act('loop',[1,'ui1']);advance(.35)
+    m.act('loop',[2,'ui2']);advance(.36)
+    m.act('loopUp','ui1');advance(.33)
+    assert m.s['loops']==[2]*8
+    m.act('loopUp','ui2');advance()
+    assert m.s['loops']==[4]*8
+    m.act('loop',[7,'ui7']);advance(.15)
+    m.act('group',1);m.act('loopOff');advance(.55)
+    m.act('loopUp','ui7');advance()
+    assert m.s['loops']==[-1]*4+[4]*4
+    m.act('group',0);m.act('loopStop')
+    m.act('loop',[4,'base']);advance()
+    m.deckSeen=clock[0];m.act('loop',[8,'xlLost']);advance(.1)
+    assert m.s['loops']==[8]*8
+    m.act('deckReset');advance()
+    assert m.s['loops']==[4]*8
+    m.deckSeen=clock[0];m.act('loop',[8,'xlLost']);advance(.1);advance(1.6)
+    assert m.s['loops']==[4]*8 and not m.auto.presses
+    m.deckSeen=clock[0];m.act('loopMode',1);m.act('loop',[8,'xlA']);advance()
+    assert m.s['loops']==[8]*8
     m.deckSeen=clock[0];advance(1.6)
     assert m.s['loops']==[4]*8
     m.act('loopStop');m.act('sync')
+    print('Pending cancellation, overlapping holds, group release, XL reconnect and lost key-up passed')
     for _ in range(36000):m.tick(clock[0]+.1);clock[0]+=.1
     assert abs(m.beat-7200)<.0001
     print('1 h synthetic 120 BPM clock error in beats',abs(m.beat-7200))
@@ -154,6 +179,102 @@ async def midi(m):
     await unit.input([144,3,127]);assert 3 in m.flash
     unit.disconnect();assert not m.touched and 3 not in m.flash
     print('6 virtual MCU banks, 48 faders, 96 row keys, 8 encoders and motor echo rejection passed')
+
+
+def transport(m,clock):
+    """Cover native show ownership and the first frame back in the live mixer."""
+    with patch.object(mix,'show_media',return_value={}):
+        m.act('show',61)
+        w=m.wall
+        now=clock[0]
+        assert w.packet(m,now)['black'] and m.state()['showMs']==0
+        w.begin=now-20
+        w.ext=now
+        w.dm=[[122,31,32,33] for _ in range(8)]
+        w.pan=[[p,12.] for p in (5.,2.,-2.,-5.)]
+        assert m.state()['showMs']==20000 and m.s['meters'][0]>0
+        m.act('show',161)
+        assert not any(m.state()['meters']) and not m.s['showMs']
+        assert w.packet(m,now)['black'] and not any(w.packet(m,now)['light'][0])
+        w.begin=now-1
+        w.ext=now
+        assert m.state()['showMs']==1000
+        clock[0]+=.5
+        assert not any(m.state()['meters']) and m.s['showMs']==1500
+        assert w.packet(m,clock[0])['black']
+        w.ext=clock[0]
+        m.act('live')
+        assert m.aim==w.pan and not any(any(row) for row in m.vel)
+        clock[0]+=.02
+        m.frame(clock[0])
+        assert all(abs(q-z)<.65 for a,b in zip(m.aim,w.pan) for q,z in zip(a,b))
+        m.act('stop')
+    print('Show handoff, meter expiry, continuous timer and return pose passed')
+
+
+def wall_handoff(m,clock):
+    """A beat-quantized GO should never show the underlying standby scene."""
+    from director import Director
+    m.act('group',0);m.act('live');m.act('sync')
+    m.act('loopMode',0);m.act('loopQuant',0)
+    m.act('loop',[0,'test']);clock[0]+=.12;m.frame(clock[0])
+    w=m.wall
+    w.c.update(linkLoops=1,transition=7,live=25,cue=26,auto=0,delay=100)
+    start=clock[0]
+    first=w.packet(m,start)
+    assert first['c']['live']==29
+    m.act('wall',['go',0])
+    wait=w.packet(m,start+.03)
+    assert wait['c']['live']==29 and w.pending==26
+    after=w.packet(m,start+.55)
+    assert after['c']['live']==26 and not after['score']
+    d=Director()
+    d.queue.append(wait);d.frame(start+.03)
+    d.queue.append(after);d.frame(start+.55)
+    assert d.current==29 and d.transition==first['c']['transition']
+    d.frame(start+.66)
+    assert d.current==26 and d.transition==7
+    m.act('stop')
+    print('Quantized manual take and delayed wall transition passed')
+
+
+def show_score(m,clock):
+    from director import Director
+    w=m.wall
+    w.c.update(live=25,hold=0,auto=1,transition=0,delay=0)
+    director=Director()
+    for show,rows in wall.show_cues.items():
+        w.begin=clock[0]
+        m.s['show']=show
+        w.pan=m.aim;w.dm=[[110,120,240,240]]*8
+        for i,(at,scene,transition,duration) in enumerate(rows):
+            assert not i or at>rows[i-1][0]
+            if i:
+                w.ext=w.begin+at-.001
+                assert w.packet(m,w.ext)['c']['live']==rows[i-1][1]
+            clock[0]=w.ext=w.begin+at+.001
+            packet=w.packet(m,w.ext)
+            director.queue.append(packet);director.frame(w.ext)
+            assert director.current==scene and director.transition==transition
+            assert director.next==(rows[i+1][1] if i+1<len(rows) else 25)
+            assert director.pick is None and w.c['live']==25
+        m.s['show']=0
+        assert w.packet(m,clock[0]+.01)['c']['live']==25
+        clock[0]+=1.
+    m.s['show']=61
+    w.begin=w.ext=clock[0]
+    assert w.packet(m,w.ext)['c']['live']==26
+    w.change('hold',1,0,90)
+    clock[0]+=55.;w.ext=clock[0]
+    assert w.packet(m,w.ext)['c']['live']==26
+    w.change('hold',0,0,90)
+    assert w.packet(m,w.ext)['c']['live']==29
+    w.change('cue',25,0,90);w.change('go',0,0,90)
+    assert w.packet(m,w.ext)['c']['live']==25 and not w.c['auto']
+    w.change('auto',1,0,90)
+    assert w.packet(m,w.ext)['c']['live']==29
+    m.act('stop')
+    print('Both wall scores, 26 cue boundaries, Hold, manual GO, rejoin and program return passed')
 
 
 def failures(d):
@@ -231,6 +352,7 @@ def main():
             m.auto.clear(255)
             exercise(m,clock)
             m.saveMix();assert mix.Mixer().s['resume']
+            transport(m,clock);wall_handoff(m,clock);show_score(m,clock)
         asyncio.run(midi(m))
         failures(d)
         for bpm in (90,120,128,140,155):

@@ -2,7 +2,7 @@
 from mix import Mixer,defaults,P,cfg,slots
 from surface import Surface,legacy
 from local_qlc import APP,headers,initialize,STATE
-import os,json,asyncio,time,socket,subprocess,urllib.request,sys,rtmidi,traceback
+import json,asyncio,time,socket,subprocess,urllib.request,sys,rtmidi,traceback
 from websockets.asyncio.client import connect
 from theme import theme,root
 PORT=18490
@@ -17,7 +17,7 @@ def subscribe():
 class Session:
  def __init__(self,ws):
   self.ws=ws;self.mix=Mixer();self.values=self.mix.v;self.ready=False
-  self.queue=asyncio.Queue();self.previous={};self.playing=0;self.probe=0
+  self.queue=asyncio.Queue();self.previous={};self.playing=0;self.probe=0;self.transport=0
  def action(self,k,value):self.queue.put_nowait(f'{k}|{value}');self.mix.push.set()
  async def command(self,k,value):
   if not self.ready:return False
@@ -53,7 +53,7 @@ class Session:
    if p[:2]==['QLC+API','getFunctionStatus'] and self.probe:
     if p[-1]=='Stopped' and self.probe==self.playing==self.mix.s['show']:self.mix.act('stop')
     self.probe=0
-   if p[:2]==['QLC+API','getChannelsValues'] and self.playing:
+   if p[:2]==['QLC+API','getChannelsValues'] and self.playing and self.mix.wall.begin and self.transport==self.mix.transport:
     self.mix.wall.external(p);continue
    if p[0]=='GM_VALUE':
     self.mix.reportMaster(int(p[1]),time.perf_counter())
@@ -66,7 +66,7 @@ class Session:
     self.mix.event(int(p[0]),int(p[2]),time.perf_counter(),self.action)
   raise ConnectionError('QLC+ closed')
  async def send(self):
-  last=0;check=0;poll=0
+  last=0;check=0;poll=0;settle=0
   while True:
    while not self.queue.empty():await self.ws.send(self.queue.get_nowait())
    now=time.perf_counter()
@@ -77,7 +77,8 @@ class Session:
     self.previous.clear()
     await self.ws.send('QLC+API|getWidgetsList');check=now+1.5
    target=self.mix.s['show']
-   if target!=self.playing:
+   if target!=self.playing or (target and self.transport!=self.mix.transport):
+    self.transport=self.mix.transport
     self.previous={};self.probe=0
     if self.playing:await self.ws.send(f'QLC+API|setFunctionStatus|{self.playing}|0')
     await self.ws.send('QLC+API|sdResetUniverse|1')
@@ -85,15 +86,19 @@ class Session:
     self.mix.flash.clear()
     self.mix.light=[[0.]*4 for _ in range(8)]
     self.playing=target
-    if target:
-     await asyncio.sleep(.1)
-     self.mix.wall.begin=time.perf_counter()
-     self.mix.wall.ext=0
-     if self.mix.s['show']==target:await self.ws.send(f'QLC+API|setFunctionStatus|{target}|1')
-     poll=now+.9
+    settle=now+.1 if target else 0
     continue
    if target:
     self.mix.tick(now)
+    if settle:
+     # Let QLC+ release the last sequence, but keep servicing stop and blackout.
+     if now<settle:
+      await asyncio.sleep(min(.005,settle-now));continue
+     settle=0
+     self.mix.wall.begin=now
+     self.mix.wall.ext=0
+     await self.ws.send(f'QLC+API|setFunctionStatus|{target}|1')
+     poll=now+.8
     if now>=getattr(self,'channels',0):
      await self.ws.send('QLC+API|getChannelsValues|1|101|170');self.channels=now+.04
     if now>=poll:

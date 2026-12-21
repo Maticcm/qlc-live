@@ -4,7 +4,7 @@
   "Name": "QLC Live XL",
   "Author": "DJ Lighting",
   "Description": "Live control and feedback for the QLC+ Live console and school rig.",
-  "Version": "1.5.0.0",
+  "Version": "1.5.1.0",
   "CodePath": "plugin.mjs",
   "Icon": "images/plugin",
   "Category": "QLC Live XL",

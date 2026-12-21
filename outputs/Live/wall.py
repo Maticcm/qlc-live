@@ -32,6 +32,17 @@ scores=[
  ('Stairwell',[28],2,'step'), ('Backspin',[25],8,'orbit'), ('Heatwave',[32],8,'wave'),
  ('Cut Glass',[27],7,'cross'), ('Aftershock',[30],4,'impact'), ('Slipstream',[26],2,'rush'),
  ('Switchback',[29],2,'bounce'), ('Cathedral',[28],3,'lift'), ('Last Train',[32,32,26,26,30,30,23,23],4,'rush')]
+# Launch-relative seconds from the two native workspaces. Scene, transition, fade ms.
+# Faded opens the iris to a landscape. WINSON interrupts the architecture with a bare piano interlude.
+show_cues={
+ 61:((0,26,0,1100),(32.126,30,3,2000),(54.793,29,7,100),(76.126,28,2,670),
+     (97.459,25,0,1850),(118.793,26,9,1800),(140.125,30,3,1350),
+     (152.126,32,7,100),(173.459,29,4,670),(194.793,26,0,2300)),
+ 161:((0,25,0,900),(24.798,28,3,1160),(49.570,27,4,750),(60.160,24,1,640),
+      (65.056,23,7,100),(77.443,29,2,385),(86.720,26,0,1260),(101.446,25,9,1150),
+      (114.600,28,3,900),(139.390,32,0,1400),(151.760,24,4,640),(161.040,27,3,350),
+      (164.153,23,7,100),(173.440,29,2,390),(182.730,28,3,500),(188.930,32,0,1400))
+}
 trans=['Dissolve','Through black','Wipe','Iris','Zoom','Disperse','Defocus','Beat cut','Refraction','Colour match']
 # gain / scale / velocity / camera / attack ms / release ms
 maps=dict(pulse=[23,10,9,3,20,112],chase=[8,1,16,1,35,135],sweep=[0,0,9,0,95,210],
@@ -88,7 +99,7 @@ class Wall:
   self.countEpoch=None;self.c.update(mode=0,pattern=0,spout=0,freeze=0,hold=0)
   self.c['mapping']={**json.loads(json.dumps(maps)),**self.c['mapping']}
   self.status={};self.catalog=0;self.devices=[];self.audio={};self.dirty=time.perf_counter() if migrate else 0;self.seen=0;self.poll=0;self.rev=0
-  self.link=None;self.returning=False;self.queued=-1;self.linkSince=0
+  self.song=None;self.showing=False;self.link=None;self.returning=False;self.queued=-1;self.linkSince=0
   self.events=deque(maxlen=18);self.ext=0;self.begin=0;self.history=[];self.take=0;self.pending=-1;self.due=0
   self.lanes=[[0]*9 for i in range(8)];self.cut=0
   self.lastRise=[-10]*8;self.previous=[0]*8;self.base=[0]*8;self.restart=False;self.idle=False
@@ -128,12 +139,12 @@ class Wall:
   elif k in ('go','prev','next','pick'):
    if c['freeze'] or c['hold']:return
    manual=k!='pick'
-   if not manual and (not c['auto'] or self.pending!=-1 or self.link):return
+   if not manual and (self.showing or not c['auto'] or self.pending!=-1 or self.link):return
    if manual and self.link:
     c['linkLoops']=0
    target=v if not manual else c['cue']
    if k in ('prev','next'):
-    base=self.link['id'] if self.link else c['live'];lo,hi=(23,len(library)) if base>=23 else (0,23)
+    base=self.link['id'] if self.link else self.song[1] if self.song else c['live'];lo,hi=(23,len(library)) if base>=23 else (0,23)
     target=lo+(base-lo+(1 if k=='next' else -1))%(hi-lo)
    if manual:c['auto']=0;self.countEpoch=None
    self.pending=target
@@ -173,6 +184,8 @@ class Wall:
   # The most recent resolved launch owns the wall. Other groups still contribute spatial colour and level.
   top=max((item for item in m.auto.prev if item),key=lambda p:p[2],default=None) if live and c['linkLoops'] else None
   if not top:
+   # GO takes ownership at the queued beat. Keep the current picture until then.
+   if self.link and live and self.pending>=0 and t<self.due:return
    if self.link:
     self.take=t;self.returning=True;self.link=None
    return
@@ -189,26 +202,47 @@ class Wall:
   self.link=dict(id=scene,name=name,index=i,serial=serial,beat=b,part=part,bar=bar,bars=s['loopBars'][i],
    gesture=gesture,age=t-self.linkSince,sign=-1 if reverse else 1,size=size*s['loopSize']*.01,
    energy=gain,notes=notes,cut=cut)
+ def score_show(self,show,elapsed,t):
+  c=self.c
+  self.showing=bool(show)
+  if not show:
+   if self.song:
+    self.song=None;self.take=t;self.returning=True
+   return
+  if not c['auto'] or c['hold'] or c['freeze']:return
+  cues=show_cues[show]
+  index=next(i for i in reversed(range(len(cues))) if elapsed>=cues[i][0])
+  _,scene,transition,duration=cues[index]
+  next_scene=cues[index+1][1] if index+1<len(cues) else c['live']
+  cue=(show,scene,transition,duration,next_scene)
+  if self.song!=cue:
+   self.song=cue;self.take=t;self.returning=False;self.pending=-1
+ def fresh(self,t):
+  return self.begin>0 and self.ext>=self.begin and 0<=t-self.ext<.45
  def song_clock(self,show,t):
   bpm,zero=(90,.126) if show==61 else (155,.024)
-  return bpm,(t-self.begin-zero)*bpm/60
+  return bpm,(t-self.begin-zero)*bpm/60 if self.begin else 0.
  def packet(self,m,t):
   c=self.c;s=m.s
-  show=bool(s['show']);valid=show and t-self.ext<.45 and self.ext>=self.begin
+  show=bool(s['show']);valid=show and self.fresh(t)
   bpm=s['bpm'];beat=m.beat+(t-m.last)*bpm/60
-  elapsed=t-self.begin if show else 0
+  elapsed=t-self.begin if show and self.begin else 0
   if show:
    bpm,beat=self.song_clock(s['show'],t)
   self.showrate=bpm;self.showclock=beat if show else None
   live=bool(m.armed and m.v[10]) and not show
   self.followLoops(m,t,live)
+  self.score_show(s['show'],max(0.,elapsed),t)
   if self.pending>=0 and t>=self.due and not (c['hold'] or c['freeze'] or s['frozen']):
    n=self.pending;self.pending=-1
+   if self.song:self.song=None;self.returning=False;self.take=t
    if n!=c['live']:
     self.history=([c['live']]+[j for j in self.history if j!=c['live']])[:8]
     c['live']=n;self.returning=False;self.take=t;self.stamp('take',n);self.dirty=t
   light=self.dm if valid else [[self.base[i] if s['strobing'] else m.sentLevels[i],*map(round,row[1:])] for i,row in enumerate(m.light)]
-  if self.link:c=dict(c,live=self.link['id'],transition=self.link['cut'],duration=s['loopFade'])
+  if show and not valid:light=[[0]*4]*8
+  if self.song:c=dict(c,live=self.song[1],transition=self.song[2],duration=self.song[3])
+  elif self.link:c=dict(c,live=self.link['id'],transition=self.link['cut'],duration=s['loopFade'])
   elif self.returning:c=dict(c,transition=0,duration=max(100,s['loopRelease']))
   if self.countEpoch is not None and c['live']==31:c=dict(c,transition=7)
   a=self.audio if s['audioEnabled'] and t-self.audio.get('t',-10)<.45 else {}
@@ -219,7 +253,7 @@ class Wall:
   return dict(t=t,c=c,live=live,score=self.link,countdown=count,hz=s['hz'],gateTime=m.last,black=bool(m.v[14] or self.cut>t or (show and not valid)),freeze=s['frozen'],
    clock=beat,bpm=bpm,elapsed=elapsed,tempo=s['audioBpm'],tracking=s['audioState']=='tracking',
    loops=s['loops'],loopClock=m.auto.clock,loopRate=s['loopRate'],direction=s['loopReverse'],rate=s['rate'],mask=s['mask'],
-   gm=m.v[15]/255,show=s['show'],lanes=self.lanes,light=light,aim=self.pan if valid else m.aim,
+   gm=m.v[15]/255,show=s['show'],songNext=self.song[4] if self.song and c['auto'] else None,lanes=self.lanes,light=light,aim=self.pan if valid else m.aim,
    pulse=s['pulse'],roll=(m.beat-m.anchor)*2**s['division'],crest=s['pulseGlow'],division=s['division'],
    gate=s['strobing'],gateMask=m.gateMask,gatePhase=m.gatePhase,depth=s['strobeDepth'],laser=s['laserOn'],hit=bool(m.flash),
    events=list(self.events),audio=a,take=self.take,history=self.history,waiting=self.pending,ui=t-self.poll<.45)

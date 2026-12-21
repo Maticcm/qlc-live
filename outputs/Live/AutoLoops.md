@@ -1,4 +1,4 @@
-# Live performance · AutoLoops and XL 1.5
+# Live performance · AutoLoops and XL 1.5.1
 
 [Start Live](Start%20Live.cmd) · Home keys · Bank A · Bank B
 
@@ -27,7 +27,7 @@ Try blue Spots and an amber/pink pair on PARs. Select just the PARs and press **
 ## Play a phrase
 
 1. Choose All, set a base look and enable output. Open AutoLoops in QLC+ or press Home row 2 key 1 on XL. Press that same key again for Back Live from either bank. The next three keys trigger Crossfire, Drop Attack and Final Boss.
-2. Choose Now, Beat or Bar. In Latch, tap to run and tap again to release. Holding a pad for 600 ms or more restores its previous assignment on release. In Hold mode even a short press is temporary.
+2. Choose Now, Beat or Bar. In Latch, tap to run and tap again to release. Holding a pad for 600 ms or more restores its previous assignment on release. In Hold mode even a short press is temporary. Tapping the queued pad again cancels the replacement and keeps the current loop. Releasing a group while holding a pad leaves the other fixtures under the hold until key-up. Losing the controller connection releases temporary assignments.
 3. Try Reactor on Spots and Sidechain on PARs. Both share the clock. Switch Spots to Collision for the last two bars. On the drop, select All and trigger Drop Attack.
 4. Use Artist for scored colors or A / B for each fixture’s own pair. Energy scales intensity over the underlying levels. Size changes travel. Phase shifts the phrase by up to one bar. Reverse changes direction. Fade and Release control transitions. The loop multiplier runs from ¼× to 4× independently of the ordinary FX multiplier.
 5. On XL, Go to A or Go to B changes banks. Energy cycles 55, 75, 90 and 100 percent. Release clears the selection’s loops. Stop FX clears all AutoLoops. Stop all also stops live output. Use the plugin-provided profile for linked navigation.

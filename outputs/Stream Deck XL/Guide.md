@@ -4,11 +4,11 @@
 
 [Start Live](../Live/Start%20Live.cmd) · [QLC+ console guide](../Live/Operator%20guide.md) · [X-Touch](../Live/X-Touch.md)
 
-Choose **QLC Live XL** on the XL. Start Live opens QLC+ and the GPU wall. Keep the console engine running. **Open Live** on the keys means the console is offline. Wait for the BPM number before playing. Offline presses are discarded.
+Choose **QLC Live XL** on the XL. Start Live opens QLC+ and the GPU wall. Keep the console engine running. **Open Live** on the keys means the console is offline. Wait for the BPM number before playing. Offline presses are discarded. A reconnect releases temporary XL loops and leaves latched assignments intact.
 
 **First look** — Press Fixtures → All, then Home → Vocal. If output is stopped, press Output once. Set the grand master on the X-Touch or in QLC+. Tap BPM four times. Press Pulse on the first beat of the build, Faster at each lift and Drop on the downbeat. End Roll cancels the build.
 
-## Linked navigation · version 1.5
+## Linked navigation · version 1.5.1
 
 **One press back to Live.** On Home press row 2, key 1 to open AutoLoops. On either bank the same key reads **Back Live**. This returns to the performance controls while your effects continue. The bottom **Output** key controls the lights and does not navigate.
 
@@ -129,7 +129,7 @@ The complete set of twelve looks applies to the selected fixtures. The regular D
 
 ## Installation and verification
 
-Version 1.5 packages ten pages with 70 native shortcuts and 250 dynamic keys. Use the plugin-installed **QLC Live XL** profile for two-way control. An existing seven-page installation uses three extra dynamic pages on Home, with the older top-row legends intact. Its former Atmosphere and Cinema shortcuts have moved to Presets. [Elgato restricts profile switching](https://docs.elgato.com/streamdeck/sdk/references/websocket/plugin/) to profiles distributed by the plugin. A manually imported copy may lack reverse navigation. The plugin installer includes the XL profile. The standalone profile is for recovery if the plugin is installed and the profile is missing. Importing it again may create a duplicate.
+Version 1.5.1 packages ten pages with 70 native shortcuts and 250 dynamic keys. Use the plugin-installed **QLC Live XL** profile for two-way control. An existing seven-page installation uses three extra dynamic pages on Home, with the older top-row legends intact. Its former Atmosphere and Cinema shortcuts have moved to Presets. [Elgato restricts profile switching](https://docs.elgato.com/streamdeck/sdk/references/websocket/plugin/) to profiles distributed by the plugin. A manually imported copy may lack reverse navigation. The plugin installer includes the XL profile. The standalone profile is for recovery if the plugin is installed and the profile is missing. Importing it again may create a duplicate.
 
 QLC+ owns audio and Art-Net output. The integrated Live engine supplies shared selection, effects and timing to QLC+, X-Touch and the deck over loopback. The plugin keeps no independent show file. Graphics use Lucide icons under the license included in the plugin.
 

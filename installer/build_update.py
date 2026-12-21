@@ -13,7 +13,7 @@ dll = Path(sys.argv[1]) if len(sys.argv)>1 else repo/'work/plugin-build/soundswi
 sha = hashlib.sha256(dll.read_bytes()).hexdigest().upper()
 if sha not in (here/'Setup.ps1').read_text(encoding='ascii'):
     raise SystemExit('Verify the native build and pin its SHA256 in Setup.ps1 first.')
-bundle = here/'QLC-Live-1.5.zip'
+bundle = here/'QLC-Live-1.5.1.zip'
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for folder in (live,live/'Fixtures',outputs/'Stream Deck XL'):
         for f in sorted(folder.iterdir()):
@@ -27,7 +27,8 @@ with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         z.write(repo/'work/plugin-build-source'/f,'Notices/'+f)
     for f in ('QUALITY_REPORT.md','QUALITY_AUDIT.md'):
         z.write(repo/f,f)
-    for f in sorted((repo/'Documentation/QA').glob('*.png')):
+    for f in sorted((repo/'Documentation/QA').iterdir()):
+        if f.suffix not in ('.png','.jpg'):continue
         z.write(f,'Documentation/QA/'+f.name)
     for f in sorted((repo/'Documentation').glob('*.md')):
         z.write(f,'Documentation/'+f.name)

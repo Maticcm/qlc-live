@@ -2,7 +2,7 @@
 uniform float t,ar,zoom,roll,pixel,beat,high,detail,drive,energy,build,release,impact,rest,openGate,breath,turn,bar,hit,ink,travel,cam;
 uniform vec3 A,B;
 uniform vec2 offset;
-uniform vec4 lights,aim;
+uniform vec4 lights,aim,columns;
 uniform int scene;
 uniform sampler2D title;
 uniform int word;
@@ -240,7 +240,12 @@ void main(){
    float y=.87+.16*cos(x*2.3+t*.72+z)+.21*sin(z*1.85-x*.73-ts);
    p=vec3(x,y*s,z);
    float fold=(.21+.53*build+.82*release+.15*hit)*sin(z*.85-ts+.43*sin(t*.41));
-   p.xy=rot(fold+x*.066)*p.xy;
+   // Interpolate across the fixture span so the ribbon has no hard lane boundaries.
+   float lane=clamp(x*.48+1.5,0.,2.999);
+   int j=int(lane);
+   float lift=mix(columns[j],columns[j+1],smoothstep(0.,1.,fract(lane)));
+   p.y+=s*.34*lift*sin(z*1.23-ts);
+   p.xy=rot(fold+x*.066+s*.18*lift)*p.xy;
    p.y+=.12*sin(2.*x-.65*t+z)*(.51+detail);
    tone=.5+s*.42;material=3.;
   }else{
@@ -255,17 +260,21 @@ void main(){
    vec3 grid=vec3(id%8,(id/8)%8,id/64)-3.5;
    vec3 radial=normalize(grid);
    float layer=rnd(uint(id+7));float row=(grid.y+3.5)/7.;
+   // Four two-cell slabs answer the actual left-to-right accents.
+   float column=columns[(id%8)/2];
    float expand=sat(mix(.085+.08*sin(ts*1.12+.55*row),.93,build)+.88*impact+.27*release*(1.-release));
    float fly=smoothstep(.12*.9*row,.96,expand);
    p=corner*.105;
    p.xz=rot(fly*layer*4.)*p.xz;
    p.yz=rot(fly*(1.-layer)*3.)*p.yz;
    p+=grid*.227+radial*fly*(.41+layer*1.25);
+   p.z-=column*.92*(1.-fly);
+   p.y+=column*.32*(1.-fly)*sign(grid.y);
    p.xz=rot(ts*.47+.31+fly*row*1.33)*p.xz;p.yz=rot(.48+.25*sin(ts*.83))*p.yz;
    p.xy=rot(.11*cos(ts)+.58*fly)*p.xy;
    p.z+=4.12+fly*2.17;
    tone=.5+.48*sin(grid.x*.61+grid.y*.42+ts);material=5.;
-   shine=.2+.8*halo(dot(grid,vec3(.16,.18,.11))-.71*sin(t*.97),.17);
+   shine=.2+column*1.25+.8*halo(dot(grid,vec3(.16,.18,.11))-.71*sin(t*.97),.17);
   }else{
    bool cathedral=scene==28;
    int kinds=cathedral?5:6;
@@ -401,8 +410,11 @@ void main(){
   p.xy=rot(-.39+.08*sin(t*.17))*p.xy;
   p.z+=5.82-1.6*release-.84*build;
   if(y<.19)p=vec3((x-.5)*9.,(y/.19-.5)*6.,.6+limb*8.);
-  float d=distance(1.78*p.xy/p.z,vec2(-.43+.28*cos(.23*t),.15+.09*sin(.17*t)));
+  vec2 center=vec2(-.43+.28*cos(.23*t),.15+.09*sin(.17*t));
+  vec2 satPos=center+vec2(.61*cos(t*.28*.66),.29*sin(t*.28*.66)-.26);
+  float d=distance(1.78*p.xy/p.z,center);
   g=(1.1+3.3*pow(rnd(id+847u),4.))*smoothstep(.31,.38,d-.09*build-.19*release);
+  g*=smoothstep(.073,.092,distance(1.78*p.xy/p.z,satPos));
   g*=smoothstep(.58,1.3,p.z)*(1.-smoothstep(7.7,8.6,p.z));
   w=1.95+.58*high+.76*impact;
   light=tint(y);

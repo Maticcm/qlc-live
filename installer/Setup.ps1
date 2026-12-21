@@ -13,7 +13,7 @@ if($verify){
     $pluginRoot=Join-Path $dest 'TestPlugins'
 }
 $checks=@{
- 'Lighting.zip'='3f3fca17115057afd8faa216bcdcadafb6e12585e384353a98bb1882235dad63'
+ 'Lighting.zip'='d4f018aa32c5af79d2c7d4ceabd1120c1a43fd6265901aa81dab71b387c4463e'
  'StreamDeck.msi'='65c1c2c1709c6b95aa1ea5671d314feebe03803a1ecdb1386165c5e7c0c08556'
  'VC_redist.x64.exe'='cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b'
 }
@@ -81,7 +81,7 @@ $runtime=Join-Path $dest 'runtime'
 if($LASTEXITCODE){throw 'Creating the application Python environment failed.'}
 $py=Join-Path $runtime 'Scripts\python.exe'
 Confirm-FileHash "$dest\App\qlcplus5.exe" 'E97AC1410814E62A0E95D3588BB2AA138305CF75DEAC4F313000BF1810FD9B2B'
-Confirm-FileHash "$dest\App\Plugins\soundswitch.dll" 'C256C29E19737FFE94C9BD020049386D3AC8B919FD19C859150156E1E8B78F0F'
+Confirm-FileHash "$dest\App\Plugins\soundswitch.dll" '26DAE5C5F4C7BF8A668C1DF9077B60A8124CCCEA68368E0CE72592A8ED332F9D'
 $mode=if($fresh){'--install'}else{'--check'}
 & $py -B -X utf8 "$dest\prepare.py" $mode
 if($LASTEXITCODE){throw "Application check failed under $dest. See the first error above."}

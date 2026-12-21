@@ -247,7 +247,17 @@ int main(int argc, char *argv[])
     std::cout << "Loaded: " << plugin->name().toStdString() << '\n';
     if (!microValid && !controlOneValid)
     {
-        std::cout << "PASS: plug-in ABI and virtual priority output; "
+        // Repeated manual refresh must coalesce, and shutdown must join
+        // an in-flight Windows device query before unloading the plugin.
+        plugin->configure();
+        plugin->configure();
+        if (!loader.unload())
+        {
+            std::cerr << loader.errorString().toStdString() << '\n';
+            return 21;
+        }
+        QCoreApplication::processEvents();
+        std::cout << "PASS: plug-in ABI, virtual priority output and shutdown during scan; "
                      "no physical hardware attached\n";
         return 0;
     }

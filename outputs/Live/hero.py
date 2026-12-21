@@ -34,7 +34,7 @@ class Hero:
     beat=D.beat,high=D.hi,detail=D.detail,drive=D.drive,energy=D.energy,build=D.tension,release=D.reveal,
     impact=D.impact,rest=D.rest,openGate=D.openness,breath=.5+.5*math.sin(D.t*.72),turn=D.spin,
     bar=D.bar,hit=min(1.,D.kick*.63+D.env['pulse']*.74+D.env['accent']*.51),ink=D.spatial,travel=D.age-D.start,
-    cam=c['camera']*.01,offset=tuple(x*.71 for x in D.offset),lights=D.light4,aim=D.aim4,A=D.pal[0],B=D.pal[1],title=5,word=D.word)
+    cam=c['camera']*.01,offset=tuple(x*.71 for x in D.offset),lights=D.light4,columns=tuple(x*D.columnGain for x in D.columns),aim=D.aim4,A=D.pal[0],B=D.pal[1],title=5,word=D.word)
  def draw(self,i,target):
   ctx=self.ctx
   args=dict(self.params,scene=i,pixel=2./target.height)

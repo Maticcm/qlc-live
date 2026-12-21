@@ -1,4 +1,35 @@
-# Regression record · QLC Live 1.5
+# Regression record · QLC Live 1.5.1
+
+## 1.5.1 follow-up
+
+Baseline 1a3716c. First repeat the [check_live.py](../outputs/Live/check_live.py) tests and [XL simulation](../work/xl/simulate.py) with the desk closed. In a provisioned copy, run `python -B render_wall.py --test` from Live for the hidden GL checks. These tests run without stage output.
+
+- Holding two pads, lifting the earlier one first, clearing only part of the rig and losing an XL release no longer strand temporary assignments. A second press on a queued replacement leaves the current loop intact. The simulation includes a real Node plugin talking to an isolated local mixer. MCU input and output remain simulated.
+- A real muted QLC+ pass switched from a live Ricochet to Faded, WINSON, Take Live, rapid show changes, blackout and stop. Before the fix the old track still displayed 2.012 s during the next launch. Afterward the new readout stayed at zero until launch. In the repeated first-head handoff the last local Art-Net position before Take Live was +4.16°, the first dark sample was +4.16° and the next lit sample was +4.10°. This is a channel measurement.
+- The GPU check exercised 7,200 frames and a 90-frame interrupted take plus ceiling reduction. Quicksilver → Fracture → Fold previously produced a mean absolute channel step of 7.45/255 at frame 72. The same transition now starts at 0.00/255 difference. Reducing the cap to 10% brought the first peak down from 191 to 25. An interrupted transition deliberately dissolves from the clean displayed composite. Normal transitions keep their selected style.
+- Matched visual samples below use 640×360 Core OpenGL with no visible output. Frames in reading order are 59, 68, 71, 72, 73, 78, 97, 128, 169, 208, 210 and 215. The ceiling changes at frame 210. The loop sheet shows one sample per pad after roughly 1.83 seconds at 128 BPM, including fixture-driven cube and ribbon geometry.
+
+[Before](QA/wall-before.png) · [After](QA/wall-after.png) · [24 linked looks](QA/wall-loops.png)
+
+Both full-length muted playbacks completed and returned control. Faded had 829 readbacks and WINSON had 762. Zero stale samples across both runs. The oldest readback was 69.33 ms. Observed ends at 212.753 s and 195.631 s include launch settling, polling and 250 ms sampling. Median reported wall rate was 60 fps in both runs. The complete passes recorded fixture data before the revised wall sequences. The updated sequences then ran through a separate GPU replay at 30 frames per song second with the sampled levels, RGB and positions held between readings. Inspected one image per cue. All 6,372 and 5,858 frames rendered without GL errors. This checks composition and timing logic. It cannot measure end-to-end sound or projection latency.
+
+[Faded · 10 cues](QA/faded-score.jpg) · [WINSON · 16 cues](QA/winson-score.jpg)
+
+The final QLC+ short pass with the revised sequences repeated the switches and blackout. The next lit first-head sample after +4.16° was +4.09°. Both Python test suites passed, including 24 phrases and 10,190 sequence steps. The XL simulator exercised 275 images and 11 tempo titles. A clean private test installation passed the updated per-scene check.
+
+### Device discovery and receive timing
+
+A dedicated UDP receiver timestamped universe 0 at 127.0.0.2 while an isolated QLC+ session ran a hidden wall, 100 edits, live AutoLoop and palette changes. Compare the same live window from 1.5 to 28 seconds after the first mixer frame. Show transport switches fall outside this interval. All packets carried 512 slots. This isolates recurring lateness from the earlier screenshot stress run.
+
+| Configuration | Intervals | Median | p95 | Longest | Above 40 ms |
+|---|---:|---:|---:|---:|---:|
+| Original plugin | 1,316 | 19.98 ms | 21.41 ms | 57.02 ms | 13 |
+| Isolated copy without plugin | 1,325 | 20.00 ms | 21.54 ms | 24.6 ms | 0 |
+| Rebuilt plugin | 1,325 | 20.05 ms | 21.35 ms | 25.2 ms | 0 |
+
+The original pauses coincided with the two-second Windows device scan. Startup still restores bindings synchronously. A single background query now gathers identities while the plugin thread applies changes. ABI, protocol, duplicate refresh, unloading during a scan, school translation and both native replays passed without hardware. The updated HTTP command round-trip p95 was 1.63 ms, excluding display and fixture latency. Measure again on the show PC under real USB load. This result does not account for every outlier under screenshot stress.
+
+## Previous 1.5 verification
 
 Tests ran on the Windows development PC with Python 3.12, QLC+ 5.3.0 and an RTX 3080. Repeat on an isolated desk with no real outputs. Use the private runtime for integrated checks. The public tree excludes the music and vendor application.
 

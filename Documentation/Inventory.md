@@ -1,6 +1,8 @@
-# QLC Live 1.5 control inventory
+# QLC Live 1.5.1 control inventory
 
 The desk state lives in Mixer. QLC+ owns the native show transport and patched universe. The wall mirrors resolved frames. The XL and MCU surfaces submit changes and consume snapshots. The inventory describes implemented controls. For verification scope see [Regression](Regression.md).
+
+With Autopilot active, Faded and WINSON use 10 and 16 programmed wall cues respectively. Hold pauses cue changes, GO takes manual control and Autopilot rejoins the current phrase. See [Visuals](../outputs/Live/Visuals.md).
 
 | Area | Controls and readback |
 |---|---|

@@ -98,7 +98,7 @@ async function update(){
    for(const d of surfaces.values())if(d.input!=null){
     pages.push(['page',d.input]);d.input=null
    }
-   state=await post([...pages,...actions])
+   state=await post([...(state?[]:[['deckReset']]),...pages,...actions])
    follow()
    for(const [context,v] of visible)draw(context,v)
   }while(queue.length||[...surfaces.values()].some(d=>d.input!=null))
@@ -156,7 +156,7 @@ deck.onmessage=({data})=>{
   if(a.k==='loop'){a.token='xl'+context;visible.get(context).token=a.token}
   if(['stop','black','strobeOff'].includes(a.k)){
    // An emergency action supersedes queued looks. Preserve queued emergency commands.
-   for(let j=queue.length-1;j>=0;j--)if(!['stop','black','strobeOff'].includes(queue[j].a.k))queue.splice(j,1)
+   for(let j=queue.length-1;j>=0;j--)if(!['stop','black','strobeOff','loopUp'].includes(queue[j].a.k))queue.splice(j,1)
   }
   queue.push({a,time:Date.now(),context})
   update()
