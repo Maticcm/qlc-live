@@ -1,0 +1,1113 @@
+Seconds,Chapter,Fixture,Gesture
+0.490,Signal,MH 103,Vocal line
+0.560,Signal,Movement,Vocal arc
+2.140,Signal,MH 104,Vocal line
+2.140,Signal,Movement,Vocal arc
+3.750,Signal,MH 101,Vocal line
+3.800,Signal,Movement,Vocal arc
+5.210,Signal,MH 102,Vocal line
+5.250,Signal,Movement,Vocal arc
+6.780,Signal,MH 103,Vocal line
+6.780,Signal,Movement,Vocal arc
+8.110,Signal,MH 104,Vocal line
+8.110,Signal,Movement,Vocal arc
+9.720,Signal,Movement,Vocal arc
+10.640,Signal,Movement,Vocal arc
+11.640,Call and answer,Movement,Vocal near
+11.640,Call and answer,PAR 201,Vocal stress
+12.240,Call and answer,PAR 203,Vocal stress
+12.600,Call and answer,Movement,Vocal far
+12.600,Call and answer,PAR 204,Vocal stress
+13.200,Call and answer,Movement,Vocal near
+13.200,Call and answer,PAR 202,Vocal stress
+13.760,Call and answer,PAR 201,Vocal stress
+14.170,Call and answer,Movement,Vocal far
+14.170,Call and answer,PAR 203,Vocal stress
+14.930,Call and answer,Movement,Vocal near
+14.930,Call and answer,PAR 204,Vocal stress
+15.320,Call and answer,PAR 202,Vocal stress
+15.720,Call and answer,Movement,Vocal far
+15.720,Call and answer,PAR 201,Vocal stress
+16.300,Call and answer,Movement,Vocal near
+16.300,Call and answer,PAR 203,Vocal stress
+16.870,Call and answer,PAR 204,Vocal stress
+17.300,Call and answer,Movement,Vocal far
+17.300,Call and answer,PAR 202,Vocal stress
+17.860,Call and answer,Movement,Vocal near
+17.860,Call and answer,PAR 201,Vocal stress
+18.230,Call and answer,PAR 203,Vocal stress
+18.790,Call and answer,Movement,Vocal far
+18.790,Call and answer,PAR 204,Vocal stress
+19.590,Call and answer,Movement,Vocal near
+19.590,Call and answer,PAR 202,Vocal stress
+19.780,Call and answer,PAR 201,Vocal stress
+20.340,Call and answer,Movement,Vocal far
+20.340,Call and answer,PAR 203,Vocal stress
+20.800,Call and answer,Movement,Vocal near
+20.800,Call and answer,PAR 204,Vocal stress
+21.140,Call and answer,PAR 202,Vocal stress
+21.510,Call and answer,Movement,Vocal far
+21.510,Call and answer,PAR 201,Vocal stress
+22.180,Call and answer,All,Cut to dark until 23.930
+23.000,Call and answer,Movement,Dark preset
+24.798,Call and answer,Movement,Far
+24.800,Open sky,All,Chorus bloom 1
+25.572,Open sky,Movement,Near
+25.886,Open sky,PAR 201,Lead attack
+26.156,Open sky,PAR 203,Lead attack
+26.156,Open sky,PAR 204,Hook attack
+26.347,Open sky,Movement,Far
+26.986,Open sky,PAR 201,Hook attack
+27.121,Open sky,Movement,Near
+27.516,Open sky,PAR 203,Hook attack
+27.516,Open sky,PAR 204,Lead attack
+27.895,Open sky,Movement,Far
+28.486,Open sky,PAR 202,Hook attack
+28.486,Open sky,PAR 202,Lead attack
+28.669,Open sky,Movement,Near
+29.176,Open sky,PAR 201,Lead attack
+29.443,Open sky,Movement,Far
+29.756,Open sky,PAR 203,Hook attack
+30.206,Open sky,PAR 203,Lead attack
+30.206,Open sky,PAR 204,Hook attack
+30.218,Open sky,Movement,Near
+30.796,Open sky,PAR 202,Hook attack
+30.796,Open sky,PAR 204,Lead attack
+30.992,Open sky,Heads,Wave left to right
+30.992,Open sky,Movement,Far
+30.994,Open sky,All,Chorus bloom 2
+31.766,Open sky,Movement,Near
+32.156,Open sky,PAR 203,Lead attack
+32.326,Open sky,PAR 204,Hook attack
+32.540,Open sky,Movement,Far
+33.126,Open sky,PAR 201,Hook attack
+33.314,Open sky,Movement,Near
+33.706,Open sky,PAR 203,Hook attack
+33.706,Open sky,PAR 204,Lead attack
+34.089,Open sky,Movement,Far
+34.096,Open sky,PAR 202,Lead attack
+34.396,Open sky,PAR 201,Lead attack
+34.666,Open sky,PAR 202,Hook attack
+34.666,Open sky,PAR 203,Lead attack
+34.863,Open sky,Movement,Near
+35.637,Open sky,Movement,Far
+35.876,Open sky,PAR 203,Hook attack
+36.406,Open sky,PAR 204,Hook attack
+36.406,Open sky,PAR 204,Lead attack
+36.411,Open sky,Movement,Near
+36.946,Open sky,PAR 202,Hook attack
+36.946,Open sky,PAR 202,Lead attack
+37.185,Open sky,Heads,Unison
+37.185,Open sky,Movement,Far
+37.187,Open sky,All,Chorus bloom 3
+37.959,Open sky,Movement,Near
+37.976,Open sky,PAR 204,Lead attack
+38.556,Open sky,PAR 202,Lead attack
+38.556,Open sky,PAR 204,Hook attack
+38.734,Open sky,Movement,Far
+39.316,Open sky,PAR 201,Hook attack
+39.508,Open sky,Movement,Near
+39.756,Open sky,PAR 201,Lead attack
+39.776,Open sky,PAR 203,Hook attack
+40.282,Open sky,Movement,Far
+40.786,Open sky,PAR 202,Hook attack
+40.876,Open sky,PAR 203,Lead attack
+41.056,Open sky,Movement,Near
+41.466,Open sky,PAR 204,Lead attack
+41.830,Open sky,Movement,Far
+41.846,Open sky,PAR 202,Lead attack
+42.046,Open sky,PAR 203,Hook attack
+42.586,Open sky,PAR 204,Hook attack
+42.605,Open sky,Movement,Near
+42.826,Open sky,PAR 201,Lead attack
+43.226,Open sky,PAR 202,Hook attack
+43.379,Open sky,Movement,Far
+43.381,Open sky,All,Chorus bloom 4
+43.966,Open sky,PAR 202,Lead attack
+44.153,Open sky,Movement,Near
+44.276,Open sky,PAR 201,Lead attack
+44.746,Open sky,PAR 203,Lead attack
+44.746,Open sky,PAR 204,Hook attack
+44.927,Open sky,Movement,Far
+45.526,Open sky,PAR 201,Hook attack
+45.526,Open sky,PAR 204,Lead attack
+45.701,Open sky,Movement,Near
+46.136,Open sky,PAR 202,Lead attack
+46.136,Open sky,PAR 203,Hook attack
+46.476,Open sky,Movement,Far
+46.636,Open sky,PAR 201,Lead attack
+47.176,Open sky,PAR 202,Hook attack
+47.250,Open sky,Movement,Near
+47.466,Open sky,PAR 203,Lead attack
+48.024,Open sky,Movement,Far
+48.386,Open sky,PAR 203,Hook attack
+48.796,Open sky,PAR 204,Hook attack
+48.798,Open sky,Movement,Near
+49.376,Open sky,PAR 202,Hook attack
+49.572,Ignition,Heads,Wave left to right
+49.572,Ignition,Movement,Far
+49.596,Ignition,PAR 201,Snare roll
+49.786,Ignition,PAR 203,Snare roll
+49.959,Ignition,Movement,Near
+49.976,Ignition,PAR 204,Snare roll
+50.176,Ignition,PAR 202,Snare roll
+50.347,Ignition,Movement,Far
+50.366,Ignition,PAR 201,Snare roll
+50.556,Ignition,PAR 203,Snare roll
+50.734,Ignition,Movement,Near
+50.756,Ignition,PAR 204,Snare roll
+50.946,Ignition,PAR 202,Snare roll
+51.121,Ignition,Movement,Far
+51.146,Ignition,PAR 201,Snare roll
+51.336,Ignition,PAR 203,Snare roll
+51.508,Ignition,Movement,Near
+51.526,Ignition,PAR 204,Snare roll
+51.716,Ignition,PAR 202,Snare roll
+51.895,Ignition,Movement,Far
+51.916,Ignition,PAR 201,Snare roll
+52.106,Ignition,PAR 203,Snare roll
+52.282,Ignition,Movement,Near
+52.296,Ignition,PAR 204,Snare roll
+52.496,Ignition,PAR 202,Snare roll
+52.669,Ignition,Movement,Far
+52.686,Ignition,PAR 201,Snare roll
+52.886,Ignition,PAR 203,Snare roll
+53.056,Ignition,Movement,Near
+53.076,Ignition,PAR 204,Snare roll
+53.276,Ignition,PAR 202,Snare roll
+53.443,Ignition,Movement,Far
+53.466,Ignition,PAR 201,Snare roll
+53.656,Ignition,PAR 203,Snare roll
+53.830,Ignition,Movement,Near
+53.856,Ignition,PAR 204,Snare roll
+54.046,Ignition,PAR 202,Snare roll
+54.218,Ignition,Movement,Far
+54.236,Ignition,PAR 201,Snare roll
+54.436,Ignition,PAR 203,Snare roll
+54.605,Ignition,Movement,Near
+54.616,Ignition,PAR 204,Snare roll
+54.816,Ignition,PAR 202,Snare roll
+54.992,Ignition,Movement,Far
+55.016,Ignition,PAR 201,Snare roll
+55.206,Ignition,PAR 203,Snare roll
+55.379,Ignition,Movement,Near
+55.396,Ignition,PAR 204,Snare roll
+55.596,Ignition,PAR 202,Snare roll
+55.696,Ignition,PAR 201,Snare roll
+55.766,Ignition,Heads,Unison
+55.766,Ignition,Movement,Lift
+55.786,Ignition,PAR 203,Snare roll
+55.886,Ignition,PAR 204,Snare roll
+55.959,Ignition,Movement,Near
+55.986,Ignition,PAR 202,Snare roll
+56.086,Ignition,PAR 201,Snare roll
+56.153,Ignition,Movement,Far
+56.186,Ignition,PAR 203,Snare roll
+56.276,Ignition,PAR 204,Snare roll
+56.347,Ignition,Movement,Near
+56.376,Ignition,PAR 202,Snare roll
+56.476,Ignition,PAR 201,Snare roll
+56.540,Ignition,Movement,Far
+56.656,Ignition,PAR 203,Snare roll
+56.734,Ignition,Movement,Near
+56.756,Ignition,PAR 204,Snare roll
+56.856,Ignition,PAR 202,Snare roll
+56.927,Ignition,Movement,Far
+56.946,Ignition,PAR 201,Snare roll
+57.046,Ignition,PAR 203,Snare roll
+57.121,Ignition,Movement,Near
+57.146,Ignition,PAR 204,Snare roll
+57.246,Ignition,PAR 202,Snare roll
+57.314,Ignition,Deep pair,White strobe / 80 ms
+57.314,Ignition,Movement,Far
+57.346,Ignition,PAR 201,Snare roll
+57.436,Ignition,PAR 203,Snare roll
+57.508,Ignition,Movement,Near
+57.536,Ignition,PAR 204,Snare roll
+57.636,Ignition,PAR 202,Snare roll
+57.701,Ignition,Movement,Far
+57.726,Ignition,PAR 201,Snare roll
+57.826,Ignition,PAR 203,Snare roll
+57.895,Ignition,Movement,Near
+57.916,Ignition,PAR 204,Snare roll
+58.016,Ignition,PAR 202,Snare roll
+58.089,Ignition,Mid pair,White strobe / 80 ms
+58.089,Ignition,Movement,Far
+58.116,Ignition,PAR 201,Snare roll
+58.206,Ignition,PAR 203,Snare roll
+58.282,Ignition,Movement,Near
+58.306,Ignition,PAR 204,Snare roll
+58.406,Ignition,PAR 202,Snare roll
+58.476,Ignition,Movement,Far
+58.596,Ignition,PAR 201,Snare roll
+58.669,Ignition,Movement,Near
+58.696,Ignition,PAR 203,Snare roll
+58.796,Ignition,PAR 204,Snare roll
+58.863,Ignition,Deep pair,White strobe / 80 ms
+58.863,Ignition,Movement,Far
+58.886,Ignition,PAR 202,Snare roll
+59.046,Ignition,PAR 201,Snare roll
+59.056,Ignition,Movement,Near
+59.136,Ignition,PAR 203,Snare roll
+59.236,Ignition,PAR 204,Snare roll
+59.250,Ignition,Movement,Far
+59.443,Ignition,Movement,Near
+59.637,Ignition,Movement,Far
+59.830,Ignition,Movement,Near
+60.024,Ignition,Movement,Far
+60.160,Suspension,All,Cut to dark until 60.470
+60.560,Suspension,Movement,Pickup
+61.910,Suspension,Movement,Pickup
+62.680,Suspension,Movement,Pickup
+63.460,Suspension,Movement,Pickup
+64.230,Suspension,Movement,Pickup
+64.480,Suspension,PAR,Pickup knock
+64.660,Suspension,Movement,Pickup
+64.680,Suspension,PAR,Pickup knock
+64.820,Suspension,All,Cut to dark until 65.060
+65.056,Drop I - Ice,All heads,Kick landing
+65.056,Drop I - Ice,Deep pair,White strobe / 80 ms
+65.056,Drop I - Ice,Movement,Far
+65.216,Drop I - Ice,PAR 201,Hat / offbeat
+65.276,Drop I - Ice,Deep,Bass push
+65.443,Drop I - Ice,All heads,Kick landing
+65.443,Drop I - Ice,Movement,Near
+65.446,Drop I - Ice,Diagonal,Clap layer
+65.636,Drop I - Ice,PAR 203,Hat / offbeat
+65.666,Drop I - Ice,Deep,Bass push
+65.830,Drop I - Ice,All heads,Kick landing
+65.830,Drop I - Ice,Mid pair,White strobe / 80 ms
+65.830,Drop I - Ice,Movement,Far
+65.926,Drop I - Ice,Deep,Bass push
+66.006,Drop I - Ice,PAR 204,Hat / offbeat
+66.216,Drop I - Ice,Diagonal,Clap layer
+66.218,Drop I - Ice,All heads,Kick landing
+66.218,Drop I - Ice,Movement,Near
+66.386,Drop I - Ice,PAR 202,Hat / offbeat
+66.436,Drop I - Ice,Deep,Bass push
+66.605,Drop I - Ice,All heads,Kick landing
+66.605,Drop I - Ice,Movement,Far
+66.706,Drop I - Ice,Deep,Bass push
+66.786,Drop I - Ice,PAR 202,Hat / offbeat
+66.992,Drop I - Ice,All heads,Kick landing
+66.992,Drop I - Ice,Movement,Near
+66.996,Drop I - Ice,Diagonal,Clap layer
+67.086,Drop I - Ice,Deep,Bass push
+67.186,Drop I - Ice,PAR 204,Hat / offbeat
+67.379,Drop I - Ice,All heads,Kick landing
+67.379,Drop I - Ice,Movement,Far
+67.536,Drop I - Ice,PAR 203,Hat / offbeat
+67.596,Drop I - Ice,Deep,Bass push
+67.766,Drop I - Ice,All heads,Kick landing
+67.766,Drop I - Ice,Diagonal,Clap layer
+67.766,Drop I - Ice,Movement,Near
+67.946,Drop I - Ice,PAR 201,Hat / offbeat
+67.986,Drop I - Ice,Deep,Bass push
+68.153,Drop I - Ice,All heads,Kick landing
+68.153,Drop I - Ice,Movement,Far
+68.256,Drop I - Ice,Deep,Bass push
+68.356,Drop I - Ice,PAR 201,Hat / offbeat
+68.540,Drop I - Ice,All heads,Kick landing
+68.540,Drop I - Ice,Movement,Near
+68.546,Drop I - Ice,Diagonal,Clap layer
+68.636,Drop I - Ice,Deep,Bass push
+68.696,Drop I - Ice,PAR 203,Hat / offbeat
+68.927,Drop I - Ice,All heads,Kick landing
+68.927,Drop I - Ice,Movement,Far
+69.026,Drop I - Ice,Deep,Bass push
+69.116,Drop I - Ice,PAR 204,Hat / offbeat
+69.314,Drop I - Ice,All heads,Kick landing
+69.314,Drop I - Ice,Movement,Near
+69.316,Drop I - Ice,Diagonal,Clap layer
+69.426,Drop I - Ice,Deep,Bass push
+69.486,Drop I - Ice,PAR 202,Hat / offbeat
+69.701,Drop I - Ice,All heads,Kick landing
+69.701,Drop I - Ice,Movement,Far
+69.796,Drop I - Ice,Deep,Bass push
+69.916,Drop I - Ice,PAR 202,Hat / offbeat
+70.086,Drop I - Ice,Diagonal,Clap layer
+70.089,Drop I - Ice,All heads,Kick landing
+70.089,Drop I - Ice,Movement,Near
+70.246,Drop I - Ice,PAR 204,Hat / offbeat
+70.286,Drop I - Ice,Deep,Bass push
+70.476,Drop I - Ice,All heads,Kick landing
+70.476,Drop I - Ice,Movement,Far
+70.676,Drop I - Ice,Deep,Bass push
+70.676,Drop I - Ice,PAR 203,Hat / offbeat
+70.863,Drop I - Ice,All heads,Kick landing
+70.863,Drop I - Ice,Movement,Near
+70.866,Drop I - Ice,Diagonal,Clap layer
+70.966,Drop I - Ice,Deep,Bass push
+71.066,Drop I - Ice,PAR 201,Hat / offbeat
+71.250,Drop I - Ice,All heads,Kick landing
+71.250,Drop I - Ice,Movement,Far
+71.446,Drop I - Ice,PAR 201,Hat / offbeat
+71.466,Drop I - Ice,Deep,Bass push
+71.636,Drop I - Ice,Diagonal,Clap layer
+71.637,Drop I - Ice,All heads,Kick landing
+71.637,Drop I - Ice,Movement,Near
+71.826,Drop I - Ice,PAR 203,Hat / offbeat
+71.856,Drop I - Ice,Deep,Bass push
+72.024,Drop I - Ice,All heads,Kick landing
+72.024,Drop I - Ice,Movement,Far
+72.126,Drop I - Ice,Deep,Bass push
+72.256,Drop I - Ice,PAR 204,Hat / offbeat
+72.411,Drop I - Ice,All heads,Kick landing
+72.411,Drop I - Ice,Movement,Near
+72.416,Drop I - Ice,Diagonal,Clap layer
+72.606,Drop I - Ice,PAR 202,Hat / offbeat
+72.626,Drop I - Ice,Deep,Bass push
+72.798,Drop I - Ice,All heads,Kick landing
+72.798,Drop I - Ice,Movement,Far
+72.966,Drop I - Ice,PAR 202,Hat / offbeat
+73.016,Drop I - Ice,Deep,Bass push
+73.185,Drop I - Ice,All heads,Kick landing
+73.185,Drop I - Ice,Movement,Near
+73.186,Drop I - Ice,Diagonal,Clap layer
+73.366,Drop I - Ice,PAR 204,Hat / offbeat
+73.406,Drop I - Ice,Deep,Bass push
+73.572,Drop I - Ice,All heads,Kick landing
+73.572,Drop I - Ice,Movement,Far
+73.776,Drop I - Ice,PAR 203,Hat / offbeat
+73.796,Drop I - Ice,Deep,Bass push
+73.959,Drop I - Ice,All heads,Kick landing
+73.959,Drop I - Ice,Heads,Dark axis change
+73.959,Drop I - Ice,Movement,Level
+73.966,Drop I - Ice,Diagonal,Clap layer
+74.056,Drop I - Ice,Deep,Bass push
+74.176,Drop I - Ice,PAR 201,Hat / offbeat
+74.347,Drop I - Ice,All heads,Kick landing
+74.347,Drop I - Ice,Movement,Fan open
+74.446,Drop I - Ice,Deep,Bass push
+74.546,Drop I - Ice,PAR 201,Hat / offbeat
+74.734,Drop I - Ice,All heads,Kick landing
+74.734,Drop I - Ice,Movement,Fan parallel
+74.736,Drop I - Ice,Diagonal,Clap layer
+74.836,Drop I - Ice,Deep,Bass push
+74.946,Drop I - Ice,PAR 203,Hat / offbeat
+75.121,Drop I - Ice,All heads,Kick landing
+75.121,Drop I - Ice,Movement,Fan open
+75.216,Drop I - Ice,Deep,Bass push
+75.296,Drop I - Ice,PAR 204,Hat / offbeat
+75.508,Drop I - Ice,All heads,Kick landing
+75.508,Drop I - Ice,Movement,Fan parallel
+75.516,Drop I - Ice,Diagonal,Clap layer
+75.606,Drop I - Ice,Deep,Bass push
+75.666,Drop I - Ice,PAR 202,Hat / offbeat
+75.895,Drop I - Ice,All heads,Kick landing
+75.895,Drop I - Ice,Movement,Fan open
+76.086,Drop I - Ice,PAR 202,Hat / offbeat
+76.096,Drop I - Ice,Deep,Bass push
+76.282,Drop I - Ice,All heads,Kick landing
+76.282,Drop I - Ice,Movement,Fan parallel
+76.286,Drop I - Ice,Diagonal,Clap layer
+76.376,Drop I - Ice,Deep,Bass push
+76.436,Drop I - Ice,PAR 204,Hat / offbeat
+76.669,Drop I - Ice,All heads,Kick landing
+76.669,Drop I - Ice,Movement,Fan open
+76.846,Drop I - Ice,PAR 203,Hat / offbeat
+76.866,Drop I - Ice,Deep,Bass push
+77.056,Drop I - Ice,All heads,Kick landing
+77.056,Drop I - Ice,Diagonal,Clap layer
+77.056,Drop I - Ice,Heads,Dark axis change
+77.056,Drop I - Ice,Movement,Fan parallel
+77.213,Drop I - Ice,All,Cut to dark until 77.439
+77.256,Drop I - Ice,Deep,Bass push
+77.266,Drop I - Ice,PAR 201,Hat / offbeat
+77.443,Drop I - Ice,All heads,Kick landing
+77.443,Drop I - Ice,Heads,Wave left to right
+77.443,Drop I - Ice,Movement,Near
+77.546,Drop I - Ice,Deep,Bass push
+77.686,Drop I - Ice,PAR 201,Hat / offbeat
+77.830,Drop I - Ice,All heads,Kick landing
+77.830,Drop I - Ice,Movement,Far
+77.836,Drop I - Ice,Diagonal,Clap layer
+77.926,Drop I - Ice,Deep,Bass push
+78.006,Drop I - Ice,PAR 203,Hat / offbeat
+78.218,Drop I - Ice,All heads,Kick landing
+78.218,Drop I - Ice,Movement,Near
+78.316,Drop I - Ice,Deep,Bass push
+78.406,Drop I - Ice,PAR 204,Hat / offbeat
+78.605,Drop I - Ice,All heads,Kick landing
+78.605,Drop I - Ice,Movement,Far
+78.606,Drop I - Ice,Diagonal,Clap layer
+78.706,Drop I - Ice,Deep,Bass push
+78.786,Drop I - Ice,PAR 202,Hat / offbeat
+78.992,Drop I - Ice,All heads,Kick landing
+78.992,Drop I - Ice,Movement,Near
+79.106,Drop I - Ice,Deep,Bass push
+79.196,Drop I - Ice,PAR 202,Hat / offbeat
+79.376,Drop I - Ice,Diagonal,Clap layer
+79.379,Drop I - Ice,All heads,Kick landing
+79.379,Drop I - Ice,Movement,Far
+79.556,Drop I - Ice,PAR 204,Hat / offbeat
+79.596,Drop I - Ice,Deep,Bass push
+79.766,Drop I - Ice,All heads,Kick landing
+79.766,Drop I - Ice,Movement,Near
+79.976,Drop I - Ice,PAR 203,Hat / offbeat
+79.986,Drop I - Ice,Deep,Bass push
+80.153,Drop I - Ice,All heads,Kick landing
+80.153,Drop I - Ice,Movement,Far
+80.156,Drop I - Ice,Diagonal,Clap layer
+80.326,Drop I - Ice,PAR 201,Hat / offbeat
+80.376,Drop I - Ice,Deep,Bass push
+80.540,Drop I - Ice,All heads,Kick landing
+80.540,Drop I - Ice,Movement,Near
+80.636,Drop I - Ice,Deep,Bass push
+80.696,Drop I - Ice,PAR 201,Hat / offbeat
+80.926,Drop I - Ice,Diagonal,Clap layer
+80.927,Drop I - Ice,All heads,Kick landing
+80.927,Drop I - Ice,Movement,Far
+81.026,Drop I - Ice,Deep,Bass push
+81.146,Drop I - Ice,PAR 203,Hat / offbeat
+81.314,Drop I - Ice,All heads,Kick landing
+81.314,Drop I - Ice,Movement,Near
+81.416,Drop I - Ice,Deep,Bass push
+81.496,Drop I - Ice,PAR 204,Hat / offbeat
+81.701,Drop I - Ice,All heads,Kick landing
+81.701,Drop I - Ice,Movement,Far
+81.736,Drop I - Ice,Diagonal,Clap layer
+81.796,Drop I - Ice,Deep,Bass push
+81.916,Drop I - Ice,PAR 202,Hat / offbeat
+82.089,Drop I - Ice,All heads,Kick landing
+82.089,Drop I - Ice,Movement,Near
+82.276,Drop I - Ice,PAR 202,Hat / offbeat
+82.286,Drop I - Ice,Deep,Bass push
+82.476,Drop I - Ice,All heads,Kick landing
+82.476,Drop I - Ice,Diagonal,Clap layer
+82.476,Drop I - Ice,Movement,Far
+82.576,Drop I - Ice,Deep,Bass push
+82.676,Drop I - Ice,PAR 204,Hat / offbeat
+82.863,Drop I - Ice,All heads,Kick landing
+82.863,Drop I - Ice,Movement,Near
+83.046,Drop I - Ice,PAR 203,Hat / offbeat
+83.056,Drop I - Ice,Deep,Bass push
+83.250,Drop I - Ice,All heads,Kick landing
+83.250,Drop I - Ice,Movement,Far
+83.256,Drop I - Ice,Diagonal,Clap layer
+83.346,Drop I - Ice,Deep,Bass push
+83.456,Drop I - Ice,PAR 201,Hat / offbeat
+83.637,Drop I - Ice,All heads,Kick landing
+83.637,Drop I - Ice,Deep pair,White strobe / 80 ms
+83.637,Drop I - Ice,Heads,Unison
+83.637,Drop I - Ice,Movement,Near
+83.856,Drop I - Ice,Deep,Bass push
+83.866,Drop I - Ice,PAR 201,Hat / offbeat
+84.024,Drop I - Ice,All heads,Kick landing
+84.024,Drop I - Ice,Movement,Far
+84.026,Drop I - Ice,Diagonal,Clap layer
+84.126,Drop I - Ice,Deep,Bass push
+84.216,Drop I - Ice,PAR 203,Hat / offbeat
+84.411,Drop I - Ice,All heads,Kick landing
+84.411,Drop I - Ice,Mid pair,White strobe / 80 ms
+84.411,Drop I - Ice,Movement,Near
+84.506,Drop I - Ice,Deep,Bass push
+84.606,Drop I - Ice,PAR 204,Hat / offbeat
+84.796,Drop I - Ice,Diagonal,Clap layer
+84.798,Drop I - Ice,All heads,Kick landing
+84.798,Drop I - Ice,Movement,Far
+84.896,Drop I - Ice,Deep,Bass push
+84.976,Drop I - Ice,PAR 202,Hat / offbeat
+85.185,Drop I - Ice,All heads,Kick landing
+85.185,Drop I - Ice,Movement,Near
+85.386,Drop I - Ice,PAR 202,Hat / offbeat
+85.406,Drop I - Ice,Deep,Bass push
+85.572,Drop I - Ice,All heads,Kick landing
+85.572,Drop I - Ice,Movement,Far
+85.576,Drop I - Ice,Diagonal,Clap layer
+85.666,Drop I - Ice,Deep,Bass push
+85.726,Drop I - Ice,PAR 204,Hat / offbeat
+85.959,Drop I - Ice,All heads,Kick landing
+85.959,Drop I - Ice,Movement,Near
+86.146,Drop I - Ice,PAR 203,Hat / offbeat
+86.176,Drop I - Ice,Deep,Bass push
+86.346,Drop I - Ice,Diagonal,Clap layer
+86.347,Drop I - Ice,All heads,Kick landing
+86.347,Drop I - Ice,Movement,Far
+86.526,Drop I - Ice,PAR 201,Hat / offbeat
+86.566,Drop I - Ice,Deep,Bass push
+86.720,Reflections,All,Cut to dark until 87.050
+87.160,Reflections,Movement,Echo
+88.680,Reflections,All,Cut to dark until 90.340
+90.366,Reflections,Movement,Vocal arc
+90.376,Reflections,MH 102,Vocal line
+91.876,Reflections,MH 101,Vocal line
+91.946,Reflections,Movement,Vocal arc
+93.606,Reflections,MH 104,Vocal line
+93.606,Reflections,Movement,Vocal arc
+95.056,Reflections,MH 103,Vocal line
+95.056,Reflections,Movement,Vocal arc
+96.586,Reflections,Movement,Vocal arc
+96.596,Reflections,MH 102,Vocal line
+97.916,Reflections,Movement,Vocal arc
+98.136,Reflections,MH 101,Vocal line
+99.526,Reflections,Movement,Vocal arc
+100.446,Reflections,Movement,Vocal arc
+101.446,Return,Movement,Vocal near
+101.446,Return,PAR 204,Vocal stress
+102.046,Return,PAR 202,Vocal stress
+102.406,Return,Movement,Vocal far
+102.406,Return,PAR 201,Vocal stress
+103.006,Return,Movement,Vocal near
+103.006,Return,PAR 203,Vocal stress
+103.566,Return,PAR 204,Vocal stress
+103.976,Return,Movement,Vocal far
+103.976,Return,PAR 202,Vocal stress
+104.736,Return,Movement,Vocal near
+104.736,Return,PAR 201,Vocal stress
+105.126,Return,PAR 203,Vocal stress
+105.526,Return,Movement,Vocal far
+105.526,Return,PAR 204,Vocal stress
+106.106,Return,Movement,Vocal near
+106.106,Return,PAR 202,Vocal stress
+106.676,Return,PAR 201,Vocal stress
+107.106,Return,Movement,Vocal far
+107.106,Return,PAR 203,Vocal stress
+107.666,Return,Movement,Vocal near
+107.666,Return,PAR 204,Vocal stress
+108.036,Return,PAR 202,Vocal stress
+108.596,Return,Movement,Vocal far
+108.596,Return,PAR 201,Vocal stress
+109.396,Return,Movement,Vocal near
+109.396,Return,PAR 203,Vocal stress
+109.586,Return,PAR 204,Vocal stress
+110.146,Return,Movement,Vocal far
+110.146,Return,PAR 202,Vocal stress
+110.606,Return,Movement,Vocal near
+110.606,Return,PAR 201,Vocal stress
+110.946,Return,PAR 203,Vocal stress
+111.316,Return,Movement,Vocal far
+111.316,Return,PAR 204,Vocal stress
+111.986,Return,All,Cut to dark until 113.736
+112.806,Return,Movement,Dark preset
+114.605,Second horizon,Movement,Far
+114.606,Second horizon,All,Chorus bloom 1
+115.379,Second horizon,Movement,Near
+115.776,Second horizon,PAR 201,Lead attack
+115.966,Second horizon,PAR 202,Hook attack
+116.153,Second horizon,Movement,Far
+116.746,Second horizon,PAR 203,Hook attack
+116.927,Second horizon,Movement,Near
+117.326,Second horizon,PAR 204,Hook attack
+117.386,Second horizon,PAR 203,Lead attack
+117.701,Second horizon,Movement,Far
+118.306,Second horizon,PAR 201,Hook attack
+118.306,Second horizon,PAR 204,Lead attack
+118.476,Second horizon,Movement,Near
+118.666,Second horizon,PAR 202,Lead attack
+119.136,Second horizon,PAR 201,Lead attack
+119.250,Second horizon,Movement,Far
+119.466,Second horizon,PAR 204,Hook attack
+120.006,Second horizon,PAR 202,Hook attack
+120.006,Second horizon,PAR 203,Lead attack
+120.024,Second horizon,Movement,Near
+120.596,Second horizon,PAR 201,Hook attack
+120.596,Second horizon,PAR 204,Lead attack
+120.798,Second horizon,Heads,Wave right to left
+120.798,Second horizon,Movement,Far
+120.800,Second horizon,All,Chorus bloom 2
+121.336,Second horizon,PAR 203,Lead attack
+121.572,Second horizon,Movement,Near
+121.806,Second horizon,PAR 204,Lead attack
+122.126,Second horizon,PAR 202,Hook attack
+122.126,Second horizon,PAR 202,Lead attack
+122.347,Second horizon,Movement,Far
+122.976,Second horizon,PAR 203,Hook attack
+123.121,Second horizon,Movement,Near
+123.516,Second horizon,PAR 201,Lead attack
+123.516,Second horizon,PAR 204,Hook attack
+123.895,Second horizon,Movement,Far
+123.896,Second horizon,PAR 203,Lead attack
+124.486,Second horizon,PAR 201,Hook attack
+124.669,Second horizon,Movement,Near
+125.443,Second horizon,Movement,Far
+125.876,Second horizon,PAR 204,Hook attack
+126.218,Second horizon,Movement,Near
+126.236,Second horizon,PAR 202,Hook attack
+126.236,Second horizon,PAR 204,Lead attack
+126.746,Second horizon,PAR 202,Lead attack
+126.816,Second horizon,PAR 201,Hook attack
+126.992,Second horizon,Heads,Unison
+126.992,Second horizon,Movement,Far
+126.993,Second horizon,All,Chorus bloom 3
+127.766,Second horizon,Movement,Near
+128.356,Second horizon,PAR 202,Hook attack
+128.356,Second horizon,PAR 204,Lead attack
+128.540,Second horizon,Movement,Far
+129.146,Second horizon,PAR 202,Lead attack
+129.146,Second horizon,PAR 203,Hook attack
+129.314,Second horizon,Movement,Near
+129.576,Second horizon,PAR 201,Lead attack
+129.586,Second horizon,PAR 204,Hook attack
+130.089,Second horizon,Movement,Far
+130.586,Second horizon,PAR 201,Hook attack
+130.863,Second horizon,Movement,Near
+131.076,Second horizon,PAR 203,Lead attack
+131.456,Second horizon,PAR 204,Lead attack
+131.637,Second horizon,Movement,Far
+132.066,Second horizon,PAR 202,Lead attack
+132.066,Second horizon,PAR 204,Hook attack
+132.411,Second horizon,Movement,Near
+132.436,Second horizon,PAR 202,Hook attack
+132.636,Second horizon,PAR 201,Lead attack
+133.016,Second horizon,PAR 201,Hook attack
+133.185,Second horizon,Movement,Far
+133.187,Second horizon,All,Chorus bloom 4
+133.686,Second horizon,PAR 202,Lead attack
+133.959,Second horizon,Movement,Near
+134.556,Second horizon,PAR 201,Lead attack
+134.556,Second horizon,PAR 202,Hook attack
+134.734,Second horizon,Movement,Far
+135.326,Second horizon,PAR 203,Hook attack
+135.326,Second horizon,PAR 203,Lead attack
+135.508,Second horizon,Movement,Near
+135.946,Second horizon,PAR 204,Hook attack
+135.946,Second horizon,PAR 204,Lead attack
+136.282,Second horizon,Movement,Far
+136.686,Second horizon,PAR 202,Lead attack
+136.856,Second horizon,PAR 201,Hook attack
+137.056,Second horizon,Movement,Near
+137.486,Second horizon,PAR 201,Lead attack
+137.766,Second horizon,PAR 203,Lead attack
+137.830,Second horizon,Movement,Far
+138.026,Second horizon,PAR 204,Hook attack
+138.605,Second horizon,Movement,Near
+138.616,Second horizon,PAR 202,Hook attack
+139.186,Second horizon,PAR 201,Hook attack
+139.390,Second horizon,All,Cut to dark until 139.920
+139.780,Keys,Movement,Piano
+139.980,Keys,MH + PAR 1,Piano
+140.746,Keys,MH + PAR 3,Piano
+140.746,Keys,Movement,Piano arc
+140.940,Keys,MH + PAR 4,Piano
+142.296,Keys,MH + PAR 2,Piano
+142.296,Keys,Movement,Piano arc
+142.476,Keys,MH + PAR 4,Piano
+143.266,Keys,MH + PAR 1,Piano
+143.266,Keys,Movement,Piano arc
+144.996,Keys,MH + PAR 2,Piano
+145.186,Keys,MH + PAR 4,Piano
+145.386,Keys,MH + PAR 3,Piano
+145.386,Keys,Movement,Piano arc
+145.576,Keys,MH + PAR 1,Piano
+146.936,Keys,MH + PAR 3,Piano
+146.936,Keys,Movement,Piano arc
+147.116,Keys,MH + PAR 4,Piano
+148.486,Keys,MH + PAR 2,Piano
+148.486,Keys,Movement,Piano arc
+148.676,Keys,MH + PAR 1,Piano
+150.020,Keys,Movement,Piano arc
+151.310,Keys,Movement,Dark preset
+151.766,Fuse,Heads,Wave right to left
+151.766,Fuse,Movement,Far
+151.796,Fuse,PAR 202,Snare roll
+151.986,Fuse,PAR 204,Snare roll
+152.153,Fuse,Movement,Near
+152.186,Fuse,PAR 203,Snare roll
+152.366,Fuse,PAR 201,Snare roll
+152.540,Fuse,Movement,Far
+152.566,Fuse,PAR 202,Snare roll
+152.756,Fuse,PAR 204,Snare roll
+152.927,Fuse,Movement,Near
+152.946,Fuse,PAR 203,Snare roll
+153.136,Fuse,PAR 201,Snare roll
+153.314,Fuse,Movement,Far
+153.336,Fuse,PAR 202,Snare roll
+153.536,Fuse,PAR 204,Snare roll
+153.701,Fuse,Movement,Near
+153.726,Fuse,PAR 203,Snare roll
+153.916,Fuse,PAR 201,Snare roll
+154.089,Fuse,Movement,Far
+154.116,Fuse,PAR 202,Snare roll
+154.296,Fuse,PAR 204,Snare roll
+154.476,Fuse,Movement,Near
+154.496,Fuse,PAR 203,Snare roll
+154.696,Fuse,PAR 201,Snare roll
+154.863,Fuse,Movement,Far
+154.876,Fuse,PAR 202,Snare roll
+155.076,Fuse,PAR 204,Snare roll
+155.250,Fuse,Movement,Near
+155.276,Fuse,PAR 203,Snare roll
+155.466,Fuse,PAR 201,Snare roll
+155.637,Fuse,Movement,Far
+155.656,Fuse,PAR 202,Snare roll
+155.846,Fuse,PAR 204,Snare roll
+156.024,Fuse,Movement,Near
+156.056,Fuse,PAR 203,Snare roll
+156.246,Fuse,PAR 201,Snare roll
+156.411,Fuse,Movement,Far
+156.436,Fuse,PAR 202,Snare roll
+156.626,Fuse,PAR 204,Snare roll
+156.798,Fuse,Movement,Near
+156.816,Fuse,PAR 203,Snare roll
+157.016,Fuse,PAR 201,Snare roll
+157.185,Fuse,Movement,Far
+157.206,Fuse,PAR 202,Snare roll
+157.396,Fuse,PAR 204,Snare roll
+157.572,Fuse,Movement,Near
+157.596,Fuse,PAR 203,Snare roll
+157.776,Fuse,PAR 201,Snare roll
+157.959,Fuse,Heads,Unison
+157.959,Fuse,Movement,Lift
+157.976,Fuse,PAR 202,Snare roll
+158.153,Fuse,Movement,Near
+158.166,Fuse,PAR 204,Snare roll
+158.276,Fuse,PAR 203,Snare roll
+158.347,Fuse,Movement,Far
+158.366,Fuse,PAR 201,Snare roll
+158.466,Fuse,PAR 202,Snare roll
+158.540,Fuse,Movement,Near
+158.556,Fuse,PAR 204,Snare roll
+158.666,Fuse,PAR 203,Snare roll
+158.734,Fuse,Mid pair,White strobe / 80 ms
+158.734,Fuse,Movement,Far
+158.856,Fuse,PAR 201,Snare roll
+158.927,Fuse,Movement,Near
+158.956,Fuse,PAR 202,Snare roll
+159.056,Fuse,PAR 204,Snare roll
+159.121,Fuse,Movement,Far
+159.146,Fuse,PAR 203,Snare roll
+159.314,Fuse,Movement,Near
+159.326,Fuse,PAR 201,Snare roll
+159.436,Fuse,PAR 202,Snare roll
+159.508,Fuse,Deep pair,White strobe / 80 ms
+159.508,Fuse,Movement,Far
+159.701,Fuse,Movement,Near
+159.716,Fuse,PAR 204,Snare roll
+159.826,Fuse,PAR 203,Snare roll
+159.895,Fuse,Movement,Far
+159.926,Fuse,PAR 201,Snare roll
+160.016,Fuse,PAR 202,Snare roll
+160.089,Fuse,Movement,Near
+160.116,Fuse,PAR 204,Snare roll
+160.216,Fuse,PAR 203,Snare roll
+160.282,Fuse,Mid pair,White strobe / 80 ms
+160.282,Fuse,Movement,Far
+160.406,Fuse,PAR 201,Snare roll
+160.476,Fuse,Movement,Near
+160.506,Fuse,PAR 202,Snare roll
+160.606,Fuse,PAR 204,Snare roll
+160.669,Fuse,Movement,Far
+160.863,Fuse,Movement,Near
+160.876,Fuse,PAR 203,Snare roll
+160.986,Fuse,PAR 201,Snare roll
+161.060,False horizon,All,Cut to dark until 161.370
+161.500,False horizon,Movement,Pickup
+162.280,False horizon,Movement,Pickup
+163.040,False horizon,All,Cut to dark until 163.480
+163.060,False horizon,Movement,Pickup
+163.500,False horizon,PAR,Pickup knock
+163.550,False horizon,Movement,Pickup
+163.940,False horizon,PAR,Pickup knock
+164.020,False horizon,All,Cut to dark until 164.150
+164.153,False horizon,All heads,Kick landing
+164.153,False horizon,Deep pair,White strobe / 80 ms
+164.153,False horizon,Movement,Near
+164.246,Drop II - Fire,Deep,Bass push
+164.316,Drop II - Fire,PAR 201,Hat / offbeat
+164.540,Drop II - Fire,All heads,Kick landing
+164.540,Drop II - Fire,Movement,Far
+164.546,Drop II - Fire,Diagonal,Clap layer
+164.636,Drop II - Fire,Deep,Bass push
+164.686,Drop II - Fire,PAR 203,Hat / offbeat
+164.927,Drop II - Fire,All heads,Kick landing
+164.927,Drop II - Fire,Mid pair,White strobe / 80 ms
+164.927,Drop II - Fire,Movement,Near
+165.016,Drop II - Fire,Deep,Bass push
+165.076,Drop II - Fire,PAR 204,Hat / offbeat
+165.314,Drop II - Fire,All heads,Kick landing
+165.314,Drop II - Fire,Movement,Far
+165.316,Drop II - Fire,Diagonal,Clap layer
+165.406,Drop II - Fire,Deep,Bass push
+165.516,Drop II - Fire,PAR 202,Hat / offbeat
+165.701,Drop II - Fire,All heads,Kick landing
+165.701,Drop II - Fire,Movement,Near
+165.896,Drop II - Fire,Deep,Bass push
+165.906,Drop II - Fire,PAR 202,Hat / offbeat
+166.086,Drop II - Fire,Diagonal,Clap layer
+166.089,Drop II - Fire,All heads,Kick landing
+166.089,Drop II - Fire,Movement,Far
+166.176,Drop II - Fire,Deep,Bass push
+166.286,Drop II - Fire,PAR 204,Hat / offbeat
+166.476,Drop II - Fire,All heads,Kick landing
+166.476,Drop II - Fire,Movement,Near
+166.676,Drop II - Fire,Deep,Bass push
+166.686,Drop II - Fire,PAR 203,Hat / offbeat
+166.863,Drop II - Fire,All heads,Kick landing
+166.863,Drop II - Fire,Movement,Far
+166.866,Drop II - Fire,Diagonal,Clap layer
+166.956,Drop II - Fire,Deep,Bass push
+167.096,Drop II - Fire,PAR 201,Hat / offbeat
+167.250,Drop II - Fire,All heads,Kick landing
+167.250,Drop II - Fire,Movement,Near
+167.426,Drop II - Fire,PAR 201,Hat / offbeat
+167.466,Drop II - Fire,Deep,Bass push
+167.637,Drop II - Fire,All heads,Kick landing
+167.637,Drop II - Fire,Movement,Far
+167.646,Drop II - Fire,Diagonal,Clap layer
+167.826,Drop II - Fire,PAR 203,Hat / offbeat
+167.856,Drop II - Fire,Deep,Bass push
+168.024,Drop II - Fire,All heads,Kick landing
+168.024,Drop II - Fire,Movement,Near
+168.116,Drop II - Fire,Deep,Bass push
+168.206,Drop II - Fire,PAR 204,Hat / offbeat
+168.411,Drop II - Fire,All heads,Kick landing
+168.411,Drop II - Fire,Movement,Far
+168.416,Drop II - Fire,Diagonal,Clap layer
+168.506,Drop II - Fire,Deep,Bass push
+168.566,Drop II - Fire,PAR 202,Hat / offbeat
+168.798,Drop II - Fire,All heads,Kick landing
+168.798,Drop II - Fire,Movement,Near
+168.986,Drop II - Fire,PAR 202,Hat / offbeat
+169.016,Drop II - Fire,Deep,Bass push
+169.185,Drop II - Fire,All heads,Kick landing
+169.185,Drop II - Fire,Movement,Far
+169.186,Drop II - Fire,Diagonal,Clap layer
+169.386,Drop II - Fire,PAR 204,Hat / offbeat
+169.406,Drop II - Fire,Deep,Bass push
+169.572,Drop II - Fire,All heads,Kick landing
+169.572,Drop II - Fire,Movement,Near
+169.666,Drop II - Fire,Deep,Bass push
+169.726,Drop II - Fire,PAR 203,Hat / offbeat
+169.959,Drop II - Fire,All heads,Kick landing
+169.959,Drop II - Fire,Movement,Far
+169.966,Drop II - Fire,Diagonal,Clap layer
+170.056,Drop II - Fire,Deep,Bass push
+170.146,Drop II - Fire,PAR 201,Hat / offbeat
+170.347,Drop II - Fire,All heads,Kick landing
+170.347,Drop II - Fire,Movement,Near
+170.446,Drop II - Fire,Deep,Bass push
+170.576,Drop II - Fire,PAR 201,Hat / offbeat
+170.734,Drop II - Fire,All heads,Kick landing
+170.734,Drop II - Fire,Movement,Far
+170.736,Drop II - Fire,Diagonal,Clap layer
+170.826,Drop II - Fire,Deep,Bass push
+170.926,Drop II - Fire,PAR 203,Hat / offbeat
+171.121,Drop II - Fire,All heads,Kick landing
+171.121,Drop II - Fire,Movement,Near
+171.216,Drop II - Fire,Deep,Bass push
+171.356,Drop II - Fire,PAR 204,Hat / offbeat
+171.508,Drop II - Fire,All heads,Kick landing
+171.508,Drop II - Fire,Movement,Far
+171.516,Drop II - Fire,Diagonal,Clap layer
+171.596,Drop II - Fire,Deep,Bass push
+171.676,Drop II - Fire,PAR 202,Hat / offbeat
+171.895,Drop II - Fire,All heads,Kick landing
+171.895,Drop II - Fire,Movement,Near
+171.986,Drop II - Fire,Deep,Bass push
+172.086,Drop II - Fire,PAR 202,Hat / offbeat
+172.282,Drop II - Fire,All heads,Kick landing
+172.282,Drop II - Fire,Movement,Far
+172.286,Drop II - Fire,Diagonal,Clap layer
+172.376,Drop II - Fire,Deep,Bass push
+172.516,Drop II - Fire,PAR 204,Hat / offbeat
+172.669,Drop II - Fire,All heads,Kick landing
+172.669,Drop II - Fire,Movement,Near
+172.756,Drop II - Fire,Deep,Bass push
+172.876,Drop II - Fire,PAR 203,Hat / offbeat
+173.056,Drop II - Fire,All heads,Kick landing
+173.056,Drop II - Fire,Diagonal,Clap layer
+173.056,Drop II - Fire,Heads,Dark axis change
+173.056,Drop II - Fire,Movement,Level
+173.146,Drop II - Fire,Deep,Bass push
+173.206,Drop II - Fire,PAR 201,Hat / offbeat
+173.443,Drop II - Fire,All heads,Kick landing
+173.443,Drop II - Fire,Movement,Fan open
+173.626,Drop II - Fire,PAR 201,Hat / offbeat
+173.666,Drop II - Fire,Deep,Bass push
+173.830,Drop II - Fire,All heads,Kick landing
+173.830,Drop II - Fire,Movement,Fan parallel
+173.836,Drop II - Fire,Diagonal,Clap layer
+173.926,Drop II - Fire,Deep,Bass push
+174.026,Drop II - Fire,PAR 203,Hat / offbeat
+174.218,Drop II - Fire,All heads,Kick landing
+174.218,Drop II - Fire,Movement,Fan open
+174.406,Drop II - Fire,PAR 204,Hat / offbeat
+174.436,Drop II - Fire,Deep,Bass push
+174.605,Drop II - Fire,All heads,Kick landing
+174.605,Drop II - Fire,Movement,Fan parallel
+174.606,Drop II - Fire,Diagonal,Clap layer
+174.796,Drop II - Fire,PAR 202,Hat / offbeat
+174.826,Drop II - Fire,Deep,Bass push
+174.992,Drop II - Fire,All heads,Kick landing
+174.992,Drop II - Fire,Movement,Fan open
+175.086,Drop II - Fire,Deep,Bass push
+175.186,Drop II - Fire,PAR 202,Hat / offbeat
+175.376,Drop II - Fire,Diagonal,Clap layer
+175.379,Drop II - Fire,All heads,Kick landing
+175.379,Drop II - Fire,Movement,Fan parallel
+175.466,Drop II - Fire,Deep,Bass push
+175.576,Drop II - Fire,PAR 204,Hat / offbeat
+175.766,Drop II - Fire,All heads,Kick landing
+175.766,Drop II - Fire,Movement,Fan open
+175.856,Drop II - Fire,Deep,Bass push
+175.966,Drop II - Fire,PAR 203,Hat / offbeat
+176.153,Drop II - Fire,All heads,Kick landing
+176.153,Drop II - Fire,Heads,Dark axis change
+176.153,Drop II - Fire,Movement,Fan parallel
+176.156,Drop II - Fire,Diagonal,Clap layer
+176.246,Drop II - Fire,Deep,Bass push
+176.303,Drop II - Fire,All,Cut to dark until 176.529
+176.356,Drop II - Fire,PAR 201,Hat / offbeat
+176.540,Drop II - Fire,All heads,Kick landing
+176.540,Drop II - Fire,Heads,Wave right to left
+176.540,Drop II - Fire,Movement,Near
+176.636,Drop II - Fire,Deep,Bass push
+176.736,Drop II - Fire,PAR 201,Hat / offbeat
+176.927,Drop II - Fire,All heads,Kick landing
+176.927,Drop II - Fire,Movement,Far
+176.936,Drop II - Fire,Diagonal,Clap layer
+177.016,Drop II - Fire,Deep,Bass push
+177.106,Drop II - Fire,PAR 203,Hat / offbeat
+177.314,Drop II - Fire,All heads,Kick landing
+177.314,Drop II - Fire,Movement,Near
+177.406,Drop II - Fire,Deep,Bass push
+177.466,Drop II - Fire,PAR 204,Hat / offbeat
+177.701,Drop II - Fire,All heads,Kick landing
+177.701,Drop II - Fire,Movement,Far
+177.706,Drop II - Fire,Diagonal,Clap layer
+177.796,Drop II - Fire,Deep,Bass push
+177.846,Drop II - Fire,PAR 202,Hat / offbeat
+178.089,Drop II - Fire,All heads,Kick landing
+178.089,Drop II - Fire,Movement,Near
+178.286,Drop II - Fire,Deep,Bass push
+178.286,Drop II - Fire,PAR 202,Hat / offbeat
+178.476,Drop II - Fire,All heads,Kick landing
+178.476,Drop II - Fire,Diagonal,Clap layer
+178.476,Drop II - Fire,Movement,Far
+178.676,Drop II - Fire,Deep,Bass push
+178.706,Drop II - Fire,PAR 204,Hat / offbeat
+178.863,Drop II - Fire,All heads,Kick landing
+178.863,Drop II - Fire,Movement,Near
+178.956,Drop II - Fire,Deep,Bass push
+179.046,Drop II - Fire,PAR 203,Hat / offbeat
+179.250,Drop II - Fire,All heads,Kick landing
+179.250,Drop II - Fire,Movement,Far
+179.256,Drop II - Fire,Diagonal,Clap layer
+179.446,Drop II - Fire,Deep,Bass push
+179.466,Drop II - Fire,PAR 201,Hat / offbeat
+179.637,Drop II - Fire,All heads,Kick landing
+179.637,Drop II - Fire,Movement,Near
+179.836,Drop II - Fire,PAR 201,Hat / offbeat
+179.856,Drop II - Fire,Deep,Bass push
+180.024,Drop II - Fire,All heads,Kick landing
+180.024,Drop II - Fire,Movement,Far
+180.026,Drop II - Fire,Diagonal,Clap layer
+180.116,Drop II - Fire,Deep,Bass push
+180.216,Drop II - Fire,PAR 203,Hat / offbeat
+180.411,Drop II - Fire,All heads,Kick landing
+180.411,Drop II - Fire,Movement,Near
+180.506,Drop II - Fire,Deep,Bass push
+180.606,Drop II - Fire,PAR 204,Hat / offbeat
+180.798,Drop II - Fire,All heads,Kick landing
+180.798,Drop II - Fire,Movement,Far
+180.806,Drop II - Fire,Diagonal,Clap layer
+180.886,Drop II - Fire,Deep,Bass push
+180.976,Drop II - Fire,PAR 202,Hat / offbeat
+181.185,Drop II - Fire,All heads,Kick landing
+181.185,Drop II - Fire,Movement,Near
+181.276,Drop II - Fire,Deep,Bass push
+181.376,Drop II - Fire,PAR 202,Hat / offbeat
+181.572,Drop II - Fire,All heads,Kick landing
+181.572,Drop II - Fire,Movement,Far
+181.576,Drop II - Fire,Diagonal,Clap layer
+181.666,Drop II - Fire,Deep,Bass push
+181.746,Drop II - Fire,PAR 204,Hat / offbeat
+181.959,Drop II - Fire,All heads,Kick landing
+181.959,Drop II - Fire,Movement,Near
+182.166,Drop II - Fire,PAR 203,Hat / offbeat
+182.176,Drop II - Fire,Deep,Bass push
+182.347,Drop II - Fire,All heads,Kick landing
+182.347,Drop II - Fire,Movement,Far
+182.356,Drop II - Fire,Diagonal,Clap layer
+182.436,Drop II - Fire,Deep,Bass push
+182.506,Drop II - Fire,PAR 201,Hat / offbeat
+182.734,Drop II - Fire,All heads,Kick landing
+182.734,Drop II - Fire,Deep pair,White strobe / 80 ms
+182.734,Drop II - Fire,Heads,Unison
+182.734,Drop II - Fire,Movement,Near
+182.826,Drop II - Fire,Deep,Bass push
+182.936,Drop II - Fire,PAR 201,Hat / offbeat
+183.121,Drop II - Fire,All heads,Kick landing
+183.121,Drop II - Fire,Movement,Far
+183.126,Drop II - Fire,Diagonal,Clap layer
+183.216,Drop II - Fire,Deep,Bass push
+183.336,Drop II - Fire,PAR 203,Hat / offbeat
+183.508,Drop II - Fire,All heads,Kick landing
+183.508,Drop II - Fire,Mid pair,White strobe / 80 ms
+183.508,Drop II - Fire,Movement,Near
+183.596,Drop II - Fire,Deep,Bass push
+183.696,Drop II - Fire,PAR 204,Hat / offbeat
+183.895,Drop II - Fire,All heads,Kick landing
+183.895,Drop II - Fire,Movement,Far
+183.916,Drop II - Fire,Diagonal,Clap layer
+183.986,Drop II - Fire,Deep,Bass push
+184.096,Drop II - Fire,PAR 202,Hat / offbeat
+184.282,Drop II - Fire,All heads,Kick landing
+184.282,Drop II - Fire,Movement,Near
+184.376,Drop II - Fire,Deep,Bass push
+184.476,Drop II - Fire,PAR 202,Hat / offbeat
+184.669,Drop II - Fire,All heads,Kick landing
+184.669,Drop II - Fire,Movement,Far
+184.676,Drop II - Fire,Diagonal,Clap layer
+184.866,Drop II - Fire,Deep,Bass push
+184.866,Drop II - Fire,PAR 204,Hat / offbeat
+185.056,Drop II - Fire,All heads,Kick landing
+185.056,Drop II - Fire,Movement,Near
+185.146,Drop II - Fire,Deep,Bass push
+185.246,Drop II - Fire,PAR 203,Hat / offbeat
+185.443,Drop II - Fire,All heads,Kick landing
+185.443,Drop II - Fire,Movement,Far
+185.446,Drop II - Fire,Diagonal,Clap layer
+185.536,Drop II - Fire,Deep,Bass push
+185.646,Drop II - Fire,PAR 201,Hat / offbeat
+185.830,Drop II - Fire,All heads,Kick landing
+185.830,Drop II - Fire,Movement,Near
+186.016,Drop II - Fire,PAR 201,Hat / offbeat
+186.046,Drop II - Fire,Deep,Bass push
+186.218,Drop II - Fire,All heads,Kick landing
+186.218,Drop II - Fire,Movement,Far
+186.226,Drop II - Fire,Diagonal,Clap layer
+186.406,Drop II - Fire,PAR 203,Hat / offbeat
+186.436,Drop II - Fire,Deep,Bass push
+186.605,Drop II - Fire,All heads,Kick landing
+186.605,Drop II - Fire,Movement,Near
+186.780,Drop II - Fire,All,Cut to dark until 187.000
+186.816,Drop II - Fire,PAR 204,Hat / offbeat
+186.826,Drop II - Fire,Deep,Bass push
+186.992,Drop II - Fire,All heads,Kick landing
+186.992,Drop II - Fire,Movement,Far
+186.996,Drop II - Fire,Diagonal,Clap layer
+187.000,Drop II - Fire,All,Final kick release
+187.086,Drop II - Fire,Deep,Bass push
+187.186,Drop II - Fire,PAR 202,Hat / offbeat
+187.379,Drop II - Fire,All heads,Kick landing
+187.379,Drop II - Fire,Deep pair,White strobe / 80 ms
+187.379,Drop II - Fire,Movement,Near
+187.390,Drop II - Fire,All,Final kick release
+187.486,Drop II - Fire,Deep,Bass push
+187.766,Drop II - Fire,All heads,Kick landing
+187.766,Drop II - Fire,Movement,Far
+187.770,Drop II - Fire,All,Final kick release
+187.776,Drop II - Fire,Diagonal,Clap layer
+187.866,Drop II - Fire,Deep,Bass push
+188.153,Drop II - Fire,All heads,Kick landing
+188.153,Drop II - Fire,Movement,Near
+188.160,Drop II - Fire,All,Final kick release
+188.246,Drop II - Fire,Deep,Bass push
+188.356,Drop II - Fire,PAR 203,Hat / offbeat
+188.540,Drop II - Fire,All heads,Kick landing
+188.540,Drop II - Fire,Movement,Far
+188.546,Drop II - Fire,Diagonal,Clap layer
+188.550,Drop II - Fire,All,Final kick release
+188.636,Drop II - Fire,Deep,Bass push
+188.736,Drop II - Fire,PAR 201,Hat / offbeat
+188.820,Drop II - Fire,All,Cut to dark until 188.950
+188.956,Afterlight,Pairs,Piano coda
+189.480,Afterlight,Movement,Release
+190.476,Afterlight,Movement,Release
+190.476,Afterlight,Pairs,Piano coda
+192.026,Afterlight,Movement,Release
+192.026,Afterlight,Pairs,Piano coda
+194.860,Afterlight,Movement,Release
+195.120,Afterlight,Movement,Release

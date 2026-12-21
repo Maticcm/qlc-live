@@ -1,0 +1,269 @@
+{
+  "signature": {
+    "widget": 1000,
+    "label": "DJ LIGHTING"
+  },
+  "master": 1100,
+  "blackout": 1101,
+  "stop": 1102,
+  "flash": 1103,
+  "banks": [
+    {
+      "label": "DIMMER",
+      "faders": [
+        1300,
+        1301,
+        1302,
+        1303,
+        1304,
+        1305,
+        1306,
+        1307
+      ],
+      "buttons": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1205,
+        1206,
+        1207
+      ]
+    },
+    {
+      "label": "WHITE",
+      "faders": [
+        1320,
+        1321,
+        1322,
+        1323,
+        1324,
+        1325,
+        1326,
+        1327
+      ],
+      "buttons": [
+        1220,
+        1221,
+        1222,
+        1223,
+        1224,
+        1225,
+        1226,
+        1227
+      ]
+    }
+  ],
+  "strips": [
+    {
+      "label": "FRONTL",
+      "color": 1
+    },
+    {
+      "label": "FRONTR",
+      "color": 3
+    },
+    {
+      "label": "BARL",
+      "color": 2
+    },
+    {
+      "label": "BARR",
+      "color": 6
+    },
+    {
+      "label": "REARL",
+      "color": 6
+    },
+    {
+      "label": "REARR",
+      "color": 4
+    },
+    {
+      "label": "BOOTHL",
+      "color": 5
+    },
+    {
+      "label": "BOOTHR",
+      "color": 7
+    }
+  ],
+  "streamDeck": [
+    {
+      "title": "Ember",
+      "widget": 1200,
+      "color": "6a342c"
+    },
+    {
+      "title": "Amber",
+      "widget": 1201,
+      "color": "695021"
+    },
+    {
+      "title": "Lime",
+      "widget": 1202,
+      "color": "405828"
+    },
+    {
+      "title": "Mint",
+      "widget": 1203,
+      "color": "255849"
+    },
+    {
+      "title": "Ice",
+      "widget": 1204,
+      "color": "23536f"
+    },
+    {
+      "title": "Indigo",
+      "widget": 1205,
+      "color": "3e3b81"
+    },
+    {
+      "title": "Orchid",
+      "widget": 1206,
+      "color": "683863"
+    },
+    {
+      "title": "Pearl",
+      "widget": 1207,
+      "color": "535e71"
+    },
+    {
+      "title": "Chase",
+      "widget": 1220,
+      "color": "6a342c"
+    },
+    {
+      "title": "Crossfade",
+      "widget": 1221,
+      "color": "695021"
+    },
+    {
+      "title": "Breathe",
+      "widget": 1222,
+      "color": "405828"
+    },
+    {
+      "title": "Orbit",
+      "widget": 1223,
+      "color": "255849"
+    },
+    {
+      "title": "Sweep",
+      "widget": 1224,
+      "color": "23536f"
+    },
+    {
+      "title": "Cascade",
+      "widget": 1225,
+      "color": "3e3b81"
+    },
+    {
+      "title": "Split",
+      "widget": 1226,
+      "color": "683863"
+    },
+    {
+      "title": "Lift",
+      "widget": 1227,
+      "color": "535e71"
+    },
+    {
+      "title": "Blackout",
+      "widget": 1101,
+      "color": "a13551",
+      "global": "blackout"
+    },
+    {
+      "title": "Stop all",
+      "widget": 1102,
+      "color": "6e4175"
+    },
+    {
+      "title": "White hit",
+      "widget": 1103,
+      "color": "435774",
+      "hold": true
+    },
+    {
+      "title": "Master 0%",
+      "widget": 1100,
+      "value": 0,
+      "color": "243655"
+    },
+    {
+      "title": "Master 25%",
+      "widget": 1100,
+      "value": 64,
+      "color": "243655"
+    },
+    {
+      "title": "Master 50%",
+      "widget": 1100,
+      "value": 127,
+      "color": "243655"
+    },
+    {
+      "title": "Master 75%",
+      "widget": 1100,
+      "value": 191,
+      "color": "243655"
+    },
+    {
+      "title": "Master 100%",
+      "widget": 1100,
+      "value": 255,
+      "color": "243655"
+    },
+    {
+      "title": "Front L",
+      "widget": 1300,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Front R",
+      "widget": 1301,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Bar L",
+      "widget": 1302,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Bar R",
+      "widget": 1303,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Rear L",
+      "widget": 1304,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Rear R",
+      "widget": 1305,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Booth L",
+      "widget": 1306,
+      "switch": true,
+      "color": "243655"
+    },
+    {
+      "title": "Booth R",
+      "widget": 1307,
+      "switch": true,
+      "color": "243655"
+    }
+  ]
+}

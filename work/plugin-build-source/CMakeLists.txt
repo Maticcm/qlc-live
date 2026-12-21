@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.21)
+project(SoundSwitchNative LANGUAGES CXX)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_SHARED_LIBRARY_PREFIX "")
+set(QT_VERSION_MAJOR 6)
+find_package(Qt6 REQUIRED COMPONENTS Core)
+set(PLUGINDIR Plugins)
+add_subdirectory(soundswitch)

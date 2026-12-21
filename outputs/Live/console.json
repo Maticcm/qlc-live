@@ -1,0 +1,81 @@
+{
+  "buttons": {
+    "10": "LIVE",
+    "13": "STOP ALL",
+    "14": "BLACKOUT"
+  },
+  "sliders": {
+    "15": "Grand master"
+  },
+  "defaults": {
+    "15": 255
+  },
+  "ids": [
+    101,
+    103,
+    104,
+    102,
+    203,
+    201,
+    202,
+    204
+  ],
+  "colors": [
+    "ffffff",
+    "ff1733",
+    "1556ff",
+    "00eaff",
+    "ff961c",
+    "8d37ff",
+    "ff18a9",
+    "10ef75"
+  ],
+  "pairs": [
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "looks": [
+    "Atmosphere",
+    "Vocal",
+    "Breakdown",
+    "Build",
+    "Drop",
+    "Peak",
+    "Cinema",
+    "Hard techno",
+    "Tech house",
+    "EDM",
+    "Minimal",
+    "Outro"
+  ]
+}

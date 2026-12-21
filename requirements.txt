@@ -1,0 +1,9 @@
+numpy==2.5.5
+python-rtmidi==1.5.8
+websockets==16.1.1
+PyAudioWPatch==0.2.12.9
+moderngl==5.13.0
+glcontext==3.3.0
+glfw==2.11.1
+Pillow==13.0.0
+SpoutGL==0.1.2

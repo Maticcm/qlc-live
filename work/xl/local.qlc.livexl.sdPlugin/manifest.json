@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "local.qlc.livexl",
+  "Name": "QLC Live XL",
+  "Author": "DJ Lighting",
+  "Description": "Live control and feedback for the QLC+ eight-fixture virtual console.",
+  "Version": "1.4.0.0",
+  "CodePath": "plugin.mjs",
+  "Icon": "images/plugin",
+  "Category": "QLC Live XL",
+  "CategoryIcon": "images/category",
+  "SDKVersion": 2,
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "QLC Live XL",
+      "DeviceType": 2,
+      "AutoInstall": true,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "local.qlc.livexl.key",
+      "Name": "Live key",
+      "Icon": "images/action",
+      "Tooltip": "Runs the mapped QLC+ Live key.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "images/offline",
+          "TitleAlignment": "top",
+          "FontSize": 17,
+          "TitleColor": "#ffbe58",
+          "FontStyle": "Bold"
+        }
+      ]
+    }
+  ]
+}

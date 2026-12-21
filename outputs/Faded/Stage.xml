@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace CurrentWindow="VirtualConsole" xmlns="http://www.qlcplus.org/Workspace">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.3.0</Version>
+  </Creator>
+  <Engine>
+    <InputOutputMap>
+      <Universe Name="Capture - Stage" ID="0">
+        <Output Plugin="ArtNet" Name="127.0.0.1" UID="127.0.0.1" Line="0">
+          <PluginParameters outputIP="127.0.0.1" outputUni="0" transmitMode="Full" UniverseChannels="512" />
+        </Output>
+      </Universe>
+    </InputOutputMap>
+    <Fixture>
+      <Manufacturer>Elation</Manufacturer>
+      <Model>Platinum Wash ZFX Pro</Model>
+      <Mode>Basic</Mode>
+      <ID>101</ID>
+      <Name>MH Outer L</Name>
+      <Universe>0</Universe>
+      <Address>0</Address>
+      <Channels>20</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Elation</Manufacturer>
+      <Model>Platinum Wash ZFX Pro</Model>
+      <Mode>Basic</Mode>
+      <ID>102</ID>
+      <Name>MH Outer R</Name>
+      <Universe>0</Universe>
+      <Address>20</Address>
+      <Channels>20</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Elation</Manufacturer>
+      <Model>Platinum Wash ZFX Pro</Model>
+      <Mode>Basic</Mode>
+      <ID>103</ID>
+      <Name>MH Inner L</Name>
+      <Universe>0</Universe>
+      <Address>40</Address>
+      <Channels>20</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Elation</Manufacturer>
+      <Model>Platinum Wash ZFX Pro</Model>
+      <Mode>Basic</Mode>
+      <ID>104</ID>
+      <Name>MH Inner R</Name>
+      <Universe>0</Universe>
+      <Address>60</Address>
+      <Channels>20</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>201</ID>
+      <Name>PAR Mid L</Name>
+      <Universe>0</Universe>
+      <Address>100</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>202</ID>
+      <Name>PAR Mid R</Name>
+      <Universe>0</Universe>
+      <Address>110</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>203</ID>
+      <Name>PAR Deep L</Name>
+      <Universe>0</Universe>
+      <Address>120</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>204</ID>
+      <Name>PAR Deep R</Name>
+      <Universe>0</Universe>
+      <Address>130</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <FixtureGroup ID="0">
+      <Name>All Movers</Name>
+      <Size X="4" Y="1" />
+      <Head X="0" Y="0" Fixture="101">0</Head>
+      <Head X="1" Y="0" Fixture="102">0</Head>
+      <Head X="2" Y="0" Fixture="103">0</Head>
+      <Head X="3" Y="0" Fixture="104">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="1">
+      <Name>All PARs</Name>
+      <Size X="4" Y="1" />
+      <Head X="0" Y="0" Fixture="201">0</Head>
+      <Head X="1" Y="0" Fixture="202">0</Head>
+      <Head X="2" Y="0" Fixture="203">0</Head>
+      <Head X="3" Y="0" Fixture="204">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="2">
+      <Name>Outer movers</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="101">0</Head>
+      <Head X="1" Y="0" Fixture="102">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="3">
+      <Name>Inner movers</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="103">0</Head>
+      <Head X="1" Y="0" Fixture="104">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="4">
+      <Name>Mid-floor wash</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="201">0</Head>
+      <Head X="1" Y="0" Fixture="202">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="5">
+      <Name>Deep-floor wash</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="203">0</Head>
+      <Head X="1" Y="0" Fixture="204">0</Head>
+    </FixtureGroup>
+<Function ID="30" Name="Dark preset" Type="Scene"><Speed FadeIn="0" FadeOut="0" Duration="0"/><FixtureVal ID="101">0,0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10,0</FixtureVal><FixtureVal ID="102">0,0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10,0</FixtureVal><FixtureVal ID="103">0,0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10,0</FixtureVal><FixtureVal ID="104">0,0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10,0</FixtureVal><FixtureVal ID="201">0,0,1,0,2,0,3,0</FixtureVal><FixtureVal ID="202">0,0,1,0,2,0,3,0</FixtureVal><FixtureVal ID="203">0,0,1,0,2,0,3,0</FixtureVal><FixtureVal ID="204">0,0,1,0,2,0,3,0</FixtureVal></Function>
+@SEQUENCES@
+<Function ID="60" Name="ALAN WALKER" Type="Audio"><Speed FadeIn="0" FadeOut="0" Duration="212427"/><RunOrder>SingleShot</RunOrder><Source Volume="0.68">Faded.wav</Source></Function>
+<Function ID="61" Name="FADED / AFTERIMAGE" Type="Show"><TimeDivision Type="Time" BPM="90"/><Track ID="0" Name="ALAN WALKER" isMute="0"><ShowFunction ID="60" StartTime="0" Duration="212427" Color="#21897f"/></Track><Track ID="1" Name="Eight lights" SceneID="30" isMute="0">@TIMELINE@</Track></Function>
+</Engine>
+<VirtualConsole>
+    <Frame Caption="ALAN WALKER" ID="0">
+      <Label Caption="ALAN WALKER   /   FADED   RGB                                      03:32" ID="100">
+        <WindowState Visible="True" X="20" Y="10" Width="760" Height="56" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279574063</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Button Caption="PLAY   /   STOP" ID="115">
+        <WindowState Visible="True" X="20" Y="82" Width="225" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4282402672</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="61" />
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Blackout" ID="116">
+        <WindowState Visible="True" X="269" Y="82" Width="225" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4285084737</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="4294967295" />
+        <Action>Blackout</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Stop All" ID="117">
+        <WindowState Visible="True" X="518" Y="82" Width="262" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4282007633</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="4294967295" />
+        <Action>StopAll</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Slider Caption="Grand master" ID="118" WidgetStyle="Slider" InvertedAppearance="false">
+        <WindowState Visible="True" X="20" Y="165" Width="760" Height="50" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4280297530</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <SliderMode ValueDisplayStyle="Percentage">GrandMaster</SliderMode>
+        <Level LowLimit="0" HighLimit="255" Value="255" />
+      </Slider>
+    </Frame>
+  </VirtualConsole>
+</Workspace>

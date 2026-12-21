@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace CurrentWindow="VirtualConsole" xmlns="http://www.qlcplus.org/Workspace">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.3.0</Version>
+  </Creator>
+  <Engine>
+    <InputOutputMap>
+      <Universe Name="Capture - Stage" ID="0">
+        <Output Plugin="ArtNet" Name="127.0.0.1" UID="127.0.0.1" Line="0">
+          <PluginParameters outputIP="127.0.0.1" outputUni="0" transmitMode="Full" UniverseChannels="512" />
+        </Output>
+      </Universe>
+    </InputOutputMap>
+    <Fixture>
+      <Manufacturer>Martin</Manufacturer>
+      <Model>MAC250 Entour</Model>
+      <Mode>16 Bt (16 Bit Mode)</Mode>
+      <ID>101</ID>
+      <Name>MH Outer L</Name>
+      <Universe>0</Universe>
+      <Address>0</Address>
+      <Channels>15</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Martin</Manufacturer>
+      <Model>MAC250 Entour</Model>
+      <Mode>16 Bt (16 Bit Mode)</Mode>
+      <ID>102</ID>
+      <Name>MH Outer R</Name>
+      <Universe>0</Universe>
+      <Address>20</Address>
+      <Channels>15</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Martin</Manufacturer>
+      <Model>MAC250 Entour</Model>
+      <Mode>16 Bt (16 Bit Mode)</Mode>
+      <ID>103</ID>
+      <Name>MH Inner L</Name>
+      <Universe>0</Universe>
+      <Address>40</Address>
+      <Channels>15</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Martin</Manufacturer>
+      <Model>MAC250 Entour</Model>
+      <Mode>16 Bt (16 Bit Mode)</Mode>
+      <ID>104</ID>
+      <Name>MH Inner R</Name>
+      <Universe>0</Universe>
+      <Address>60</Address>
+      <Channels>15</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>201</ID>
+      <Name>PAR Mid L</Name>
+      <Universe>0</Universe>
+      <Address>100</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>202</ID>
+      <Name>PAR Mid R</Name>
+      <Universe>0</Universe>
+      <Address>110</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>203</ID>
+      <Name>PAR Deep L</Name>
+      <Universe>0</Universe>
+      <Address>120</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Chauvet</Manufacturer>
+      <Model>COLORdash Par-Quad 7</Model>
+      <Mode>10-channel</Mode>
+      <ID>204</ID>
+      <Name>PAR Deep R</Name>
+      <Universe>0</Universe>
+      <Address>130</Address>
+      <Channels>10</Channels>
+    </Fixture>
+    <FixtureGroup ID="0">
+      <Name>All Movers</Name>
+      <Size X="4" Y="1" />
+      <Head X="0" Y="0" Fixture="101">0</Head>
+      <Head X="1" Y="0" Fixture="102">0</Head>
+      <Head X="2" Y="0" Fixture="103">0</Head>
+      <Head X="3" Y="0" Fixture="104">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="1">
+      <Name>All PARs</Name>
+      <Size X="4" Y="1" />
+      <Head X="0" Y="0" Fixture="201">0</Head>
+      <Head X="1" Y="0" Fixture="202">0</Head>
+      <Head X="2" Y="0" Fixture="203">0</Head>
+      <Head X="3" Y="0" Fixture="204">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="2">
+      <Name>Outer movers</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="101">0</Head>
+      <Head X="1" Y="0" Fixture="102">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="3">
+      <Name>Inner movers</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="103">0</Head>
+      <Head X="1" Y="0" Fixture="104">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="4">
+      <Name>Mid-floor wash</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="201">0</Head>
+      <Head X="1" Y="0" Fixture="202">0</Head>
+    </FixtureGroup>
+    <FixtureGroup ID="5">
+      <Name>Deep-floor wash</Name>
+      <Size X="2" Y="1" />
+      <Head X="0" Y="0" Fixture="203">0</Head>
+      <Head X="1" Y="0" Fixture="204">0</Head>
+    </FixtureGroup>
+    <Function ID="10" Name="Blue / Amber" Type="Scene">
+      <Speed FadeIn="600" FadeOut="0" Duration="0" />
+      <FixtureVal ID="101">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,123,10,0,11,74,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="102">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,132,10,0,11,74,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="103">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,125,10,0,11,55,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="104">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,130,10,0,11,55,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="201">0,255,1,58,2,140,3,255,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="202">0,255,1,58,2,140,3,255,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="203">0,255,1,255,2,158,3,53,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="204">0,255,1,255,2,158,3,53,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+    </Function>
+    <Function ID="11" Name="Pink / Violet" Type="Scene">
+      <Speed FadeIn="600" FadeOut="0" Duration="0" />
+      <FixtureVal ID="101">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,126,10,0,11,71,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="102">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,129,10,0,11,71,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="103">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,125,10,0,11,53,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="104">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,130,10,0,11,53,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="201">0,255,1,255,2,71,3,188,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="202">0,255,1,255,2,71,3,188,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="203">0,255,1,122,2,91,3,255,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="204">0,255,1,122,2,91,3,255,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+    </Function>
+    <Function ID="12" Name="Aqua / Green" Type="Scene">
+      <Speed FadeIn="600" FadeOut="0" Duration="0" />
+      <FixtureVal ID="101">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,119,10,0,11,73,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="102">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,136,10,0,11,73,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="103">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,123,10,0,11,57,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="104">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,132,10,0,11,57,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="201">0,255,1,45,2,205,3,255,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="202">0,255,1,45,2,205,3,255,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="203">0,255,1,74,2,238,3,154,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="204">0,255,1,74,2,238,3,154,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+    </Function>
+    <Function ID="13" Name="Warm Wash" Type="Scene">
+      <Speed FadeIn="600" FadeOut="0" Duration="0" />
+      <FixtureVal ID="101">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,124,10,0,11,77,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="102">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,131,10,0,11,77,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="103">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,126,10,0,11,60,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="104">0,24,1,92,2,0,3,0,6,0,7,145,8,0,9,129,10,0,11,60,12,0,13,0,14,0</FixtureVal>
+      <FixtureVal ID="201">0,255,1,255,2,175,3,102,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="202">0,255,1,255,2,175,3,102,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="203">0,255,1,255,2,209,3,147,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+      <FixtureVal ID="204">0,255,1,255,2,209,3,147,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+    </Function>
+    <Function ID="20" Name="Cross Pair 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="101">0,24,1,195,9,115,11,73</FixtureVal>
+      <FixtureVal ID="102">0,24,1,42,9,127,11,74</FixtureVal>
+      <FixtureVal ID="103">0,24,1,42,9,131,11,57</FixtureVal>
+      <FixtureVal ID="104">0,24,1,195,9,135,11,57</FixtureVal>
+    </Function>
+    <Function ID="21" Name="Cross Pair 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="101">0,24,1,42,9,128,11,74</FixtureVal>
+      <FixtureVal ID="102">0,24,1,195,9,140,11,73</FixtureVal>
+      <FixtureVal ID="103">0,24,1,195,9,120,11,57</FixtureVal>
+      <FixtureVal ID="104">0,24,1,42,9,124,11,57</FixtureVal>
+    </Function>
+    <Function ID="30" Name="Cross Pair Chase" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="260" Hold="440" FadeOut="0">20</Step>
+      <Step Number="1" FadeIn="260" Hold="440" FadeOut="0">21</Step>
+    </Function>
+  </Engine>
+  <VirtualConsole>
+    <Frame Caption="School Dance Stage" ID="0">
+      <Label Caption="SCHOOL DANCE  /  CAPTURE PREVIEW" ID="100">
+        <WindowState Visible="True" X="20" Y="10" Width="760" Height="56" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279574063</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <SoloFrame Caption="" ID="101">
+        <WindowState Visible="True" X="20" Y="77" Width="760" Height="94" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279705393</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <ShowHeader>False</ShowHeader>
+        <Button Caption="Blue / Amber" ID="110">
+          <WindowState Visible="True" X="13" Y="12" Width="172" Height="65" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280892786</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="10" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Pink / Violet" ID="111">
+          <WindowState Visible="True" X="197" Y="12" Width="172" Height="65" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4284888155</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="11" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Aqua / Green" ID="112">
+          <WindowState Visible="True" X="381" Y="12" Width="172" Height="65" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280572506</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="12" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Warm Wash" ID="113">
+          <WindowState Visible="True" X="565" Y="12" Width="172" Height="65" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4284830000</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="13" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+      </SoloFrame>
+      <Button Caption="Cross Pair Chase" ID="115">
+        <WindowState Visible="True" X="20" Y="185" Width="225" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4282402672</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="30" />
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Blackout" ID="116">
+        <WindowState Visible="True" X="269" Y="185" Width="225" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4285084737</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="4294967295" />
+        <Action>Blackout</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Stop All" ID="117">
+        <WindowState Visible="True" X="518" Y="185" Width="262" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4282007633</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="4294967295" />
+        <Action>StopAll</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Slider Caption="Grand master" ID="118" WidgetStyle="Slider" InvertedAppearance="false">
+        <WindowState Visible="True" X="20" Y="257" Width="760" Height="50" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4280297530</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <SliderMode ValueDisplayStyle="Percentage">GrandMaster</SliderMode>
+        <Level LowLimit="0" HighLimit="255" Value="255" />
+      </Slider>
+    </Frame>
+  </VirtualConsole>
+</Workspace>

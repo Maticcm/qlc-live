@@ -1,0 +1,9 @@
+Fixture,Name,Group,Capture model,Slots,Capture universe,Art-Net Port-Address,Start,End,X m,Y m,Height m
+101,MH Outer L,Outer movers,Vari-Lite VL3000 Spot Enhanced 16-bit,28,1,0,161,188,-2.52,1.15,3.17
+102,MH Outer R,Outer movers,Vari-Lite VL3000 Spot Enhanced 16-bit,28,1,0,193,220,2.52,1.15,3.17
+103,MH Inner L,Inner movers,Vari-Lite VL3000 Spot Enhanced 16-bit,28,1,0,225,252,-0.64,1.15,3.17
+104,MH Inner R,Inner movers,Vari-Lite VL3000 Spot Enhanced 16-bit,28,1,0,257,284,0.64,1.15,3.17
+201,PAR Mid L,Mid-floor wash,Chauvet COLORdash Par-Quad 7,10,1,0,101,110,-1.38,1.14,3.19
+202,PAR Mid R,Mid-floor wash,Chauvet COLORdash Par-Quad 7,10,1,0,111,120,1.38,1.14,3.19
+203,PAR Deep L,Deep-floor wash,Chauvet COLORdash Par-Quad 7,10,1,0,121,130,-2.15,1.19,3.25
+204,PAR Deep R,Deep-floor wash,Chauvet COLORdash Par-Quad 7,10,1,0,131,140,2.15,1.19,3.25

@@ -1,0 +1,34 @@
+from pathlib import Path
+import asyncio, sys, time, tempfile, shutil
+sys.path.insert(0,str(Path('../../outputs/Live').resolve()))
+import mix
+async def run():
+ with tempfile.TemporaryDirectory(dir='.') as tmp:
+  d=Path(tmp).resolve()
+  mix.lastMix=d/'snapshot.json'
+  m=mix.Mixer()
+  act=m.act
+  def edit(k,x=0):
+   if k=='simulateRotate':
+    mix.key='secondSession'
+    (d/'QLC DJ/live-session').write_text(mix.key)
+   else:
+    act(k,x)
+    m.frame(time.monotonic())
+  m.act=edit
+  m.send=lambda k,v:m.event(10 if k==13 else k,0 if k==13 or k==10 and m.v[10] else v,time.monotonic(),m.send)
+  srv=await asyncio.start_server(m.http,'127.0.0.1',0)
+  async with srv:
+   port=srv.sockets[0].getsockname()[1]
+   assert port!=18495
+   plugin='local.qlc.livexl.sdPlugin'
+   text=(Path(plugin)/'plugin.mjs').read_text(encoding='utf-8-sig')
+   assert 'port:18495' in text
+   text=text.replace('port:18495','port:'+str(port)).replace("'./","'../"+plugin+"/")
+   (d/'plugin.mjs').write_text(text)
+   (d/'QLC DJ').mkdir()
+   (d/'QLC DJ/live-session').write_text(mix.key)
+   proc=await asyncio.create_subprocess_exec('node','simulate.cjs',str(d),str(port))
+   assert not await proc.wait()
+asyncio.run(run())
+

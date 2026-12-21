@@ -1,0 +1,1635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace CurrentWindow="VirtualConsole" xmlns="http://www.qlcplus.org/Workspace">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.3.0</Version>
+    <Author>QLC Live</Author>
+  </Creator>
+  <Engine>
+    <InputOutputMap>
+      <BeatGenerator BeatType="Internal" BPM="120" />
+      <Universe Name="Demo RGBW • Select Micro after patching your rig" ID="0" />
+      <Universe Name="Control input" ID="1" />
+    </InputOutputMap>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>0</ID>
+      <Name>Front L</Name>
+      <Universe>0</Universe>
+      <Address>0</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>1</ID>
+      <Name>Front R</Name>
+      <Universe>0</Universe>
+      <Address>8</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>2</ID>
+      <Name>Bar L</Name>
+      <Universe>0</Universe>
+      <Address>16</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>3</ID>
+      <Name>Bar R</Name>
+      <Universe>0</Universe>
+      <Address>24</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>4</ID>
+      <Name>Rear L</Name>
+      <Universe>0</Universe>
+      <Address>32</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>5</ID>
+      <Name>Rear R</Name>
+      <Universe>0</Universe>
+      <Address>40</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>6</ID>
+      <Name>Booth L</Name>
+      <Universe>0</Universe>
+      <Address>48</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic RGBW</Model>
+      <Mode>Dimmer RGBW</Mode>
+      <ID>7</ID>
+      <Name>Booth R</Name>
+      <Universe>0</Universe>
+      <Address>56</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Function ID="90" Name="White hit" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="1">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="2">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="3">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="4">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="5">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="6">1,245,2,247,3,255,4,180</FixtureVal>
+      <FixtureVal ID="7">1,245,2,247,3,255,4,180</FixtureVal>
+    </Function>
+    <Function ID="10" Name="Ember" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="1">1,255,2,125,3,10</FixtureVal>
+      <FixtureVal ID="2">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="3">1,255,2,125,3,10</FixtureVal>
+      <FixtureVal ID="4">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="5">1,255,2,125,3,10</FixtureVal>
+      <FixtureVal ID="6">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="7">1,255,2,125,3,10</FixtureVal>
+    </Function>
+    <Function ID="200" Name="Chase · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="201" Name="Chase · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,255,2,54,3,6</FixtureVal>
+    </Function>
+    <Function ID="202" Name="Chase · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="203" Name="Chase · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="204" Name="Chase · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="205" Name="Chase · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="206" Name="Chase · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="2">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="207" Name="Chase · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="1">1,255,2,54,3,6</FixtureVal>
+      <FixtureVal ID="2">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="3">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="4">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="5">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="6">1,71,2,35,3,3</FixtureVal>
+      <FixtureVal ID="7">1,71,2,35,3,3</FixtureVal>
+    </Function>
+    <Function ID="30" Name="Chase" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="110" Hold="210" FadeOut="0">200</Step>
+      <Step Number="1" FadeIn="110" Hold="210" FadeOut="0">201</Step>
+      <Step Number="2" FadeIn="110" Hold="210" FadeOut="0">202</Step>
+      <Step Number="3" FadeIn="110" Hold="210" FadeOut="0">203</Step>
+      <Step Number="4" FadeIn="110" Hold="210" FadeOut="0">204</Step>
+      <Step Number="5" FadeIn="110" Hold="210" FadeOut="0">205</Step>
+      <Step Number="6" FadeIn="110" Hold="210" FadeOut="0">206</Step>
+      <Step Number="7" FadeIn="110" Hold="210" FadeOut="0">207</Step>
+    </Function>
+    <Function ID="11" Name="Amber" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="1">1,245,2,60,3,3</FixtureVal>
+      <FixtureVal ID="2">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="3">1,245,2,60,3,3</FixtureVal>
+      <FixtureVal ID="4">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="5">1,245,2,60,3,3</FixtureVal>
+      <FixtureVal ID="6">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="7">1,245,2,60,3,3</FixtureVal>
+    </Function>
+    <Function ID="208" Name="Crossfade · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="1">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="2">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="3">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="4">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="5">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="6">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="7">1,152,2,37,3,2</FixtureVal>
+    </Function>
+    <Function ID="209" Name="Crossfade · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="1">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="2">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="3">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="4">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="5">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="6">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="7">1,152,2,37,3,2</FixtureVal>
+    </Function>
+    <Function ID="210" Name="Crossfade · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="1">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="2">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="3">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="4">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="5">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="6">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="7">1,152,2,37,3,2</FixtureVal>
+    </Function>
+    <Function ID="211" Name="Crossfade · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="1">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="2">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="3">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="4">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="5">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="6">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="7">1,255,2,168,3,22</FixtureVal>
+    </Function>
+    <Function ID="212" Name="Crossfade · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="1">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="2">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="3">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="4">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="5">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="6">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="7">1,255,2,168,3,22</FixtureVal>
+    </Function>
+    <Function ID="213" Name="Crossfade · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="1">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="2">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="3">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="4">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="5">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="6">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="7">1,152,2,37,3,2</FixtureVal>
+    </Function>
+    <Function ID="214" Name="Crossfade · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="1">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="2">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="3">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="4">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="5">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="6">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="7">1,152,2,37,3,2</FixtureVal>
+    </Function>
+    <Function ID="215" Name="Crossfade · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="1">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="2">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="3">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="4">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="5">1,152,2,37,3,2</FixtureVal>
+      <FixtureVal ID="6">1,255,2,168,3,22</FixtureVal>
+      <FixtureVal ID="7">1,152,2,37,3,2</FixtureVal>
+    </Function>
+    <Function ID="31" Name="Crossfade" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="430" Hold="340" FadeOut="0">208</Step>
+      <Step Number="1" FadeIn="430" Hold="340" FadeOut="0">209</Step>
+      <Step Number="2" FadeIn="430" Hold="340" FadeOut="0">210</Step>
+      <Step Number="3" FadeIn="430" Hold="340" FadeOut="0">211</Step>
+      <Step Number="4" FadeIn="430" Hold="340" FadeOut="0">212</Step>
+      <Step Number="5" FadeIn="430" Hold="340" FadeOut="0">213</Step>
+      <Step Number="6" FadeIn="430" Hold="340" FadeOut="0">214</Step>
+      <Step Number="7" FadeIn="430" Hold="340" FadeOut="0">215</Step>
+    </Function>
+    <Function ID="12" Name="Lime" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="1">1,10,2,160,3,45</FixtureVal>
+      <FixtureVal ID="2">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="3">1,10,2,160,3,45</FixtureVal>
+      <FixtureVal ID="4">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="5">1,10,2,160,3,45</FixtureVal>
+      <FixtureVal ID="6">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="7">1,10,2,160,3,45</FixtureVal>
+    </Function>
+    <Function ID="216" Name="Breathe · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="1">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="2">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="3">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="4">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="5">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="6">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="7">1,6,2,99,3,28</FixtureVal>
+    </Function>
+    <Function ID="217" Name="Breathe · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="1">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="2">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="3">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="4">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="5">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="6">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="7">1,158,2,255,3,11</FixtureVal>
+    </Function>
+    <Function ID="218" Name="Breathe · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="1">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="2">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="3">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="4">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="5">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="6">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="7">1,158,2,255,3,11</FixtureVal>
+    </Function>
+    <Function ID="219" Name="Breathe · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="1">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="2">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="3">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="4">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="5">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="6">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="7">1,158,2,255,3,11</FixtureVal>
+    </Function>
+    <Function ID="220" Name="Breathe · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="1">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="2">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="3">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="4">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="5">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="6">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="7">1,6,2,99,3,28</FixtureVal>
+    </Function>
+    <Function ID="221" Name="Breathe · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="1">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="2">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="3">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="4">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="5">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="6">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="7">1,6,2,99,3,28</FixtureVal>
+    </Function>
+    <Function ID="222" Name="Breathe · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="1">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="2">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="3">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="4">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="5">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="6">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="7">1,6,2,99,3,28</FixtureVal>
+    </Function>
+    <Function ID="223" Name="Breathe · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="1">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="2">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="3">1,158,2,255,3,11</FixtureVal>
+      <FixtureVal ID="4">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="5">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="6">1,6,2,99,3,28</FixtureVal>
+      <FixtureVal ID="7">1,6,2,99,3,28</FixtureVal>
+    </Function>
+    <Function ID="32" Name="Breathe" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="430" Hold="340" FadeOut="0">216</Step>
+      <Step Number="1" FadeIn="430" Hold="340" FadeOut="0">217</Step>
+      <Step Number="2" FadeIn="430" Hold="340" FadeOut="0">218</Step>
+      <Step Number="3" FadeIn="430" Hold="340" FadeOut="0">219</Step>
+      <Step Number="4" FadeIn="430" Hold="340" FadeOut="0">220</Step>
+      <Step Number="5" FadeIn="430" Hold="340" FadeOut="0">221</Step>
+      <Step Number="6" FadeIn="430" Hold="340" FadeOut="0">222</Step>
+      <Step Number="7" FadeIn="430" Hold="340" FadeOut="0">223</Step>
+    </Function>
+    <Function ID="13" Name="Mint" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="1">1,16,2,105,3,235</FixtureVal>
+      <FixtureVal ID="2">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="3">1,16,2,105,3,235</FixtureVal>
+      <FixtureVal ID="4">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="5">1,16,2,105,3,235</FixtureVal>
+      <FixtureVal ID="6">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="7">1,16,2,105,3,235</FixtureVal>
+    </Function>
+    <Function ID="224" Name="Orbit · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="1">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="2">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="3">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="4">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="5">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="6">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="7">1,4,2,29,3,66</FixtureVal>
+    </Function>
+    <Function ID="225" Name="Orbit · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="1">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="2">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="3">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="4">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="5">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="6">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="7">1,4,2,29,3,66</FixtureVal>
+    </Function>
+    <Function ID="226" Name="Orbit · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="1">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="2">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="3">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="4">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="5">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="6">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="7">1,4,2,29,3,66</FixtureVal>
+    </Function>
+    <Function ID="227" Name="Orbit · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="1">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="2">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="3">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="4">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="5">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="6">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="7">1,12,2,255,3,124</FixtureVal>
+    </Function>
+    <Function ID="228" Name="Orbit · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="1">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="2">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="3">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="4">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="5">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="6">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="7">1,12,2,255,3,124</FixtureVal>
+    </Function>
+    <Function ID="229" Name="Orbit · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="1">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="2">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="3">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="4">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="5">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="6">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="7">1,12,2,255,3,124</FixtureVal>
+    </Function>
+    <Function ID="230" Name="Orbit · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="1">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="2">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="3">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="4">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="5">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="6">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="7">1,12,2,255,3,124</FixtureVal>
+    </Function>
+    <Function ID="231" Name="Orbit · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="1">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="2">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="3">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="4">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="5">1,4,2,29,3,66</FixtureVal>
+      <FixtureVal ID="6">1,12,2,255,3,124</FixtureVal>
+      <FixtureVal ID="7">1,4,2,29,3,66</FixtureVal>
+    </Function>
+    <Function ID="33" Name="Orbit" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="110" Hold="210" FadeOut="0">224</Step>
+      <Step Number="1" FadeIn="110" Hold="210" FadeOut="0">225</Step>
+      <Step Number="2" FadeIn="110" Hold="210" FadeOut="0">226</Step>
+      <Step Number="3" FadeIn="110" Hold="210" FadeOut="0">227</Step>
+      <Step Number="4" FadeIn="110" Hold="210" FadeOut="0">228</Step>
+      <Step Number="5" FadeIn="110" Hold="210" FadeOut="0">229</Step>
+      <Step Number="6" FadeIn="110" Hold="210" FadeOut="0">230</Step>
+      <Step Number="7" FadeIn="110" Hold="210" FadeOut="0">231</Step>
+    </Function>
+    <Function ID="14" Name="Ice" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="1">1,31,2,74,3,255</FixtureVal>
+      <FixtureVal ID="2">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="3">1,31,2,74,3,255</FixtureVal>
+      <FixtureVal ID="4">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="5">1,31,2,74,3,255</FixtureVal>
+      <FixtureVal ID="6">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="7">1,31,2,74,3,255</FixtureVal>
+    </Function>
+    <Function ID="232" Name="Sweep · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="233" Name="Sweep · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,12,2,175,3,255</FixtureVal>
+    </Function>
+    <Function ID="234" Name="Sweep · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="235" Name="Sweep · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="236" Name="Sweep · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="237" Name="Sweep · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="238" Name="Sweep · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="2">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="239" Name="Sweep · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="1">1,12,2,175,3,255</FixtureVal>
+      <FixtureVal ID="2">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="3">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="4">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="5">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="6">1,19,2,46,3,158</FixtureVal>
+      <FixtureVal ID="7">1,19,2,46,3,158</FixtureVal>
+    </Function>
+    <Function ID="34" Name="Sweep" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="110" Hold="210" FadeOut="0">232</Step>
+      <Step Number="1" FadeIn="110" Hold="210" FadeOut="0">233</Step>
+      <Step Number="2" FadeIn="110" Hold="210" FadeOut="0">234</Step>
+      <Step Number="3" FadeIn="110" Hold="210" FadeOut="0">235</Step>
+      <Step Number="4" FadeIn="110" Hold="210" FadeOut="0">236</Step>
+      <Step Number="5" FadeIn="110" Hold="210" FadeOut="0">237</Step>
+      <Step Number="6" FadeIn="110" Hold="210" FadeOut="0">238</Step>
+      <Step Number="7" FadeIn="110" Hold="210" FadeOut="0">239</Step>
+    </Function>
+    <Function ID="15" Name="Indigo" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="1">1,105,2,10,3,215</FixtureVal>
+      <FixtureVal ID="2">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="3">1,105,2,10,3,215</FixtureVal>
+      <FixtureVal ID="4">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="5">1,105,2,10,3,215</FixtureVal>
+      <FixtureVal ID="6">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="7">1,105,2,10,3,215</FixtureVal>
+    </Function>
+    <Function ID="240" Name="Cascade · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="1">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="2">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="3">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="4">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="5">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="6">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="7">1,29,2,3,3,60</FixtureVal>
+    </Function>
+    <Function ID="241" Name="Cascade · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="1">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="2">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="3">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="4">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="5">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="6">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="7">1,29,2,3,3,60</FixtureVal>
+    </Function>
+    <Function ID="242" Name="Cascade · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="1">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="2">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="3">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="4">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="5">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="6">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="7">1,29,2,3,3,60</FixtureVal>
+    </Function>
+    <Function ID="243" Name="Cascade · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="1">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="2">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="3">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="4">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="5">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="6">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="7">1,55,2,33,3,255</FixtureVal>
+    </Function>
+    <Function ID="244" Name="Cascade · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="1">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="2">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="3">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="4">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="5">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="6">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="7">1,55,2,33,3,255</FixtureVal>
+    </Function>
+    <Function ID="245" Name="Cascade · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="1">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="2">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="3">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="4">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="5">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="6">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="7">1,29,2,3,3,60</FixtureVal>
+    </Function>
+    <Function ID="246" Name="Cascade · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="1">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="2">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="3">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="4">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="5">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="6">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="7">1,29,2,3,3,60</FixtureVal>
+    </Function>
+    <Function ID="247" Name="Cascade · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="1">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="2">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="3">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="4">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="5">1,29,2,3,3,60</FixtureVal>
+      <FixtureVal ID="6">1,55,2,33,3,255</FixtureVal>
+      <FixtureVal ID="7">1,29,2,3,3,60</FixtureVal>
+    </Function>
+    <Function ID="35" Name="Cascade" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="430" Hold="340" FadeOut="0">240</Step>
+      <Step Number="1" FadeIn="430" Hold="340" FadeOut="0">241</Step>
+      <Step Number="2" FadeIn="430" Hold="340" FadeOut="0">242</Step>
+      <Step Number="3" FadeIn="430" Hold="340" FadeOut="0">243</Step>
+      <Step Number="4" FadeIn="430" Hold="340" FadeOut="0">244</Step>
+      <Step Number="5" FadeIn="430" Hold="340" FadeOut="0">245</Step>
+      <Step Number="6" FadeIn="430" Hold="340" FadeOut="0">246</Step>
+      <Step Number="7" FadeIn="430" Hold="340" FadeOut="0">247</Step>
+    </Function>
+    <Function ID="16" Name="Orchid" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="1">1,255,2,29,3,100</FixtureVal>
+      <FixtureVal ID="2">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="3">1,255,2,29,3,100</FixtureVal>
+      <FixtureVal ID="4">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="5">1,255,2,29,3,100</FixtureVal>
+      <FixtureVal ID="6">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="7">1,255,2,29,3,100</FixtureVal>
+    </Function>
+    <Function ID="248" Name="Split · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="1">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="2">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="3">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="4">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="5">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="6">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="7">1,158,2,18,3,62</FixtureVal>
+    </Function>
+    <Function ID="249" Name="Split · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="1">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="2">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="3">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="4">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="5">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="6">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="7">1,192,2,22,3,255</FixtureVal>
+    </Function>
+    <Function ID="250" Name="Split · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="1">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="2">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="3">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="4">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="5">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="6">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="7">1,192,2,22,3,255</FixtureVal>
+    </Function>
+    <Function ID="251" Name="Split · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="1">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="2">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="3">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="4">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="5">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="6">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="7">1,192,2,22,3,255</FixtureVal>
+    </Function>
+    <Function ID="252" Name="Split · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="1">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="2">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="3">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="4">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="5">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="6">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="7">1,158,2,18,3,62</FixtureVal>
+    </Function>
+    <Function ID="253" Name="Split · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="1">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="2">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="3">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="4">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="5">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="6">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="7">1,158,2,18,3,62</FixtureVal>
+    </Function>
+    <Function ID="254" Name="Split · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="1">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="2">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="3">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="4">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="5">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="6">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="7">1,158,2,18,3,62</FixtureVal>
+    </Function>
+    <Function ID="255" Name="Split · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="1">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="2">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="3">1,192,2,22,3,255</FixtureVal>
+      <FixtureVal ID="4">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="5">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="6">1,158,2,18,3,62</FixtureVal>
+      <FixtureVal ID="7">1,158,2,18,3,62</FixtureVal>
+    </Function>
+    <Function ID="36" Name="Split" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="110" Hold="210" FadeOut="0">248</Step>
+      <Step Number="1" FadeIn="110" Hold="210" FadeOut="0">249</Step>
+      <Step Number="2" FadeIn="110" Hold="210" FadeOut="0">250</Step>
+      <Step Number="3" FadeIn="110" Hold="210" FadeOut="0">251</Step>
+      <Step Number="4" FadeIn="110" Hold="210" FadeOut="0">252</Step>
+      <Step Number="5" FadeIn="110" Hold="210" FadeOut="0">253</Step>
+      <Step Number="6" FadeIn="110" Hold="210" FadeOut="0">254</Step>
+      <Step Number="7" FadeIn="110" Hold="210" FadeOut="0">255</Step>
+    </Function>
+    <Function ID="17" Name="Pearl" Type="Scene">
+      <Speed FadeIn="400" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="1">1,255,2,205,3,132</FixtureVal>
+      <FixtureVal ID="2">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="3">1,255,2,205,3,132</FixtureVal>
+      <FixtureVal ID="4">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="5">1,255,2,205,3,132</FixtureVal>
+      <FixtureVal ID="6">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="7">1,255,2,205,3,132</FixtureVal>
+    </Function>
+    <Function ID="256" Name="Lift · Step 1" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="1">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="2">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="3">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="4">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="5">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="6">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="7">1,71,2,57,3,37</FixtureVal>
+    </Function>
+    <Function ID="257" Name="Lift · Step 2" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="1">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="2">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="3">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="4">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="5">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="6">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="7">1,71,2,57,3,37</FixtureVal>
+    </Function>
+    <Function ID="258" Name="Lift · Step 3" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="1">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="2">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="3">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="4">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="5">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="6">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="7">1,71,2,57,3,37</FixtureVal>
+    </Function>
+    <Function ID="259" Name="Lift · Step 4" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="1">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="2">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="3">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="4">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="5">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="6">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="7">1,216,2,225,3,255</FixtureVal>
+    </Function>
+    <Function ID="260" Name="Lift · Step 5" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="1">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="2">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="3">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="4">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="5">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="6">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="7">1,216,2,225,3,255</FixtureVal>
+    </Function>
+    <Function ID="261" Name="Lift · Step 6" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="1">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="2">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="3">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="4">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="5">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="6">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="7">1,216,2,225,3,255</FixtureVal>
+    </Function>
+    <Function ID="262" Name="Lift · Step 7" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="1">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="2">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="3">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="4">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="5">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="6">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="7">1,216,2,225,3,255</FixtureVal>
+    </Function>
+    <Function ID="263" Name="Lift · Step 8" Type="Scene">
+      <Speed FadeIn="0" FadeOut="0" Duration="0" />
+      <FixtureVal ID="0">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="1">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="2">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="3">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="4">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="5">1,71,2,57,3,37</FixtureVal>
+      <FixtureVal ID="6">1,216,2,225,3,255</FixtureVal>
+      <FixtureVal ID="7">1,71,2,57,3,37</FixtureVal>
+    </Function>
+    <Function ID="37" Name="Lift" Type="Chaser">
+      <Tempo>Time</Tempo>
+      <Speed FadeIn="0" FadeOut="0" Duration="1000" />
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep" />
+      <Step Number="0" FadeIn="110" Hold="210" FadeOut="0">256</Step>
+      <Step Number="1" FadeIn="110" Hold="210" FadeOut="0">257</Step>
+      <Step Number="2" FadeIn="110" Hold="210" FadeOut="0">258</Step>
+      <Step Number="3" FadeIn="110" Hold="210" FadeOut="0">259</Step>
+      <Step Number="4" FadeIn="110" Hold="210" FadeOut="0">260</Step>
+      <Step Number="5" FadeIn="110" Hold="210" FadeOut="0">261</Step>
+      <Step Number="6" FadeIn="110" Hold="210" FadeOut="0">262</Step>
+      <Step Number="7" FadeIn="110" Hold="210" FadeOut="0">263</Step>
+    </Function>
+    <Function ID="100" Name="Demo · 32-second cue sequence" Type="Show">
+      <TimeDivision Type="Time" BPM="120" />
+      <Track ID="0" Name="Looks &amp; loops" isMute="0">
+        <ShowFunction ID="10" StartTime="0" Duration="8000" />
+        <ShowFunction ID="33" StartTime="8000" Duration="8000" />
+        <ShowFunction ID="14" StartTime="16000" Duration="8000" />
+        <ShowFunction ID="36" StartTime="24000" Duration="8000" />
+      </Track>
+    </Function>
+  </Engine>
+  <VirtualConsole>
+    <Frame Caption="DJ Lighting" ID="0">
+      <Label Caption="DJ LIGHTING" ID="1000">
+        <WindowState Visible="True" X="20" Y="12" Width="1095" Height="58" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279375911</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,23,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Frame Caption="" ID="1001">
+        <WindowState Visible="True" X="20" Y="80" Width="1095" Height="66" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279441961</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize>
+        <ShowHeader>False</ShowHeader>
+        <ShowEnableButton>False</ShowEnableButton>
+        <Collapsed>False</Collapsed>
+        <Disabled>False</Disabled>
+        <Slider Caption="Grand master" ID="1100" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="14" Y="10" Width="412" Height="45" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280496199</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">GrandMaster</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="255" />
+        </Slider>
+        <Button Caption="Blackout" ID="1101">
+          <WindowState Visible="True" X="436" Y="10" Width="194" Height="45" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285084224</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="4294967295" />
+          <Action>Blackout</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Stop all" ID="1102">
+          <WindowState Visible="True" X="642" Y="10" Width="194" Height="45" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4282987085</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="4294967295" />
+          <Action>StopAll</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="White hit" ID="1103">
+          <WindowState Visible="True" X="848" Y="10" Width="233" Height="45" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4282403682</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="90" />
+          <Action>Flash</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+      </Frame>
+      <Label Caption="LIVE LOOKS &amp; LOOPS" ID="1002">
+        <WindowState Visible="True" X="20" Y="156" Width="1095" Height="30" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279375911</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <SoloFrame Caption="" ID="1003">
+        <WindowState Visible="True" X="20" Y="193" Width="1095" Height="175" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279441961</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize>
+        <ShowHeader>False</ShowHeader>
+        <ShowEnableButton>False</ShowEnableButton>
+        <Collapsed>False</Collapsed>
+        <Disabled>False</Disabled>
+        <Label Caption="Looks" ID="1004">
+          <WindowState Visible="True" X="14" Y="5" Width="245" Height="25" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4279441961</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Label Caption="Loops" ID="1005">
+          <WindowState Visible="True" X="14" Y="77" Width="245" Height="25" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4279441961</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Button Caption="Ember" ID="1200">
+          <WindowState Visible="True" X="14" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285150252</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="10" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Chase" ID="1220">
+          <WindowState Visible="True" X="14" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285150252</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="30" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Amber" ID="1201">
+          <WindowState Visible="True" X="148" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285091873</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="11" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Crossfade" ID="1221">
+          <WindowState Visible="True" X="148" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285091873</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="31" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Lime" ID="1202">
+          <WindowState Visible="True" X="282" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4282406952</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="12" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Breathe" ID="1222">
+          <WindowState Visible="True" X="282" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4282406952</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="32" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Mint" ID="1203">
+          <WindowState Visible="True" X="416" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280637513</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="13" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Orbit" ID="1223">
+          <WindowState Visible="True" X="416" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280637513</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="33" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Ice" ID="1204">
+          <WindowState Visible="True" X="550" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280505199</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="14" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Sweep" ID="1224">
+          <WindowState Visible="True" X="550" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280505199</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="34" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Indigo" ID="1205">
+          <WindowState Visible="True" X="684" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4282268545</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="15" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Cascade" ID="1225">
+          <WindowState Visible="True" X="684" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4282268545</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="35" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Orchid" ID="1206">
+          <WindowState Visible="True" X="818" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285020259</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="16" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Split" ID="1226">
+          <WindowState Visible="True" X="818" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4285020259</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="36" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Pearl" ID="1207">
+          <WindowState Visible="True" X="952" Y="30" Width="126" Height="43" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4283653745</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="17" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+        <Button Caption="Lift" ID="1227">
+          <WindowState Visible="True" X="952" Y="103" Width="126" Height="56" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4283653745</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="37" />
+          <Action>Toggle</Action>
+          <Intensity Adjust="False">100</Intensity>
+        </Button>
+      </SoloFrame>
+      <Frame Caption="" ID="1006">
+        <WindowState Visible="True" X="20" Y="411" Width="1095" Height="152" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279441961</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize>
+        <ShowHeader>False</ShowHeader>
+        <ShowEnableButton>False</ShowEnableButton>
+        <Collapsed>False</Collapsed>
+        <Disabled>False</Disabled>
+        <Slider Caption="Front L" ID="1300" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="14" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="0">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Front R" ID="1301" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="148" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="1">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Bar L" ID="1302" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="282" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="2">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Bar R" ID="1303" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="416" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="3">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Rear L" ID="1304" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="550" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="4">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Rear R" ID="1305" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="684" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="5">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Booth L" ID="1306" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="818" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="6">0</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Booth R" ID="1307" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="952" Y="9" Width="126" Height="133" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280298047</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="7">0</Channel>
+          </Level>
+        </Slider>
+      </Frame>
+      <Frame Caption="" ID="1007">
+        <WindowState Visible="True" X="20" Y="601" Width="1095" Height="121" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279441961</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize>
+        <ShowHeader>False</ShowHeader>
+        <ShowEnableButton>False</ShowEnableButton>
+        <Collapsed>False</Collapsed>
+        <Disabled>False</Disabled>
+        <Slider Caption="Front L" ID="1320" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="14" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="0">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Front R" ID="1321" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="148" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="1">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Bar L" ID="1322" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="282" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="2">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Bar R" ID="1323" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="416" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="3">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Rear L" ID="1324" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="550" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="4">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Rear R" ID="1325" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="684" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="5">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Booth L" ID="1326" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="818" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="6">4</Channel>
+          </Level>
+        </Slider>
+        <Slider Caption="Booth R" ID="1327" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="952" Y="9" Width="126" Height="102" />
+          <Appearance>
+            <FrameStyle>None</FrameStyle>
+            <ForegroundColor>4293849855</ForegroundColor>
+            <BackgroundColor>4280758602</BackgroundColor>
+            <BackgroundImage>None</BackgroundImage>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="7">4</Channel>
+          </Level>
+        </Slider>
+      </Frame>
+      <Label Caption="DIMMER MIX" ID="1008">
+        <WindowState Visible="True" X="20" Y="377" Width="1095" Height="29" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279375911</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Label Caption="WHITE ACCENTS" ID="1009">
+        <WindowState Visible="True" X="20" Y="569" Width="1095" Height="27" />
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>4293849855</ForegroundColor>
+          <BackgroundColor>4279375911</BackgroundColor>
+          <BackgroundImage>None</BackgroundImage>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+    </Frame>
+  </VirtualConsole>
+</Workspace>
