@@ -582,6 +582,8 @@ void SoundSwitchPlugin::rebuildBindingsLocked()
         QString deviceName = micro
             ? QStringLiteral("SoundSwitch Micro")
             : QStringLiteral("SoundSwitch Control One");
+        if (device->productId() == SoundSwitchProtocol::MicroV2ProductId)
+            deviceName += QStringLiteral(" V2");
         if (duplicateCount > 1)
             deviceName += QStringLiteral(" (%1)").arg(device->serial());
 

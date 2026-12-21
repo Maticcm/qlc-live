@@ -1,0 +1,12 @@
+# Micro V2 update for QLC Live on Windows x64
+
+This package targets the QLC Live transfer kit with the Art-Net / DMX selector. It does not include SoundSwitch drivers, the vendor application, music or a QLC+ runtime. The Micro V2 transport is experimental. It shares the original Micro packet format and validates the exact detected USB product, configuration, interface and bulk endpoint before sending. Physical output is unverified.
+
+1. Extract the entire ZIP locally. Leave the Micro V2 connected. Close QLC+ and SoundSwitch. Disconnect the DMX cable for initial checks.
+2. If Windows reports Code 28 for USB 15E4:005A, right-click **1 - Repair V2 driver.cmd** and select **Run as administrator**. This only handles a missing V2 driver. It needs the vendor SSUSB helpers installed by the [official SoundSwitch installer](https://support.soundswitch.com/en/support/solutions/articles/69000847602-downloading-soundswitch) 2.11.2 under Program Files. The script checks the hashes of both helpers, runs the V2 step in a new folder and checks for a working WinUSB service. It leaves that folder under Program Files for diagnostics. No other hardware models are selected. If Windows reports another code, keep the diagnostic output and address that error first.
+3. After the repair shows WinUSB with no error, run **2 - Update QLC Live.cmd** as the normal user who installed QLC Live. It checks the QLC+ and plugin hashes, backs up the old plugin and updates matching per-user installations. This preserves the workspace and settings.
+4. Launch QLC Live. Engage Blackout before selecting SoundSwitch Micro from the top-right menu. Allow a few seconds. Streaming indicates the writer state only. Check actual DMX with one known fixture in the correct mode at low intensity before connecting a full rig. If the device keeps recovering, switch back to Art-Net and check the native output information in QLC+. A V2 with a different endpoint layout or protocol may need further work.
+
+To restore the previous plugin, close QLC+ and copy the saved soundswitch-before-v2 backup from the installation root over App/Plugins/soundswitch.dll. The Windows driver is independent of the plugin.
+
+This is an independent community update. The included plugin derives from the Apache-licensed QLC+ SoundSwitch integration by jloops412 and contributors. Changes include native live routing, rig filtering and experimental V2 identification. See the [source](https://github.com/Maticcm/qlc-live/tree/main/work/plugin-build-source) and the bundled license and third-party notices.

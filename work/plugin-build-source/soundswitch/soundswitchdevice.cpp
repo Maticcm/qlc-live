@@ -264,6 +264,7 @@ QList<SoundSwitchDeviceIdentity> enumerateProduct(
 
         SoundSwitchDeviceIdentity identity;
         identity.kind = kind;
+        identity.productId = productId;
         identity.instanceId = instanceId;
         identity.interfacePath = path;
         identity.description = deviceProperty(set.get(), device,
@@ -291,6 +292,9 @@ QList<SoundSwitchDeviceIdentity> enumerateSoundSwitchDevices()
     QList<SoundSwitchDeviceIdentity> result = enumerateProduct(
         SoundSwitchProtocol::MicroProductId,
         SoundSwitchProtocol::DeviceKind::Micro);
+    result.append(enumerateProduct(
+        SoundSwitchProtocol::MicroV2ProductId,
+        SoundSwitchProtocol::DeviceKind::Micro));
     result.append(enumerateProduct(
         SoundSwitchProtocol::ControlOneProductId,
         SoundSwitchProtocol::DeviceKind::ControlOne));
@@ -333,6 +337,12 @@ SoundSwitchProtocol::DeviceKind SoundSwitchDevice::kind() const
 {
     std::lock_guard<std::mutex> lock(m_dataMutex);
     return m_identity.kind;
+}
+
+std::uint16_t SoundSwitchDevice::productId() const
+{
+    std::lock_guard<std::mutex> lock(m_dataMutex);
+    return m_identity.productId;
 }
 
 QString SoundSwitchDevice::uid() const
@@ -559,10 +569,8 @@ bool SoundSwitchDevice::openTransport()
             FALSE ||
         descriptorLength != sizeof(deviceDescriptor) ||
         deviceDescriptor.idVendor != SoundSwitchProtocol::VendorId ||
-        deviceDescriptor.idProduct !=
-            (identity.kind == SoundSwitchProtocol::DeviceKind::Micro
-                 ? SoundSwitchProtocol::MicroProductId
-                 : SoundSwitchProtocol::ControlOneProductId))
+        deviceDescriptor.idProduct != identity.productId ||
+        !SoundSwitchProtocol::matchesProduct(identity.kind, deviceDescriptor.idProduct))
         return fail(GetLastError());
 
     USB_CONFIGURATION_DESCRIPTOR configurationDescriptor{};

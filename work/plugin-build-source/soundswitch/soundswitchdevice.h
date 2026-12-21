@@ -36,6 +36,7 @@
 struct SoundSwitchDeviceIdentity
 {
     SoundSwitchProtocol::DeviceKind kind{SoundSwitchProtocol::DeviceKind::Micro};
+    std::uint16_t productId{0};
     QString instanceId;
     QString interfacePath;
     QString description;
@@ -52,6 +53,7 @@ public:
     ~SoundSwitchDevice() override;
 
     SoundSwitchProtocol::DeviceKind kind() const;
+    std::uint16_t productId() const;
     QString uid() const;
     QString serial() const;
     QString description() const;

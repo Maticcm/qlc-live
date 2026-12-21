@@ -6,6 +6,13 @@ int main()
 {
     using namespace SoundSwitchProtocol;
 
+    static_assert(matchesProduct(DeviceKind::Micro, 0x0053));
+    static_assert(matchesProduct(DeviceKind::Micro, 0x005A));
+    static_assert(!matchesProduct(DeviceKind::Micro, 0x0054));
+    static_assert(!matchesProduct(DeviceKind::Micro, 0x005B));
+    static_assert(!matchesProduct(DeviceKind::ControlOne, 0x005A));
+    static_assert(matchesProduct(DeviceKind::ControlOne, 0x0054));
+
     Universe first{};
     first.front() = 0x01U;
     first[127] = 0x7FU;

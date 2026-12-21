@@ -29,6 +29,8 @@ namespace SoundSwitchProtocol
 
 constexpr std::uint16_t VendorId = 0x15E4U;
 constexpr std::uint16_t MicroProductId = 0x0053U;
+// Hardware IDs from the SoundSwitch Windows SSUSB installer.
+constexpr std::uint16_t MicroV2ProductId = 0x005AU;
 constexpr std::uint16_t ControlOneProductId = 0x0054U;
 constexpr std::size_t UniverseSlots = 512U;
 constexpr std::size_t FrameSize = 522U;
@@ -45,6 +47,13 @@ enum class DeviceKind : std::uint8_t
     Micro,
     ControlOne
 };
+
+constexpr bool matchesProduct(DeviceKind kind, std::uint16_t pid) noexcept
+{
+    return kind == DeviceKind::Micro
+        ? (pid == MicroProductId || pid == MicroV2ProductId)
+        : kind == DeviceKind::ControlOne && pid == ControlOneProductId;
+}
 
 using Universe = std::array<std::uint8_t, UniverseSlots>;
 using Packet = std::array<std::uint8_t, FrameSize>;

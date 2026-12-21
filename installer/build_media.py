@@ -30,6 +30,10 @@ def sha(f):
  with f.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 for name in ['StreamDeck.msi','VC_redist.x64.exe']:
  if sha(media/name) not in install.lower():raise SystemExit('Missing or mismatched vendor package: '+name)
+# Keep the original kit pinned until the media is rebuilt with the V2 plugin.
+v2='77A54170CDC243FF734D9CEBE20BF720745DBFF05809248AE3A1ED4C9110A691'
+if sha(src/'App/Plugins/soundswitch.dll')==v2.lower():
+ install=install.replace('FABAE52891225FE1902B29DC15F89F48C52121181B5D0710BF6EF9F34C1365DA',v2)
 for f in [src/'App/qlcplus5.exe',src/'App/Plugins/soundswitch.dll']:
  if sha(f) not in install.lower():raise SystemExit('Check the build and update Setup.ps1 for this binary: '+f.name)
 install=re.sub(r"('Lighting.zip'=')[a-fA-F0-9]{64}",lambda m:m[1]+sha(media/'Lighting.zip'),install)
