@@ -220,8 +220,9 @@ void SoundSwitchPlugin::manualGate(int mask, double hz, int depth)
         selected=d;
         ++count;
     }
+    static const auto profile=SchoolRig::Patch::load();
     if (count==1 && m_presentDeviceUids.contains(selected->uid()))
-        selected->manualGate(mask,hz,depth);
+        selected->manualGate(mask,hz,depth,profile.derby && profile.limit>0);
 }
 
 bool SoundSwitchPlugin::localCue(int action, const QVariantList &settings)

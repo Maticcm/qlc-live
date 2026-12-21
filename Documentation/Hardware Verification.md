@@ -13,3 +13,13 @@
 - Realtek WASAPI loopback followed 120 and 140 BPM test audio, held tempo after silence and returned to 140 after a manual 127 override. DJ app tracking and ASIO remain unverified.
 - Offline native translation covered 10,190 steps in both shows. All seven continuous fixture lanes participated and the two effects remained off. WAV durations were 212427 and 195140 ms. The 15 and 14 contiguous cues ended 13 and 20 ms after the respective audio, within one 40 ms sequence step. No full physical playback of both tracks.
 - Software checks cover the USB protocol, manual cue expiry, gate depths and rates, all loops, stop and blackout. The operator reported emergency shutdown access. No verified physical Wookie emission, release or emergency stop. Keep it inhibited. Pending checks also include long-run stability, controller hardware, room geometry, fine motion, projection identification and final audience levels.
+
+## Superfly and PicoSpot follow-up
+
+With the room reported clear, the Micro ran brief 1 Hz checks at 100% strobe depth and reduced conventional intensity. The camera faced the truss at about 30 frames/s. The first test showed the free-running PicoSpot shutters emitting brief pulses. Switching the dimmer and shutter together restored shared dark intervals. The Superfly colored beams responded on the same clock when enabled. The physical white rows lit on channel 145 and extinguished after release.
+
+With Derby 5 off and FX5 deselected, 126 video frames showed both inner spots, both outer heads and all three PARs dropping to background three times. Their half-level transitions were within 34 ms of each other using a local blue-minus-red signal at each lens. This is a camera estimate. The white bank operated independently but one white interval lasted about 1.1 seconds despite alternating DMX values. Its timing remains unverified at higher rates. Do not rely on exact phase lock. The Wookie stayed outside all strobe commands.
+
+The Live view was checked using an offscreen Qt render of console state. The live camera and test files stay private.
+
+A further 137-frame check at the same requested rate with all eight lanes selected and the colored derby enabled showed two distinct white intervals and three dimmer dips on the inner heads. The white bank went dark after release. It did not consistently follow the edges of the colored lights even with timing compensation. Exact synchronization of all emitters remains unresolved.

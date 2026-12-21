@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -8,6 +9,7 @@
 struct ManualGate {
     using Clock = std::chrono::steady_clock;
     Clock::time_point expires{};
+    bool whiteBank=false;
     int mask=0, depth=0, period=0, step=0;
     void clear() { mask=0; }
     bool valid(Clock::time_point now) const { return mask && now<expires; }
@@ -24,15 +26,22 @@ struct ManualGate {
     void apply(std::array<std::uint8_t,512> &frame, Clock::time_point now) {
         if (!valid(now)) { clear(); return; }
         constexpr int masters[]={168,232,264,198,121,101,115,141};
+        // The separate Superfly white LEDs lagged by about 260 ms on camera.
+        // Lead the switch by ten writer frames. Never schedule after release.
+        if (whiteBank && (step+10)%period<period/2 &&
+            std::any_of(frame.begin(),frame.end(),[](auto b){return b!=0;}))
+            frame[144]=180;
         for (int i=0;i<8;++i) {
             if (!(mask & (1<<i))) continue;
             const int a=masters[i]-1;
             if (!frame[a]) continue;
-            // PicoSpot 45 11CH, shutter 10..255 = 1..25 Hz. Its dimmer
-            // smooths short pulses. Use its shutter for full-depth strobes.
-            if ((i==1 || i==2) && depth==100) {
-                frame[a+1]=std::uint8_t(10+std::lround((40./period-1)*245/24));
-            } else if (step>=period/2) {
+            // Keep the entire rig on one clock. The PicoSpot's free-running
+            // shutter produced short, out-of-phase flashes. Reopen on every
+            // bright edge and mask dimmer lag during the full-depth dark half.
+            const bool pico=i==1 || i==2;
+            const int phase=pico && period>=8 ? (step+1)%period : step;
+            if (phase>=period/2) {
+                if ((i==1 || i==2) && depth==100) frame[a+1]=10;
                 frame[a]=std::uint8_t((int(frame[a])*(100-depth)+50)/100);
             }
         }

@@ -49,6 +49,9 @@ Rectangle {
   property var lookInks
   property var inks
   property var motifs
+  property var whitePulse
+  property var rigMaster
+  property var rigRGB
   property var outputRGB
   property var loopClock
   property var activeMotion
@@ -278,7 +281,7 @@ Rectangle {
     if((update.fields.page!==undefined&&screen!==s.page||visuals&&revision!==0&&update.fields.pageSeq!==undefined)&&!queue.some(a=>a[0]==="page"))navigate(s.page,false)
     fallback=false
     acknowledged=batch;revision=update.rev;last=Date.now();online=true
-    const gate=!!(route.usb && route.status==="Streaming" && s.live && !s.black && !s.show && s.strobing && s.gateMask)
+    const gate=!!(route.usb && route.status==="Streaming" && s.live && !s.black && !s.show && s.strobing && s.rigMaster && s.gateMask)
     if((gate||gateSent) && route.hardware && route.hardware.manualGate)
      route.hardware.manualGate(gate?s.gateMask:0,s.hz||1,s.strobeDepth||0)
     gateSent=gate
@@ -408,8 +411,17 @@ Rectangle {
  readonly property color keyBg:"#34373b"
  readonly property color paper:"#ebedef"
  readonly property string mono:"Consolas"
+ // Lens centers from the audience view. Keep controller lane numbers stable.
+ readonly property bool whitePulse:!!(route.usb && s.whitePulse && online && route.status==="Streaming")
+ readonly property var rigOrder:[0,4,5,1,7,-1,2,6,3]
+ readonly property var rigX:[26,65,108,151,207,267,344,415,485]
+ readonly property var rigNames:["F1","PAR2","PAR3","P4","FX5","LAS6","P7","PAR8","F9"]
+ function rigColor(i){
+  if(i<0)return "#d85b68"
+  return s.rigRGB && route.usb?"#"+s.rigRGB[i]:hue(i)
+ }
  function lamp(i){return ["F1","P4","P7","F9","12x3","18x1","PAR8","FX5"][i]}
- function hue(i){return s.outputRGB?"#"+s.outputRGB[i]:s.lanes?"#"+s.lanes[i].a:"#999999"}
+ function hue(i){return route.usb&&s.rigRGB?"#"+s.rigRGB[i]:s.outputRGB?"#"+s.outputRGB[i]:s.lanes?"#"+s.lanes[i].a:"#999999"}
  function running(i){return !!s.loops&&s.loops[i]>=0}
  function unique(a){return a.filter((v,i)=>a.indexOf(v)===i)}
  function describe(a){return a.length?unique(a).join("  /  "):"—"}
@@ -598,7 +610,7 @@ Rectangle {
      Num{x:13;height:33;text:lamp(index);font.pixelSize:15;color:fx.chosen?mint:dim}
      Rectangle{x:50;y:10;width:14;height:14;color:hue(index);radius:1}
      Txt{x:73;width:93;height:33;font.pixelSize:14;color:fx.muted?rose:s.queued&&s.queued[index]>=0?gold:paper;elide:Text.ElideRight
-      text:fx.muted?"Muted":s.show?"Timecode":s.queued&&s.queued[index]>=0?"› "+s.loopNames[s.queued[index]]:running(index)?s.loopNames[s.loops[index]]:s.lanes?(index<4?moves[s.lanes[index].motion]:beats[s.lanes[index].beat]):""}
+      text:fx.muted?"Muted":route.usb&&index===7&&!s.derby?"FX off":s.show?"Timecode":s.queued&&s.queued[index]>=0?"› "+s.loopNames[s.queued[index]]:running(index)?s.loopNames[s.loops[index]]:s.lanes?(index<4?moves[s.lanes[index].motion]:beats[s.lanes[index].beat]):""}
      Meter{x:169;y:13;width:70;level:s.show?0:fx.level;tone:fx.level>95?gold:mint}
      Num{x:242;height:33;width:48;horizontalAlignment:Text.AlignRight;font.pixelSize:14;color:fx.level?paper:dim;text:s.show?"—":fx.level+"%"}
      Rectangle{x:297;width:5;y:7;height:20;color:gold;visible:!!(s.pulse&(1<<index))}
@@ -612,7 +624,10 @@ Rectangle {
      Txt{x:6;y:1;text:"Laser FX   ›";font.pixelSize:14;color:paper}
      Num{x:6;y:20;width:101;text:laserStatus;elide:Text.ElideRight;font.pixelSize:13;color:s.laserOn?rose:dim}
     }
-    Row{x:120;y:4;spacing:3
+    Btn{x:120;y:4;width:182;height:34;visible:route.usb;label:s.derby?"Derby 5   •   ON":"Derby 5   •   OFF";on:!!s.derby;accent:gold;fs:14
+     enabled:s.derby||(online&&s.live&&!s.show&&!s.black&&route.status==="Streaming")
+     onGo:cmd("derby",!s.derby)}
+    Row{x:120;y:4;spacing:3;visible:!route.usb
      Repeater{model:["Off","Auto","Manual"]
       Btn{width:[45,55,72][index];height:34;fs:14;label:modelData;accent:index===1?mint:rose;enabled:!route.usb&&(index!==2||laserReady);on:s.laserMode===index
        onGo:{cmd("laserMode",index);if(index===2)laserEditor=true}}
@@ -639,11 +654,52 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
       Canvas{id:scope;anchors.fill:parent;renderStrategy:Canvas.Threaded
        onVisibleChanged:if(visible)requestPaint()
        Connections{target:s
+        function onBlackChanged(){scope.requestPaint()}
         function onLiveChanged(){scope.requestPaint()}
         function onShowChanged(){scope.requestPaint()}
         function onOutputRGBChanged(){if(scope.visible&&!s.live)scope.requestPaint()}
        }
        onPaint:{
+        if(route.usb){
+         let c=getContext("2d"); c.reset()
+         c.fillStyle="#101519";c.fillRect(0,0,width,161)
+         c.strokeStyle="#263239";c.lineWidth=1
+         for(let j=0;j<13;j++){
+          c.beginPath();c.moveTo(257+(j-6)*34,55);c.lineTo(257+(j-6)*61,159);c.stroke()
+         }
+         for(let j of [59,72,89,114,151]){
+          c.beginPath();c.moveTo(0,j);c.lineTo(514,j);c.stroke()
+         }
+         c.fillStyle="#49565c";c.fillRect(15,28,484,3)
+         if(!s.positions||!s.meters||s.show)return
+         for(let n=0;n<9;n++){
+          let i=rigOrder[n],x=rigX[n],y=i<4?47:42
+          if(i<0)continue
+          let level=s.black||!s.live||!online||route.status!=="Streaming"?0:Math.sqrt(s.meters[i]/100)
+          if(i===7&&whitePulse)level=1
+          if(!level)continue
+          let origin=i===7 && whitePulse?"#ffffff":rigColor(i)
+          let end=i<4?Math.max(9,Math.min(505,x+s.positions[i][0]*3.35)):x+(x-257)*.12
+          let endY=i<4?Math.min(154,Math.max(61,101-s.positions[i][1]*.83)):139
+          let w=i<4?9:48
+          c.globalAlpha=level*.84
+          if(i===7){
+           c.strokeStyle=origin;c.lineWidth=2
+           for(let k=-3;k<=3;k++){
+            c.beginPath();c.moveTo(x,42);c.lineTo(x+k*22,141-Math.abs(k)*5);c.stroke()
+           }
+          }else{
+           let g=c.createLinearGradient(x,y,end,endY)
+           g.addColorStop(0,origin);g.addColorStop(1,"transparent")
+           c.fillStyle=g;c.beginPath();c.moveTo(x-3,y);c.lineTo(x+3,y);c.lineTo(end+w,endY);c.lineTo(end-w,endY);c.closePath();c.fill()
+           c.strokeStyle=origin;c.lineWidth=1.2
+           if(i<4){c.beginPath();c.moveTo(x,y);c.lineTo(end,endY);c.stroke()}
+           c.beginPath();c.ellipse(end-w,endY-3,w*2,6);c.stroke()
+          }
+         }
+         c.globalAlpha=1
+         return
+        }
         let c=getContext("2d");c.reset();c.scale(width/788,height/261)
         c.strokeStyle="#25282b";c.lineWidth=1
         for(let j=0;j<=16;j++){c.beginPath();c.moveTo(394+(j-8)*30,40);c.lineTo(394+(j-8)*57,253);c.stroke()}
@@ -668,8 +724,21 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
         }
        }
       }
+      Repeater{model:route.usb?9:0
+       Item{
+        property int lane:rigOrder[index]
+        property bool selected:lane>=0 && !!(s.mask&(1<<lane))
+        property bool lit:lane<0?operatorPanel.sending:!!(online && route.status==="Streaming" && s.live && !s.black && s.meters && (s.meters[lane] || (lane===7&&whitePulse)))
+        x:rigX[index];y:0
+        Num{x:-21;y:5;width:42;height:18;horizontalAlignment:Text.AlignHCenter;text:rigNames[index];font.pixelSize:11;color:lane<0?rose:selected?mint:dim}
+        Rectangle{x:-9;y:27;width:18;height:lane>=0&&lane<4?21:15;radius:lane===7||lane<0?2:7
+         color:"#151b21";border.color:selected?mint:"#637279"
+         Rectangle{width:10;height:9;radius:4;anchors.horizontalCenter:parent.horizontalCenter;anchors.bottom:parent.bottom;anchors.bottomMargin:2;color:lit?(lane===7&&whitePulse?"#ffffff":rigColor(lane)):"#343d44"}
+        }
+       }
+      }
       Repeater{model:7
-       Rectangle{visible:!!s.laserOn
+       Rectangle{visible:!route.usb&&!!s.laserOn
         property var beam:s.laserRays&&s.laserRays[index]?s.laserRays[index]:[0,0,0]
         property real dx:beam[0]*110
         property real dy:64+beam[1]*25
@@ -679,9 +748,9 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        }
       }
       Timer{running:!visuals&&screen===0&&!laserEditor&&online&&(!!s.live||!!s.show);repeat:true;interval:50;onTriggered:scope.requestPaint()}
-      Cap{x:10;y:11;text:"AIM";font.pixelSize:12}
-      Num{x:286;y:10;width:215;horizontalAlignment:Text.AlignRight;font.pixelSize:13;color:s.black?rose:dim;text:s.black?"BLACKOUT":s.show?"TIMECODE":s.frozen?"HOLD":pinned?"PIN":"XY"}
-      Repeater{model:4;Num{x:90+index*104.4;y:11;text:lamp(index);font.pixelSize:12;color:dim}}
+      Cap{visible:!route.usb;x:10;y:11;text:"AIM";font.pixelSize:12}
+      Num{visible:!route.usb;x:286;y:10;width:215;horizontalAlignment:Text.AlignRight;font.pixelSize:13;color:s.black?rose:dim;text:s.black?"BLACKOUT":s.show?"TIMECODE":s.frozen?"HOLD":pinned?"PIN":"XY"}
+      Repeater{model:route.usb?0:4;Num{x:90+index*104.4;y:11;text:lamp(index);font.pixelSize:12;color:dim}}
       Txt{anchors.centerIn:parent;visible:!!s.show;text:song;font.pixelSize:23}
       MouseArea{anchors.fill:parent;cursorShape:Qt.PointingHandCursor;onClicked:navigate(3,true)}
       Row{x:8;y:166;spacing:3;Repeater{model:["Near","Mid","Far","Level","Air"]
@@ -882,6 +951,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      }
      Line{y:458;width:788}
      Cap{y:485;text:"SUPERFLY XS"}
+     Txt{x:160;y:524;font.pixelSize:12;color:dim;text:"Strobe also fires the fixed-intensity white LEDs. FX controls only the colored derby."}
      Btn{x:160;y:471;width:145;height:52;label:s.derby?"FX ON":"FX OFF";enabled:route.usb&&!s.show&&!s.black;on:!!s.derby;onGo:cmd("derby",!s.derby)}
      Repeater{model:["Static","Slow","Fast"]
       Btn{x:310+index*120;y:471;width:115;height:52;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
@@ -916,7 +986,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        y:s.positions?Math.min(241,Math.max(4,(42-s.positions[index][1])*245/110)):94
        opacity:(s.mask>>index)&1?1:.32
        Rectangle{x:-3;y:-3;width:7;height:7;color:lilac}
-       Txt{x:index>=2?4:-12;y:index%2?5:-22;text:index+1;font.family:"Consolas";font.pixelSize:13;color:lilac}
+       Txt{x:index>=2?4:-12;y:index%2?5:-22;text:route.usb?lamp(index):index+1;font.family:"Consolas";font.pixelSize:13;color:lilac}
       }
      }
      Rectangle{x:191+pad.pan*382/120-7.5;y:(42-pad.tilt)*245/110-7.5;width:15;height:15;color:"transparent";border.color:"white";visible:heads.length>0}
@@ -1282,6 +1352,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    Dial{x:322;y:16;title:"STROBE Hz";param:"strobeRate";raw:s.hz||0;low:1;high:20;suffix:" Hz";tone:rose}
    Dial{x:427;y:16;title:"STROBE DEPTH";param:"strobeDepth";tone:rose}
    Btn{x:545;y:17;width:134;height:97;glyph:"zap";label:s.locked?"Locked":s.strobing?"Holding":s.show?"Show active":s.black?"Blackout":s.wallReady&&(!s.live||!s.mask)?"Wall strobe":!s.live?"Go live first":!s.mask?"Select lights":"Strobe";on:!!s.strobing;accent:rose;fg:rose;enabled:!!s.strobing||!!((s.live&&s.mask||s.wallReady)&&!s.black&&!s.show&&s.preview);smart:true;hold:true;onGo:{began=Date.now();cmd("smartGate",["ui",1])}onUp:cmd("smartGate",["ui",Date.now()-began>=350?-1:0])}
+   Txt{x:522;y:113;width:177;horizontalAlignment:Text.AlignHCenter;visible:route.usb;color:rose;font.pixelSize:11;text:"Includes white FX5 LEDs"}
    Line{x:694;y:13;width:1;height:105}
    Dial{x:709;y:16;title:"PULSE DEPTH";param:"pulseDepth";tone:gold}
    Btn{x:835;y:17;width:182;height:97;label:s.pulse?"Tap pulse   "+pulseTime:"Tap pulse";glyph:"audio-waveform";accent:gold;fg:gold;enabled:sel.length>0&&!s.show;tempoKey:true;pulseKey:true;onGo:strike("pulseTap")

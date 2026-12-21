@@ -10,6 +10,24 @@ from theme import key
 masks += [range(0,8,2),range(1,8,2)]
 rates=[.25,.5,1,2,4,8]
 custom=P/'my-colors.json'
+# Same static colour wheels and peak normalization as SchoolRig::render.
+_outer = ('ffffff','ff0000','0000ff','00ff00','a000ff')
+_pico = ('ffffff','ff0000','ff6e00','ffff00','00ff00','0000ff','00ffff','a000ff')
+_fx = ('ff0000','00ff00','0000ff','ffffff','ffff00','ff00ff','00ffff')
+_wheels = [tuple((v,bytes.fromhex(v)) for v in wheel)
+           for wheel in (_outer,_pico,_pico,_outer,(),(),(),_fx)]
+
+def rig_color(index, rgb):
+ wheel=_wheels[index]
+ if not wheel:return rgb
+ value=bytes.fromhex(rgb)
+ peak=max(1,max(value))
+ r,g,b=(x*255//peak for x in value)
+ def distance(entry):
+  x,y,z=entry[1]
+  return (r-x)**2+(g-y)**2+(b-z)**2
+ return min(wheel,key=distance)[0]
+
 def lane(i):
  return dict(xy=None,spread=0,zoom=35,edge=50,gobo=0,slew=72,slot=-1,look=-1,a='00dbff' if i<4 else '6843ff',b='ff8974',level=72 if i<4 else 54,
   motion=0,building=False,transition=420,easing=0,beatOrder=0,beatPhase=0,aim=1,beat=0,blend=0,travel=60,depth=60,phase=25,order=0,mirror=0,
@@ -469,6 +487,9 @@ class Mixer:
    s[field]=unique.pop() if len(unique)==1 else -1
   s['stored']={k:[bool(a) for a in v] for k,v in self.book.items()}
   s['outputRGB']=[bytes(round(clamp(v)) for v in buf[1:]).hex() for buf in self.light]
+  s['rigRGB']=[rig_color(i,c) for i,c in enumerate(s['outputRGB'])] if s['outputRoute']=='Micro' else []
+  s['rigMaster']=bool(self.v[15] and self.wall.c['overall'])
+  s['whitePulse']=bool(s['outputRoute']=='Micro' and s['strobing'] and self.gateMask and s['strobeDepth'] and self.gatePhase<.5 and self.v[15] and not self.v[14] and self.wall.c['overall'])
   s['gateMask']=self.gateMask
   s['loopClock']=round(self.auto.clock,3)
   s['wallReady']=bool(self.wall.c['enabled'] and self.wall.c['echo'] and not self.wall.c['black'] and time.perf_counter()-self.wall.seen<1)
@@ -523,7 +544,7 @@ class Mixer:
     state=self.state()
     if partial:
      if request.get('light') and request['rev']==self.revision:
-      state={k:state[k] for k in ('page','pageSeq','count','positions','meters','pulseGlow','pulsePhase','gm','black','live','strobing','locked','gateMask','hz','strobeDepth','laserOn','laserPattern','laserMode','laserSource','laserCue','laserRays')}
+      state={k:state[k] for k in ('page','pageSeq','count','positions','meters','pulseGlow','pulsePhase','gm','black','live','strobing','locked','gateMask','hz','strobeDepth','whitePulse','rigMaster','laserOn','laserPattern','laserMode','laserSource','laserCue','laserRays')}
      # A single local console receives only changed bindings. A lost reply forces a full refresh.
      sync=request['rev']==self.revision and self.revision!=0
      changed={k:v for k,v in state.items() if not sync or self.cache.get(k)!=v}
@@ -648,7 +669,9 @@ class Mixer:
   out[135]=out[136]=0
   if s['outputRoute']=='Micro':
    # Gate the effect to phrase starts in AutoLoops. Manual FX remain independent.
-   if not s['derby'] or (s['loops'][7]>=0 and self.auto.clock%8>=1):out[131]=0
+   if not s['derby'] or (s['loops'][7]>=0 and self.auto.clock%8>=1):
+    out[131]=0
+    self.sentLevels[7]=0
    out[135]=s.get('derbyIndex',64) if s.get('derby') else 0
    out[136]=255 if s.get('derby') else 0
   laser.render(self,now,out)

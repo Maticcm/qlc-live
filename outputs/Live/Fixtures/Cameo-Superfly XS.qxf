@@ -34,15 +34,16 @@
     <Capability Min="140" Max="140">Slow</Capability>
     <Capability Min="200" Max="200">Fast</Capability>
   </Channel>
-  <Channel Name="Unused 5">
-    <Group Byte="0">Nothing</Group>
-    <Capability Min="0" Max="0">Keep zero</Capability>
+  <Channel Name="White strobe bank">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="9">Off</Capability>
+    <Capability Min="180" Max="255">White LEDs on</Capability>
   </Channel>
   <Mode Name="School subset">
     <Channel Number="0">Dimmer</Channel>
     <Channel Number="1">Color</Channel>
     <Channel Number="2">Unused 3</Channel>
     <Channel Number="3">Index and rotation</Channel>
-    <Channel Number="4">Unused 5</Channel>
+    <Channel Number="4">White strobe bank</Channel>
   </Mode>
 </FixtureDefinition>

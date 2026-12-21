@@ -48,6 +48,7 @@ int main() {
     cue.clear();
     CHECK(!cue.valid(now));
     ManualGate gate;
+    gate.whiteBank=true;
     for (double hz:{1.,2.5,2.6,6.,12.,15.,20.}) {
         for (int depth:{0,25,50,75,100}) {
             gate.clear();
@@ -61,13 +62,33 @@ int main() {
                 const int expected=tick%period<period/2?200:200-2*depth;
                 for (int a:{168,198,121,101,115,141}) CHECK(sample[a-1]==expected);
                 for (int a:{232,264}) {
-                    CHECK(sample[a-1]==(depth==100?200:expected));
-                    CHECK(depth==100?sample[a]>=10:sample[a]==0);
+                    const int phase=(tick+(period>=8?1:0))%period;
+                    const int pico=phase<period/2?200:200-2*depth;
+                    CHECK(sample[a-1]==pico);
+                    CHECK(sample[a]==(pico==0?10:0));
                 }
-                CHECK(sample[300]==0);
+                CHECK(sample[144]==(depth && (tick+10)%period<period/2?180:0));
+                CHECK(sample[142]==0 && sample[300]==0);
             }
         }
     }
+    gate.clear();
+    gate.update(1,1,100,now);
+    sample.fill(0);
+    gate.apply(sample,now);
+    CHECK(sample[144]==0); // Blackout cannot be relit by the gate.
+    sample[167]=100;
+    gate.apply(sample,now);
+    CHECK(sample[144]==180 && sample[140]==0);
+    gate.whiteBank=false;
+    sample.fill(0);
+    sample[167]=100;
+    gate.apply(sample,now);
+    CHECK(sample[144]==0);
+    gate.whiteBank=true;
+    sample[140]=200;
+    gate.apply(sample,now+std::chrono::milliseconds(351));
+    CHECK(sample[144]==0);
     gate.update(6,15,100,now);
     sample.fill(0);
     gate.apply(sample,now);

@@ -18,7 +18,13 @@ def check_depth():
         t += .04
         m.frame(t)
     m.linkTime = t
+    assert m.frame(t)[131] == 0 and m.state()['meters'][7] == 0
+    assert mix.rig_color(1,'008aff') == '00ffff'
+    assert mix.rig_color(0,'008aff') == '0000ff'
+    assert mix.rig_color(7,'00cc00') == '00ff00'
+    assert mix.rig_color(5,'aabbcc') == 'aabbcc'
     m.act('derby', 1)
+    assert m.frame(t)[131] > 0
     m.act('gate', 1)
     assert m.s['strobing']
     masters = (161, 225, 257, 193, 121, 101, 111, 131)
