@@ -24,6 +24,9 @@ def check_depth():
     assert mix.rig_color(7,'00cc00') == '00ff00'
     assert mix.rig_color(5,'aabbcc') == 'aabbcc'
     m.act('derby', 1)
+    assert not m.s['derby']
+    m.act('usbStatus','Streaming')
+    m.act('derby', 1)
     assert m.frame(t)[131] > 0
     m.act('gate', 1)
     assert m.s['strobing']
@@ -77,6 +80,9 @@ def check():
     assert m.s['locked']
     m.act('black')
     assert not m.s['strobing']
+    m.act('derby', 1)
+    assert not m.s['derby']
+    m.act('usbStatus','Streaming')
     m.act('derby', 1)
     assert len(BOOK) == 24
     for k, score in enumerate(BOOK):

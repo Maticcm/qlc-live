@@ -2,13 +2,13 @@
 
 [AutoLoops, BPM holds and live Strobe](../Live/AutoLoops.md)
 
-[Start Live](../Live/Start%20Live.cmd) · [QLC+ console guide](../Live/Operator%20guide.md) · X-Touch photo manual
+[Start Live](../Live/Start%20Live.cmd) · [QLC+ console guide](../Live/Operator%20guide.md) · [X-Touch](../Live/X-Touch.md)
 
-Choose **QLC Live XL** on the XL. Start Live opens QLC+ and Capture. Keep the console engine running. **Open Live** on the keys means the console is offline. Wait for the BPM number before playing. Offline presses are discarded.
+Choose **QLC Live XL** on the XL. Start Live opens QLC+ and the GPU wall. Keep the console engine running. **Open Live** on the keys means the console is offline. Wait for the BPM number before playing. Offline presses are discarded.
 
 **First look** — Press Fixtures → All, then Home → Vocal. If output is stopped, press Output once. Set the grand master on the X-Touch or in QLC+. Tap BPM four times. Press Pulse on the first beat of the build, Faster at each lift and Drop on the downbeat. End Roll cancels the build.
 
-## Linked navigation · version 1.4
+## Linked navigation · version 1.5
 
 **One press back to Live.** On Home press row 2, key 1 to open AutoLoops. On either bank the same key reads **Back Live**. This returns to the performance controls while your effects continue. The bottom **Output** key controls the lights and does not navigate.
 
@@ -29,7 +29,7 @@ On AutoLoops the middle six columns are loop pads. The left column returns to Li
 | Presets | Live → Presets | Twelve performance looks and scene memories |
 | AutoLoops | Home → AutoLoops | A and B banks |
 
-The console keeps its master, blackout, fixture tiles, color controls and performance row visible. The current section is highlighted. Page changes leave the X-Touch bank, active selection and clock alone. When the XL first opens the lighting profile its visible page takes priority. Switching out of this profile releases navigation.
+Master, blackout, tempo and the performance row persist. Visuals is console-only. The first XL page appearing takes priority. Page changes preserve the mixer.
 
 ## Fixed controls
 
@@ -45,17 +45,23 @@ The first seven keys navigate directly to pages. Older profiles share the Live t
 
 ## 1 · Home
 
+![Home keys](Home.png)
+
 Live performance controls
 
-Looks affect the selection. **Impact** recalls the Drop look. **Drop** also ends the roll, flashes the target and synchronizes the landing. The global multiplier affects linked layers. **Clear FX** removes motion, rhythm, color animation and pulse on the selection. Release a locked strobe with Cancel on X-Touch or Unlock in QLC+.
+Home row 2 key 6 is **End strobe**. It is dim while inactive. Only the console starts strobe. Drop ends a roll and recalls the accented look. Clear FX removes selected effects.
 
 ## 2 · Fixtures
 
+![Fixtures keys](Fixtures.png)
+
 Fixture layout
 
-The first four columns mirror the audience view and X-Touch strips 1–8. Each key toggles one fixture. Groups replace the selection. None clears it without cutting light. Invert swaps selected and unselected fixtures. Mute toggles the selected outputs. A muted fixture keeps its red **Muted** badge when deselected. A **Mix** on Mute means only some targets are muted. To clear mixed mutes, use Unmute all in Scenes.
+The fixture rows match X-Touch strip order. PARs excludes FX5. Mute applies to selected lanes. Use the left Unmute button in the lighting dashboard to clear all mutes.
 
 ## 3 · Colors
+
+![Colors keys](Colors.png)
 
 Color swatches
 
@@ -63,11 +69,15 @@ Press Spots → Cyan, then PARs → Amber for a two-layer look. Restore All when
 
 ## 4 · Positions
 
+![Positions keys](Positions.png)
+
 Formations and audience zones
 
 Choose Spots first. Still removes movement for an exact position. The top diagrams show the four beams viewed from above. The next row shows the elevation viewed from the side. Formations and audience zones replace one another. Near, Mid and Far land on the virtual floor. Level, Air and High raise the aim. Dark Move hides repositioning. Freeze holds movement.
 
 ## 5 · Movement
+
+![Movement keys](Movement.png)
 
 Movement and size
 
@@ -79,19 +89,25 @@ The footer adjusts movement speed. **Linked** shows the global multiplier. **Spe
 
 ## 6 · Rhythm
 
+![Rhythm keys](Rhythm.png)
+
 Chases and pulse control
 
 Pulse FX is a repeating rhythm. Pulse starts a separate tapped roll. Faster halves its interval up to 8× and Slower doubles it down to ¼×. End Roll leaves the underlying rhythm intact. Hit adds a brief accent. The footer sets rhythm speed independently of the roll. Press the multiplier to relink.
 
 ## 7 · Shows
 
+![Shows keys](Shows.png)
+
 Shows and cues
 
 Faded and WINSON start native QLC+ shows with audio. Stop Show returns to idle. Stop then press the title again to restart. Live tempo controls do not retime the recording. Keep the Faded and Save The World folders beside Live.
 
-Cue 01–06 initially recall Warm floor, Tidal blue, Back row, Copper X, Violet arch and Ice wave. Store or replace memories in QLC+ Shows. Replaced cues use their slot number. Empty slots alert without changing output. Undo swaps the last recalled scene with the preceding mix. Cue memories and looks need Output to be visible.
+Fresh installs have eight empty scene slots. Use Shows → Store look in the console before recalling a slot. Existing memories survive an update.
 
 ## 8 · Tempo
+
+![Tempo keys](Tempo.png)
 
 Tempo and master control
 
@@ -99,14 +115,22 @@ Use the six amber rates for global speed. BPM −/+ steps one beat per minute. G
 
 ## 9 · Presets
 
+![Presets keys](Presets.png)
+
 Performance looks
 
-The complete set of twelve looks applies to the selected fixtures. Impact is the regular Drop look. The Drop trigger also resolves a roll. Undo swaps the preceding scene recall.
+The complete set of twelve looks applies to the selected fixtures. The regular Drop look is separate from the footer trigger. The Drop trigger also resolves a roll. Undo swaps the preceding scene recall.
+
+## 10 · AutoLoops
+
+![Bank A](AutoLoops.png)
+
+![Bank B](AutoLoops-B.png)
 
 ## Installation and verification
 
-Version 1.4 packages ten pages with 70 native shortcuts and 250 dynamic keys. Use the plugin-installed **QLC Live XL** profile for two-way control. An existing seven-page installation uses three extra dynamic pages on Home, with the older top-row legends intact. Its former Atmosphere and Cinema shortcuts have moved to Presets. [Elgato restricts profile switching](https://docs.elgato.com/streamdeck/sdk/references/websocket/plugin/) to profiles distributed by the plugin. A manually imported copy may lack reverse navigation. The plugin installer includes the XL profile. The standalone profile is for recovery if the plugin is installed and the profile is missing. Importing it again may create a duplicate.
+Version 1.5 packages ten pages with 70 native shortcuts and 250 dynamic keys. Use the plugin-installed **QLC Live XL** profile for two-way control. An existing seven-page installation uses three extra dynamic pages on Home, with the older top-row legends intact. Its former Atmosphere and Cinema shortcuts have moved to Presets. [Elgato restricts profile switching](https://docs.elgato.com/streamdeck/sdk/references/websocket/plugin/) to profiles distributed by the plugin. A manually imported copy may lack reverse navigation. The plugin installer includes the XL profile. The standalone profile is for recovery if the plugin is installed and the profile is missing. Importing it again may create a duplicate.
 
 QLC+ owns audio and Art-Net output. The integrated Live engine supplies shared selection, effects and timing to QLC+, X-Touch and the deck over loopback. The plugin keeps no independent show file. Graphics use Lucide icons under the license included in the plugin.
 
-Before a physical performance, check the eight fixture personalities, address order, pan and tilt limits, audience clearance, master, blackout, strobe limits, MIDI feedback and audio latency. This setup targets Capture on local Art-Net universe 0.
+The physical patch and the logical Art-Net patch differ. Read the commissioning checklist before using USB.

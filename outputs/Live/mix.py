@@ -39,9 +39,88 @@ def atomic(file,data):
  tmp=file.with_suffix('.tmp')
  tmp.write_text(json.dumps(data))
  tmp.replace(file)
-def restore_lanes(lanes):
- if len(lanes)!=8:raise ValueError('Expected eight fixtures')
- return [dict(lane(i),**l) for i,l in enumerate(lanes)]
+def bounded(v,lo,hi):
+ return type(v) in (float,int) and lo<=v<=hi
+def valid_color(v):
+ return isinstance(v,str) and len(v)==6 and all(c in '0123456789abcdefABCDEF' for c in v)
+def pair(v):
+ return isinstance(v,list) and len(v)==2
+ranges={k:(0,100) for k in 'level travel depth phase attack release fade slew zoom edge beatPhase hit pulseDepth strobeDepth'.split()}
+ranges.update(spread=(-35,35),transition=(100,1800),riseMs=(0,200),mirror=(0,1),reverse=(0,1))
+limits={'bank':5,'beatOrder':3,'order':3,'motion':12,'aim':10,'beat':9,'blend':4,
+        'mrate':6,'brate':6,'crate':6,'gobo':5,'easing':2,'look':11,'slot':7,
+        'pair':7,'select':7,'group':10,'zone':5,'recallScene':7,'recallPos':5,
+        'storeScene':7,'storePos':5,'save':5}
+def checked_lane(i,values):
+ if not isinstance(values,dict):raise ValueError('Invalid lane')
+ l=lane(i)
+ for k,v in values.items():
+  if k not in l:continue
+  if k=='xy':ok=v is None or pair(v) and bounded(v[0],-65,65) and bounded(v[1],-68,43)
+  elif k in ('a','b'):ok=valid_color(v)
+  elif k=='building':ok=isinstance(v,bool)
+  elif k in ranges:ok=bounded(v,*ranges[k]) or k in ('mirror','reverse') and isinstance(v,bool)
+  else:ok=type(v)==int and (-1 if k in ('slot','look') else 0)<=v<=limits[k]
+  if not ok:raise ValueError('Invalid fixture '+k)
+  l[k]=v
+ return l
+def snapshot(data,full=False):
+ if not isinstance(data,dict) or not isinstance(data.get('lanes'),list) or len(data['lanes'])!=8:raise ValueError('Expected eight fixtures')
+ result={'lanes':[checked_lane(i,l) for i,l in enumerate(data['lanes'])]}
+ for k,n in [('trim',2),('play',8)]:
+  if not isinstance(data.get(k),list) or len(data[k])!=n or not all(bounded(x,0,100) for x in data[k]):raise ValueError(k)
+  result[k]=data[k]
+ for k,hi in [('rate',5),('mute',255)]+([('mask',255),('hit',100),('riseMs',200),('pulseDepth',100),('strobeDepth',100)] if full else []):
+  if type(data.get(k))!=int or not 0<=data[k]<=hi:raise ValueError(k)
+  result[k]=data[k]
+ if full:
+  if not bounded(data.get('bpm'),50,220) or not bounded(data.get('hz'),1,20) or data.get('side') not in ('a','b'):raise ValueError('clock or color side')
+  result.update(bpm=data['bpm'],hz=data['hz'],side=data['side'],direct=data.get('direct') is True,darkMove=data.get('darkMove') is True)
+ return result
+def load_file(path,default,validate):
+ if not path.exists():return default
+ try:return validate(json.loads(path.read_text(encoding='utf-8-sig')))
+ except (ValueError,TypeError,KeyError,OSError) as exc:
+  import shutil
+  backup=path.with_name(path.name+f'.{time.time_ns()}.invalid')
+  try:shutil.copy2(path,backup)
+  except OSError as err:print('Settings backup failed:',err,flush=True)
+  print(f'Cannot restore {path.name} ({exc}). Check the file before saving.',flush=True)
+  return default
+def checked_book(data):
+ if not isinstance(data,dict):raise ValueError('Invalid memory')
+ for k,n in [('pos',6),('scene',8),('names',8),('labels',6)]:
+  if k in ('names','labels'):data.setdefault(k,['']*n)
+  if not isinstance(data.get(k),list) or len(data[k])!=n:raise ValueError(k)
+ if not all(isinstance(v,str) for v in data['names']+data['labels']):raise ValueError('labels')
+ for p in data['pos']:
+  if p is None:continue
+  if not isinstance(p,list) or len(p)!=4:raise ValueError('position')
+  for i,v in enumerate(p):
+   if set(v)!=set(posKeys):raise ValueError('position keys')
+   checked_lane(i,v)
+ data['scene']=[snapshot(scene) if scene is not None else None for scene in data['scene']]
+ return {k:data[k] for k in ('pos','scene','labels','names')}
+def checked_colors(data):
+ if not isinstance(data,list) or len(data)!=6 or not all(map(valid_color,data)):raise ValueError('colors')
+ return data
+
+def show_media(path):
+ """Read the actual QLC+ source tags. An unavailable track must not disable live operation."""
+ import xml.etree.ElementTree as ET, wave, struct
+ result={}
+ audio={f.get('ID'):f.findtext('{*}Source') for f in ET.parse(path).findall('.//{*}Function[@Type="Audio"]')}
+ for show,length in ((61,212.427),(161,195.140)):
+  try:
+   wav=path.parent/audio[str(show-1)]
+   with wave.open(str(wav)) as w:
+    if abs(w.getnframes()/w.getframerate()-length)>.05:raise ValueError('wrong duration')
+    w.setpos(w.getnframes()-1)
+    if not w.readframes(1):raise ValueError('truncated WAV')
+  except (OSError,ValueError,TypeError,KeyError,EOFError,struct.error,wave.Error) as e:
+   result[str(show)]='Check WAV'
+   print(f'Show {show} unavailable ({e}). Restore its original WAV and restart.',flush=True)
+ return result
 def tempo(taps,bpm):
  # Reject bounce, missed beats and a single late or early tap. Fit the
  # surviving intervals to consecutive beat numbers instead of averaging BPM.
@@ -57,19 +136,28 @@ class Mixer:
   self.wall=wall.Wall();self.gmEcho=deque(maxlen=80);self.v=defaults.copy();self.v.update({14:0,10:0})
   self.s=dict(audioEnabled=True,audioDevice="",audioState="listening",audioBpm=0,qlcBpm=0,follow=True,page=0,pageSeq=0,displayPage=-1,show=0,pulse=0,division=0,mask=255,bpm=126,rate=2,side='a',look=-1,bank=0,hit=48,
    trim=[82,72],play=[86]*8,slot=-1,lanes=[lane(i) for i in range(8)],
-   saved=json.loads(custom.read_text()) if custom.exists() else ['ffe6c5','ff593d','5af6c5','7266ff','ed6cff','91bbff'],
+   saved=load_file(custom,['ffe6c5','ff593d','5af6c5','7266ff','ed6cff','91bbff'],checked_colors),
    colors=cfg['colors']+['ff5252','ffcd82','00c5a6','9fb5ff','4122ff','ef66ff','ff637d','ffd636'],midi=False)
   import xml.etree.ElementTree as ET
   outputs=list(ET.parse(P/'Live.qxw').iter('{http://www.qlcplus.org/Workspace}Output'))
-  self.preview=len(outputs)==1 and outputs[0].get('Plugin')=='ArtNet' and outputs[0].find('{http://www.qlcplus.org/Workspace}PluginParameters').get('outputIP')=='127.0.0.1'
+  params=outputs[0].find('{*}PluginParameters') if len(outputs)==1 else None
+  self.preview=params is not None and outputs[0].get('Plugin')=='ArtNet' and params.get('outputIP')=='127.0.0.1'
   profile=P/'physical.json'
-  self.s['preferMicro']=profile.exists() and json.loads(profile.read_text(encoding='utf-8-sig')).get('preferMicro') is True
+  patch=load_file(profile,{},lambda v:v if isinstance(v,dict) else {})
+  axes=('F1','P4','P7','F9')
+  def valid_axis(a):
+   return isinstance(a,dict) and all(type(a.get(k))==int and bounded(a[k],*r) for k,r in
+     [('pan',(0,255)),('tilt',(0,255)),('panSpan',(-64,64)),('tiltSpan',(-64,64))])
+  self.s['patchReady']=bool(patch.get('profile')=='school-v1' and type(patch.get('limit'))==int and
+        0<patch['limit']<=255 and all(valid_axis(patch.get(k)) for k in axes))
+  self.s['preferMicro']=self.s['patchReady'] and patch.get('preferMicro') is True
+  self.s['mediaErrors']=show_media(P/'Live.qxw')
   self.s.update(derby=False,derbyIndex=64,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
   self.gatePhase=0.;self.linkTime=0.;self.smart=None
   laser.init(self.s);self.laserClock=0.;self.laserCut=-1
   self.s.update(activeMotion=[0]*4,activeAim=[0]*4)
   self.gateMask=0;self.heldGate=False;self.sentLevels=[0]*8
-  self.book=json.loads(memory.read_text()) if memory.exists() else {'pos':[None]*6,'scene':[None]*8}
+  self.book=load_file(memory,None,checked_book) or {'pos':[None]*6,'scene':[None]*8}
   self.book.setdefault('names',['']*8)
   self.book.setdefault('labels',['']*6)
   self.s.update(names=self.book['names'],labels=self.book['labels'],preview=self.preview,outputRoute='Art-Net',frozen=False,solo=0,mute=0,darkMove=False,recall=-1,previous=False)
@@ -94,14 +182,9 @@ class Mixer:
   self.blendFrom=[None]*8
   self.deckSeen=0.
   self.s['resume']=False
-  self.savedMix=None
-  if lastMix.is_file():
-   try:
-    data=json.loads(lastMix.read_text())
-    data['lanes']=restore_lanes(data['lanes'])
-    self.savedMix=data;self.s['resume']=True
-    self.s['bpm']=clamp(data['bpm'],50,220)
-   except (ValueError,TypeError,KeyError,OSError):pass
+  self.savedMix=load_file(lastMix,None,lambda data:snapshot(data,True))
+  if self.savedMix:
+   self.s.update(resume=True,bpm=self.savedMix['bpm'])
   self.light=[[0.]*4 for _ in range(8)];self.flash={};self.armed=0
  def saveMix(self):
   if not self.changed:return
@@ -145,7 +228,8 @@ class Mixer:
   if not value:laser.cut(self)
  def event(self,i,value,now,send):
   if i==15:self.reportMaster(value,now);return
-  if (i==10 and not value) or (i==14 and value):self.endGate()
+  if (i==10 and not value) or (i==14 and value):
+   self.endGate();self.s['derby']=False
   if i in (10,14) and value==127:return
   self.v[i]=value
   if (i==10 and not value) or (i==14 and value) or (i==15 and not value):laser.cut(self)
@@ -181,10 +265,39 @@ class Mixer:
  def selected(self):
   return [i for i in range(8) if self.s['mask']>>i&1]
  def act(self,k,x=0):
+  if not isinstance(k,str):return
+  # Reject bad targets before cancelling any active layers or writing state.
+  if k in limits and (type(x)!=int or not 0<=x<=limits[k]):return
+  if k in ranges and not bounded(x,*ranges[k]):return
+  if k=='side' and x not in ('a','b'):return
+  if k=='color' and not valid_color(x):return
+  if k in ('xy','nudge') and not (pair(x) and all(bounded(a,-180,180) for a in x)):return
+  if k in ('strip','play','trim','flash','rgb'):
+   if not pair(x) or type(x[0])!=int or not 0<=x[0]<{'trim':2,'flash':10,'rgb':3}.get(k,8):return
+   if type(x[1])!=int or not 0<=x[1]<={'flash':1,'rgb':255}.get(k,100):return
+  if k in ('bpm','rate','strobeRate','shorten','gm','tap','pulseTap','derbyIndex') and not bounded(x,-1e13,1e13):return
+  if k=='shorten' and (type(x)!=int or abs(x)!=1):return
+  if k=='loop' and (not pair(x) or type(x[0])!=int or x[0] not in range(len(BOOK)) or not isinstance(x[1],str)):return
+  if k=='outputRoute' and x not in ('','Art-Net','Micro'):return
+  if k=='undo' and not self.undo or k=='recallScene' and not self.book['scene'][x]:return
+  if k=='resumeRig' and (not self.savedMix or self.s['show'] or self.armed):return
+  if k=='show':
+   if type(x)!=int or x not in (0,61,161):return
+   if x:
+    self.s['mediaErrors']=show_media(P/'Live.qxw')
+    if str(x) in self.s['mediaErrors']:return
+  if k=='restoreRig':
+   restored=snapshot(x,True)
+   if type(x.get('bank'))!=int or not 0<=x['bank']<=5: return
+   x=dict(restored,bank=x['bank'])
+
   if k=='usbStatus':
-   self.s['usbStatus']=str(x)[:40];return
+   self.s['usbStatus']=str(x)[:40]
+   if self.s['outputRoute']=='Micro' and x!='Streaming':self.s['derby']=False;self.endGate()
+   return
   if k=='smartGate' and (not isinstance(x,list) or len(x)!=2 or x[0]!='ui'):return
   if k=='wall':
+   if not pair(x):return
    self.wall.change(*x,self.beat,self.s['bpm'])
    if x[0]=='overall':self.applyMaster()
    return
@@ -200,7 +313,7 @@ class Mixer:
   if k=='derbyIndex':
    self.s['derbyIndex']=clamp(int(x),6,255);return
   if k=='derby':
-   self.s['derby']=bool(x) and self.s['outputRoute']=='Micro';return
+   self.s['derby']=bool(x and self.armed and v[10] and not v[14] and not s['show'] and s['outputRoute']=='Micro' and s.get('usbStatus')=='Streaming');return
   if k in ('stop','black','reset','outputRoute','show'):self.s['derby']=False
   if k=='outputRoute':
    self.endGate()
@@ -240,7 +353,7 @@ class Mixer:
    return
   if k=='reset':s['loopPaint']=[0]*8
   if k.startswith('loop'):
-   if k=='loop' and not self.armed:return
+   if k=='loop' and (not self.armed or not v[10]):return
    self.auto.command(k,x,self.beat,t);self.push.set();return
   if k in ('stop','reset','restoreRig','resumeRig','live','recallScene','undo'):
    self.auto.clear(255)
@@ -248,27 +361,20 @@ class Mixer:
   if k in ('clear','look','slot','drop'):self.auto.clear((s['pulse'] if k=='drop' else 0) or s['mask'])
   if k=='sync':
    self.laserClock=self.auto.clock=0.
+   self.auto.origins.clear()
    self.auto.pending=[None]*8
    self.auto.holds.clear()
   if k=='resumeRig':
-   if not self.savedMix or s['show'] or self.armed:return
    self.endGate();self.act('endPulse');self.drop=[None]*8
    s.update(deepcopy(self.savedMix));s['hz']=clamp(s['hz'],1.,20.);s['follow']=False;s.update(solo=0,frozen=False,recall=-1)
    self.epoch+=1;self.offsets=[{} for _ in range(8)]
    self.changed=t;self.taps.clear();self.correction=0.
    return
   if k in ('flash','gate','pulseTap','shorten','drop','solo') and s['show']:return
-  # Validate the discrete controls at the boundary, before the next DMX frame.
-  limits={'bank':5,'beatOrder':3,'order':3,'motion':12,'aim':10,'beat':9,'blend':4,
-          'mrate':6,'brate':6,'crate':6,'gobo':5,'easing':2,'look':11,'slot':7,
-          'pair':7,'select':7,'group':10,'zone':5,'recallScene':7,'recallPos':5}
-  if k in limits and (type(x)!=int or not 0<=x<=limits[k]):return
-  if k=='side' and x not in ('a','b'):return
-  if k=='color' and (not isinstance(x,str) or len(x)!=6 or len(bytes.fromhex(x))!=3):return
   if k=='bank' and getattr(self,'touched',None):return
   if k not in ('resumeRig','flash','solo','gate','show','black','live','stop','gm','strobeOff','bank','sync','storePos','storeScene','endPulse'):
    self.changed=t
-  if k=='show' and x in (0,61,161):
+  if k=='show':
    if x and x==s['show']:return
    self.act('stop');s['show']=x;self.push.set();return
   if k=='stop':s['show']=0;self.moving=[False]*4
@@ -302,14 +408,14 @@ class Mixer:
     self.book['pos'][x]=[{f:deepcopy(l[f]) for f in posKeys} for l in ls[:4]]
    else:self.book['scene'][x]=deepcopy({f:s[f] for f in ('lanes','trim','play','rate','mute')})
    self.book['labels' if k=='storePos' else 'names'][x]=('P ' if k=='storePos' else 'Cue ')+str(x+1).zfill(2)
-   temp=memory.with_suffix('.tmp');temp.write_text(json.dumps(self.book));temp.replace(memory)
+   atomic(memory,self.book)
   elif k in ('recallScene','undo'):
    scene=self.undo if k=='undo' else self.book['scene'][x]
    if not scene:return
    self.undo=deepcopy({f:s[f] for f in ('lanes','trim','play','rate','mute')})
    self.endGate();self.flash.clear();self.drop=[None]*8
    self.moving=[s['darkMove']]*4
-   s.update(deepcopy(scene));s['lanes']=restore_lanes(s['lanes']);s.update(previous=True,recall=x if k!='undo' else -1,solo=0,pulse=0,division=0,frozen=False)
+   s.update(deepcopy(scene));s.update(previous=True,recall=x if k!='undo' else -1,solo=0,pulse=0,division=0,frozen=False)
   elif k in ('zone','xy','nudge','spread','zoom','edge','gobo','slew','recallPos'):
    for i in self.selected():
     if i>=4:continue
@@ -355,7 +461,7 @@ class Mixer:
     if self.heldGate:self.endGate()
    elif x==2 and s['locked']:self.endGate()
    elif x in (1,2) and self.preview and not v[14] and t-self.linkTime<1.5 and (
-      (s['mask'] and self.armed and v[10]) or (self.wall.c['enabled'] and self.wall.c['echo'] and not self.wall.c['black'])):
+      (s['mask'] and self.armed and v[10]) or (self.wall.c['enabled'] and self.wall.c['echo'] and not self.wall.c['black'] and t-self.wall.seen<1)):
     if not s['strobing']:
      self.gatePhase=0.;self.gateMask=s['mask'] if self.armed and v[10] else 0
     if not s['locked']:
@@ -421,7 +527,7 @@ class Mixer:
   elif k=='save':
    if self.selected():
     s['saved'][x]=ls[self.selected()[0]][s['side']]
-    custom.write_text(json.dumps(s['saved']))
+    atomic(custom,s['saved'])
   elif k=='flash':
    j,on=x
    if on:self.flash[j]=(t+(.32 if j==9 else 4),s['mask'] if j>=8 else 1<<j)
@@ -431,7 +537,7 @@ class Mixer:
    s.update(lanes=[lane(i) for i in range(8)],mask=255,look=-1,slot=-1,rate=2,trim=[82,72],side='a',play=[86]*8,previous=False)
    self.undo=None;self.offsets=[{} for _ in range(8)]
   else:
-   if not self.selected():return
+   if not self.selected() or k not in ('slot','look','aim','clear','color','rgb','pair','blend','level','motion','mrate','brate','crate','beat','beatOrder','beatPhase','travel','phase','mirror','reverse','depth','order','transition','easing','attack','release','fade'):return
    if k in ('slot','look'):s['frozen']=False
    if k=='slot':s['slot']=x;k='look';x=slots[x]
    else:s['slot']=-1
@@ -486,25 +592,34 @@ class Mixer:
    unique={s['lanes'][i][field] for i in self.selected()}
    s[field]=unique.pop() if len(unique)==1 else -1
   s['stored']={k:[bool(a) for a in v] for k,v in self.book.items()}
-  s['outputRGB']=[bytes(round(clamp(v)) for v in buf[1:]).hex() for buf in self.light]
+  now=time.perf_counter()
+  readback=bool(s['show'] and self.wall.ext>=self.wall.begin and now-self.wall.ext<.45)
+  s['showMs']=max(0,int((now-self.wall.begin)*1000)) if readback else 0
+  light=self.wall.dm if readback else self.light
+  aim=self.wall.pan if readback else self.aim
+  levels=[row[0] for row in light] if s['show'] else self.sentLevels
+  if s['show'] and s['outputRoute']=='Micro':levels[7]=0
+  count=self.wall.song_clock(s['show'],now)[1] if s['show'] else self.beat
+  s['outputRGB']=[bytes(round(clamp(v)) for v in buf[1:]).hex() for buf in light]
   s['rigRGB']=[rig_color(i,c) for i,c in enumerate(s['outputRGB'])] if s['outputRoute']=='Micro' else []
   s['rigMaster']=bool(self.v[15] and self.wall.c['overall'])
-  s['whitePulse']=bool(s['outputRoute']=='Micro' and s['strobing'] and self.gateMask and s['strobeDepth'] and self.gatePhase<.5 and self.v[15] and not self.v[14] and self.wall.c['overall'])
+  s['whitePulse']=bool(s['outputRoute']=='Micro' and s['strobing'] and self.gateMask and s['strobeDepth'] and any(self.gateMask>>i&1 and level for i,level in enumerate(self.wall.base)) and self.gatePhase<.5 and self.v[15] and not self.v[14] and self.wall.c['overall'])
   s['gateMask']=self.gateMask
   s['loopClock']=round(self.auto.clock,3)
-  s['wallReady']=bool(self.wall.c['enabled'] and self.wall.c['echo'] and not self.wall.c['black'] and time.perf_counter()-self.wall.seen<1)
+  s['loopProgress']={item[0]:round(self.auto.position(item)%(4*BOOK[item[0]][1]),3) for item in self.auto.prev if item}
+  s['wallReady']=bool(self.wall.c['enabled'] and self.wall.c['echo'] and self.wall.status and not self.wall.c['black'] and time.perf_counter()-self.wall.seen<1)
   s['wallLinked']=bool(self.wall.c['linkLoops'])
   s['wallLoop']=self.wall.link['index'] if self.wall.link else -1
   s['wallScene']=wall.library[self.wall.link['id']][0] if self.wall.link else ''
   s['wallNext']=wall.library[self.wall.queued][0] if self.wall.queued>=0 else ''
-  s['positions']=[[round(a,1),round(b,1)] for a,b in self.aim]
+  s['positions']=[[round(a,1),round(b,1)] for a,b in aim]
   s['centers']=[self.auto.centers[i] or center(l,i) for i,l in enumerate(s['lanes'][:4])]
   s['slots']=slots
   s['pulsePhase']=round(((self.beat-self.anchor)*2**s['division'])%1,3) if s['pulse'] else 0
   s['interval']=round(60000/s['bpm']/2**s['division'])
   s['taps']=len(self.taps) if self.taps and self.last-self.taps[-1]<1.45 else 0
-  s.update(live=bool(self.v[10] and self.armed),black=bool(self.v[14]),gm=round(self.v[15]/2.55),count=self.beat%4,
-    meters=[round(x*self.v[15]*self.wall.c['overall']/65025) if not self.v[14] else 0 for x in self.sentLevels],held=list(self.flash))
+  s.update(live=bool(self.v[10] and self.armed),black=bool(self.v[14]),gm=round(self.v[15]/2.55),count=count%4,
+    meters=[round(x*self.v[15]*self.wall.c['overall']/65025) if not self.v[14] else 0 for x in levels],held=list(self.flash))
   return s
  async def http(self,r,w):
   try:
@@ -535,7 +650,9 @@ class Mixer:
      seq=(request['stream'],request['seq'])
      if seq<=self.dragSerial:actions=[]
      else:self.dragSerial=seq
-    for a in actions:self.act(*a)
+    for a in actions:
+     if not isinstance(a,list) or len(a) not in (1,2):raise ValueError('action')
+     self.act(*a)
     if actions:self.push.set()
     if stream:
      w.write(b'HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}')
@@ -554,7 +671,8 @@ class Mixer:
     body=json.dumps(state,separators=(',',':')).encode()
     w.write(b'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: %d\r\n\r\n'%len(body)+body);await w.drain()
   except (TimeoutError,ConnectionError,asyncio.IncompleteReadError):pass
-  except (ValueError,TypeError,KeyError,IndexError):
+  except (ValueError,TypeError,KeyError,IndexError,OverflowError,AttributeError,OSError) as exc:
+   print('Live request rejected:',exc,flush=True)
    w.write(b'HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n')
   finally:w.close()
  def frame(self,now):
@@ -669,9 +787,10 @@ class Mixer:
   out[135]=out[136]=0
   if s['outputRoute']=='Micro':
    # Gate the effect to phrase starts in AutoLoops. Manual FX remain independent.
-   if not s['derby'] or (s['loops'][7]>=0 and self.auto.clock%8>=1):
+   if not s['derby'] or (s['loops'][7]>=0 and self.auto.position(self.auto.prev[7])%8>=1):
     out[131]=0
     self.sentLevels[7]=0
+   self.wall.base[7]=out[131]
    out[135]=s.get('derbyIndex',64) if s.get('derby') else 0
    out[136]=255 if s.get('derby') else 0
   laser.render(self,now,out)

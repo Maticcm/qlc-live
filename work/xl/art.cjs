@@ -36,7 +36,6 @@ function tile(a,mode=0,preview=false){
  const gm=String(mode).startsWith('gm'),playing=mode==='faded'||mode==='winson',link=String(mode).startsWith('link')
  let on=mode===1||mode===3&&['recallScene','select'].includes(k)||k==='pulseTap'&&mode>=2||gm
  if(k==='page'&&x===0)on=true
- if(k==='smartGate'&&mode==='locked'){on=true;label='Locked'}
  if(k==='stop'&&on){label='Stopped';on=false;accent='#a2afbf'}
  if(k==='live'&&playing){accent=mode==='faded'?'#67e3f6':'#b59aff';label='Go live'}
  const fg=on?'#080f19':'#f6f8ff',ink=on?fg:accent
@@ -80,7 +79,7 @@ for(const [n,w] of Object.entries({plugin:256,action:20,category:28,offline:72})
 const keys=pages.flat()
 write('keys.json',JSON.stringify(keys))
 const eleven=Array.from({length:11},(_,n)=>n)
-const modes={smartGate:['locked'],loop:['pending'],energy:['custom','low','mid','high'],loopRate:[2,3,4,5,6],speed:[2,3,4,5,6,7,'mixed',...rates.map((_,n)=>'link'+n)],cycle:[2,3,4,5,6,'mixed'],pulseTap:[2,3,4,5,6,7],live:['faded','winson',...eleven.map(n=>'gm'+n)],size:eleven.map(n=>'size'+n),select:[2,3],recallScene:[2,3,'empty'],mute:['mixed']}
+const modes={loop:['pending'],energy:['custom','low','mid','high'],loopRate:[2,3,4,5,6],speed:[2,3,4,5,6,7,'mixed',...rates.map((_,n)=>'link'+n)],cycle:[2,3,4,5,6,'mixed'],pulseTap:[2,3,4,5,6,7],live:['faded','winson',...eleven.map(n=>'gm'+n)],size:eleven.map(n=>'size'+n),select:[2,3],recallScene:[2,3,'empty'],mute:['mixed']}
 let sheet=''
 for(let [i,a] of keys.entries()){
  for(let j of [0,1,'dim',...(modes[a.k]||[])])write('images/'+i+'-'+j+'.png',png(tile(a,j),144))

@@ -7,10 +7,10 @@ from websockets.asyncio.client import connect
 from theme import theme,root
 PORT=18490
 URL='127.0.0.1:18490'
-def busy():
+def busy(port=PORT):
  with socket.socket() as test:
   test.settimeout(.18)
-  return not test.connect_ex(('127.0.0.1',PORT))
+  return not test.connect_ex(('127.0.0.1',port))
 def subscribe():
  req=urllib.request.Request('http://'+URL+'/vc.json',headers=headers())
  with urllib.request.urlopen(req,timeout=4) as r:r.read()
@@ -93,6 +93,7 @@ class Session:
      poll=now+.9
     continue
    if target:
+    self.mix.tick(now)
     if now>=getattr(self,'channels',0):
      await self.ws.send('QLC+API|getChannelsValues|1|101|170');self.channels=now+.04
     if now>=poll:
@@ -177,7 +178,7 @@ class Session:
      try:device.close_port()
      except (RuntimeError,rtmidi.SystemError,OSError):pass
    await asyncio.sleep(1.5)
-def check_patch():
+def check_patch(repair=True):
  # A native QLC+ save can omit the explicit unicast parameters. Put them
  # back only for the known loopback patch, before the application starts.
  import re,xml.etree.ElementTree as ET
@@ -200,6 +201,7 @@ def check_patch():
         (params is None or (params.get('outputIP','127.0.0.1')=='127.0.0.1' and params.get('outputUni','0')=='0')))
  if not local and not micro:raise RuntimeError('Unexpected Live output patch')
  if micro or params is None or not params.get('outputIP') or not uid:
+  if not repair:raise RuntimeError('Live route needs repair. Close QLC+ and start Live normally first.')
   route='<Output Plugin="ArtNet" Name="127.0.0.1" UID="127.0.0.1" Line="0"><PluginParameters outputIP="127.0.0.1" outputUni="0" transmitMode="Full" UniverseChannels="512" /></Output>'
   repaired,n=re.subn(r'<Output\b[^>]*(?:/>|>.*?</Output>)',route,xml,count=1,flags=re.S)
   if not n:raise RuntimeError('Could not restore local Art-Net destination')
@@ -209,18 +211,23 @@ def check_patch():
   temp.replace(path)
 
 async def run():
+ attach='--attach' in sys.argv
+ if busy(18495):raise RuntimeError('Controller port 18495 is occupied. Close the other console first.')
+ running=busy()
+ if running and not attach:raise RuntimeError('Port 18490 already in use. Close the other console first.')
+ if attach and not running:raise RuntimeError('No QLC+ session on 18490. Start Live normally.')
  check_patch()
- if busy() and "--attach" not in sys.argv:raise RuntimeError("Port 18490 already in use. Close the other console first.")
- if busy():
+ if running:
   # Rebind to the existing VC token only for a matching runtime. The workspace
   # fingerprint is checked over the authenticated socket before doing anything.
   import mix
   mix.key=(STATE/'live-session').read_text().strip()
- elif '--attach' not in sys.argv:
+ else:
   subprocess.Popen([str(root/'qlcplus5.exe'),'--fullscreen','--no3d','--web-port',str(PORT),'--web-auth','--web-auth-file',str(initialize()),str(P/'Live.qxw')],cwd=root,env=theme(),stderr=open(STATE/"live.log","w"))
   for _ in range(90):
    if busy():break
    await asyncio.sleep(.22)
+  else:raise RuntimeError('QLC+ did not open port 18490. Check live.log before restarting.')
   await asyncio.sleep(2)
  async with connect('ws://'+URL+'/qlcplusWS',additional_headers=headers(),proxy=None,ping_interval=None,close_timeout=1) as ws:
   session=Session(ws);await session.init()
@@ -245,7 +252,8 @@ if __name__=='__main__':
   try:guard.bind(('127.0.0.1',18494));guard.listen()
   except OSError:print('Live console is already active.');sys.exit(0)
   try:asyncio.run(run())
-  except (ConnectionError,legacy.ConnectionClosed,KeyboardInterrupt):pass
+  except KeyboardInterrupt:pass
+  except (ConnectionError,legacy.ConnectionClosed) as exc:print('QLC+ connection closed:',exc,flush=True)
 
 
 

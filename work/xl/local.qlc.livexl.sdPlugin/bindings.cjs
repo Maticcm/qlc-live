@@ -11,12 +11,13 @@ function remaining(value,dir){
 }
 function status(s,a){
  const {k,x}=a,L=targets(s,a),all=f=>L.length>0&&L.every(f)
+ if(s.show&&['pulseTap','drop','flash','shorten','endPulse','look'].includes(k))return 'dim'
  if(k==='motion'&&x>=10&&!('transition' in s.lanes[0]))return 'dim'
  if(!L.length&&(needTarget.has(k)||(k==='speed'&&x!=='rate')||(k==='step'&&a.field!=='rate')))return 'dim'
  switch(k){
- case 'smartGate':return 'dim'
+ case 'strobeOff':return s.strobing?1:'dim'
  case 'follow':return s.qlcBpm?+s.follow:'dim'
- case 'loop':return !s.live||!s.mask?'dim':s.queued.includes(x)?'pending':+s.loops.includes(x)
+ case 'loop':return s.show||!s.live||!s.mask?'dim':s.queued.includes(x)?'pending':+s.loops.includes(x)
  case 'loopBank':return 1
  case 'loopMode':return s.loopMode
  case 'loopRate':return 2+s.loopRate
@@ -27,7 +28,7 @@ function status(s,a){
  case 'live':return s.show===61?'faded':s.show===161?'winson':s.live?'gm'+Math.ceil(s.gm/10):0
  case 'stop':return +(!s.live&&!s.show)
  case 'stopShow':return s.show?0:'dim'
- case 'show':return +(s.show===x)
+ case 'show':return s.mediaErrors?.[x]?'dim':+(s.show===x)
  case 'freeze':return +s.frozen
  case 'undo':return s.previous?0:'dim'
  case 'select':return (s.mask>>x&1)+2*(s.mute>>x&1)

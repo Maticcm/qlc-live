@@ -323,8 +323,12 @@ void SoundSwitchPlugin::writeUniverse(quint32 universe, quint32 output,
     if (binding.kind == OutputBinding::SurfaceFeedback || binding.device == nullptr)
         return;
 
-    if (m_liveDesk && binding.device->kind() == SoundSwitchProtocol::DeviceKind::Micro)
+    if (m_liveDesk)
     {
+        if (binding.device->kind() != SoundSwitchProtocol::DeviceKind::Micro) {
+            binding.device->outputDmx(binding.port, QByteArray(512, 0));
+            return;
+        }
         static const auto patch = SchoolRig::Patch::load();
         const auto rig = universe == 0 ? SchoolRig::render(data, patch) : QByteArray(512, 0);
         binding.device->outputDmx(binding.port, rig);

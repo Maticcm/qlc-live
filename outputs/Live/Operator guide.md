@@ -4,18 +4,18 @@
 
 [AutoLoops, BPM holds and live Strobe](AutoLoops.md)
 
-[Start Live](Start%20Live.cmd) · Capture movement review · X-Touch photo manual · [Stream Deck XL](../Stream%20Deck%20XL/Guide.md) · Verification and handover
+[Start Live](Start%20Live.cmd) · [X-Touch](X-Touch.md) · [Stream Deck XL](../Stream%20Deck%20XL/Guide.md)
 
-Use **Start Live.cmd** for the integrated console. Close any other timecode sender first. The launcher opens the private QLC+ 5.3 workspace and LED wall. Leave the engine running. In Capture, choose **Gamma** for the audience view. The desk starts on local Art-Net 0.
+Use **Start Live.cmd** for the integrated console. Close any other timecode sender first. The launcher opens the private QLC+ 5.3 workspace and LED wall. Leave the engine running. The desk starts on local Art-Net 0.
 
 ## Switching DMX output
 
 Use **Art-Net / DMX** at the top right of any page. **Stop all** and **Blackout** remain accessible above the menu.
 
-- **Art-Net** sends universe 1 to 127.0.0.1, port-address 0. This is the default on every launch.
-- **SoundSwitch Micro** becomes available when the native plugin detects a single Micro. Allow about two seconds. Selecting it sends the current mix to physical DMX after a short dark warm-up. Check fixture addresses and modes before switching. Use Blackout for a dark handover.
-- **Streaming** is the USB writer state. It cannot confirm light output at the fixture. If the cable comes out, the plugin retries and resumes the current mix when the same Micro returns. Select Art-Net to cancel recovery. If it keeps retrying, close other applications using the dongle and check its driver.
-- Only one destination runs at a time. The Micro sends a 512-slot frame with the PARs at 101, 111, 121 and 131 (10 channels) and spots at 161, 193, 225 and 257 (28 channels). All other slots are zero, including the laser and preview graphics.
+- **Art-Net** sends logical universe 1 to 127.0.0.1, Art-Net port-address 0. The launcher restores this virtual route before startup.
+- **SoundSwitch Micro** requires a valid school patch, one ready device, Stop all and Blackout. With preferMicro enabled the desk requests this automatically at startup. Otherwise open the output menu under blackout and choose Micro.
+- **Streaming** describes the writer. It cannot confirm light output. After loss, Stop all, engage Blackout, reconnect, wait for enumeration and use Retry USB if Fault is shown. Restart Live under blackout if needed.
+- Physical DMX starts at 161, 225, 257 and 193 for the four heads, 121, 101 and 111 for the PARs, 141 for Superfly and 301 for the independently inhibited Wookie. The Capture proxies cannot address USB. Check the physical patch before launch.
 - QLC+ may mark a route change as an edit. You can discard that change on exit. Even if saved, the Live launcher restores the local Art-Net route next time. Always launch through the shortcut.
 
 ## Capture cameras
@@ -24,9 +24,11 @@ Audience preview · Faded Spot project
 
 Gamma is the centered audience view at 14°. Alpha is a closer front view at 21° and Beta is the side view at 15°. Each camera has 27% bloom and 4% flare. The visualizer uses adaptive quality with a preference for detail. Use the expand arrow on a view header to switch between the large view and the four panes. Camera framing is independent of fixture optics. For this virtual rig, Positions starts at 50% Edge and 35% Zoom. Check focus at the actual throw distance when the fixtures are available.
 
-## Center laser preview
+## Center laser preview on Art-Net only
 
-With **Go live** active and the grand master above zero, click **Laser FX** under the eight fixture meters. The left column stays available on every page. The AutoLoops page also has a shortcut below the pads.
+On Micro, the separate operator panel starts disarmed. Keep it inhibited during general use. Preview rays, formulas and scores below describe the virtual destination only.
+
+With **Go live** active and the grand master above zero, click **Laser FX** under the eight fixture meters. Use a lighting page for the left fixture column. The AutoLoops page also has a shortcut below the pads.
 
 - **Auto** is the default. Start an AutoLoop to drive the laser. **Waiting** means no eligible loop is playing. **Rest** means the score has gone dark or its level has reached zero.
 - **Manual** plays the last chosen shape and opens the editor. Clicking any of the twelve shapes also starts Manual immediately. Laser level, width and direction are independent of fixture selection. Manual speed scales the top FX multiplier. In Auto, the speed buttons adjust the shared loop multiplier.
@@ -39,11 +41,11 @@ The active shape appears in the fixture column and the editor shows the seven vi
 | Cameo Wookie 200 R, ID 301 | 301–309 | [Cameo nine-channel profile](https://www.cameolight.com/en/downloads/file/id/65088370). The Live engine keeps all nine slots at zero. |
 | Capture proxy layer | 321–474 | Seven co-located Alpha Beam 700 Standard simulations, units 901–907. These addresses are reserved for rendering only. |
 
-[Capture Student Edition](https://www.capture.se/Downloads/Student-Edition-Fixtures) has no native Wookie. The seven sources at the center of the truss represent a single projector. This is an artistic preview. The scanner patterns, brightness, divergence and physical safety of a real projector cannot be inferred from it. Keep this workspace on loopback. The [import CSV](Red%20fan.csv) is for recovery only. The saved project already contains the rays.
+[Capture Student Edition](https://www.capture.se/Downloads/Student-Edition-Fixtures) has no native Wookie. The seven sources at the center of the truss represent a single projector. This is an artistic preview. The scanner patterns, brightness, divergence and physical safety of a real projector cannot be inferred from it. Keep this workspace on loopback. The saved project already contains the rays.
 
 ## Performance workspace
 
-Live · Fixture mixer · AutoLoops · Shows · [Design and verification](Console%20design.md)
+
 
 The top navigation follows the Stream Deck XL. **Live** corresponds to Home. The left fixture list, top transport, right master and bottom performance controls stay in place. The right-hand **Active layers** rows open the relevant editor. Selection changes the scope of the next edit. Master, blackout, tempo and Stop all are global.
 
@@ -107,18 +109,18 @@ Global speed runs from ¼× through 8×. In **Tempo**, set Motion, Rhythm or Col
 
 The engine saves edits to **last-mix.json** after a short idle period and on orderly exit. Recall last mix restores the previous session while stopped. Live output, momentary hits, freeze, blackout, strobe lock, roll and playback transport do not resume automatically.
 
-**Shows → Faded** or **Save The World** starts the complete QLC+ show with audio. Playback owns the rig. The live BPM does not retime the recording. **Take live** ends playback and returns to the prepared live mix. **Stop** on the active track returns to idle. Keep the two original show folders beside Live.
+**Shows → Faded** and **Save The World** use native QLC+ timecode and the original WAV. Check WAV indicates a missing or wrong-duration source. Restore the exact file and restart. During playback the sidebar shows QLC+ channel readback. The elapsed display estimates time since the start command. Take live returns to the manual mix. Stop show leaves output stopped.
 
-## Strobe preview
+## Manual strobe
 
 Leave strobe off at the school dance. Even an on-screen preview can trigger photosensitive viewers. See the [Epilepsy Foundation guidance](https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity).
 
-The Strobe dial runs from 1 to 20 Hz in 0.1 Hz steps. Tap to latch, press again to end, or hold at least 350 ms and release. Rhythm also offers Hold and Lock. The starting fixture selection is captured with live output on. Depth is adjustable from 0 to 100%. Rates above 2.5 Hz stagger the groups and moderate effective contrast. The wall follows this clock by default and can also strobe in standby. See [wall controls](Visuals.md#strobe). Verify output timing and brightness on the actual equipment before use.
+The footer dial requests 1–20 Hz in 0.1 Hz steps. Micro rounds to whole 40 Hz writer ticks. Tap to latch, press again to cancel or hold at least 350 ms and release. Depth scales the selected dimmers. The Superfly white LEDs are fixed intensity and independent of the colored derby. The wall link defaults off on new installs. Check existing settings under Visuals → Sync.
 
-Use **Rhythm → End strobe** or press the locked key on any page, X-Touch **CANCEL**, blackout or Stop all to release. Strobe also ends after 1.5 seconds without console updates. Never redirect a running preview to physical devices.
+Use the locked key, XL Home → End strobe, X-Touch GROUP, SAVE or CANCEL, Blackout or Stop all to end it. The gate expires on loss of the console heartbeat.
 
 ## Controller references
 
-- [X-Touch mapping tables](X-Touch.md) and annotated photo manual. Use the full-size controller in USB MC mode. MAIN stays on grand master. Printed DROP resynchronizes the clock. TOUCH fires the lighting drop.
+- [X-Touch mapping tables](X-Touch.md). Use the full-size controller in USB MC mode. MAIN stays on grand master. Printed DROP resynchronizes the clock. TOUCH fires the lighting drop.
 - [Stream Deck XL pages and installation](../Stream%20Deck%20XL/Guide.md). Top right always blacks out. Bottom left always stops. Tap BPM stays at bottom right. The neighboring key is Resync except on AutoLoops, where it selects Hold. The X-Touch handles continuous changes and the XL handles cues and selections.
-- [Patch, checks and hardware commissioning](Handover.md). Keep the virtual rig on loopback until fixture personalities, aiming, output limits and venue procedures are verified.
+- See the physical patch and commissioning checklist in the distribution Documentation folder.

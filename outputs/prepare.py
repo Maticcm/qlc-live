@@ -20,10 +20,10 @@ if '--install' in sys.argv:
   song=ROOT/name/(name+'.wav')
   text=text.replace('>../'+name+'/'+song.name+'</Source>','>'+escape(song.as_posix())+'</Source>')
  workspace.write_text(text,encoding='utf-8')
-live.check_patch()
+live.check_patch(repair='--install' in sys.argv)
 tree=ET.parse(workspace)
 tracks=tree.findall('.//{*}Source')
-assert len(tracks)==2
+if len(tracks)!=2:raise RuntimeError('Expected two audio tracks')
 for node in tracks:
  path=(workspace.parent/node.text).resolve()
  with wave.open(str(path)) as wav:assert wav.getnframes()>wav.getframerate()*180
@@ -35,6 +35,8 @@ with zipfile.ZipFile(profile) as z:
  for page in pages:assert len(json.loads(z.read(page))['Controllers'][0]['Actions'])==32
 print('Stream Deck XL profile verified. 10 pages, 320 key positions.')
 m=Mixer()
+if m.s['mediaErrors']:raise RuntimeError('Restore both original show WAV files.')
+if not m.s['patchReady']:raise RuntimeError('Check the calibration in Live/physical.json.')
 assert m.preview and not m.s['strobing']
 if '--install' in sys.argv:
  import shutil
@@ -53,11 +55,11 @@ try:
  r=w.Renderer(True);d=w.Director();m,c=w.demo(d)
  c.update(spout=0,mode=0,black=0,enabled=1,hold=0,freeze=0,master=70,ceiling=85,overall=100,pattern=0)
  d.black=False;d.phase=1.;d.frozen=False;d.dt=1/60
- for i in range(23,33):
+ for i in range(len(library)):
   d.current=i
   r.render(d,c,(640,360),i%2==0)
  r.ctx.finish()
  assert r.ctx.error=='GL_NO_ERROR' and max(r.out[2].read(components=3))>0
- print('LED wall verified. Ten production scenes rendered offscreen.')
+ print('LED wall verified. All 33 scenes rendered offscreen.')
 finally:g.terminate()
 print('Console checks passed.')

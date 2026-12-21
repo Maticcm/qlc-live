@@ -2,11 +2,15 @@
 
 A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wall, 24 AutoLoops, a Behringer X-Touch surface, a ten-page Stream Deck XL profile and two timecoded workspaces. This edition runs independently of Capture.
 
-**The public repository contains source code.** The private transfer kit contains the tested application binaries and local music files. To use that kit on Windows 11 x64, run **INSTALL.cmd** in its root as the normal desktop user. The installer finds Python 3.12 x64 or downloads the signed 3.12.10 installer. It creates a private environment, checks both tracks, runs the GPU check and adds a **QLC Live** shortcut.
+**Existing school installation** • Close QLC+ and exit Stream Deck, then run [Update.cmd](installer/Update.cmd) from a checkout or use [Update.ps1](installer/Update.ps1) by itself. See [update and rollback](Documentation/Updates.md). This updates the current Windows x64 per-user kit. For a new PC, run INSTALL.cmd in the private transfer kit. Python 3.12 x64 is detected or downloaded by the installer. Music, credentials, the QLC+ application, graphics dependencies and vendor installers are private.
+
+[Quality report](QUALITY_REPORT.md) · [Issue register](QUALITY_AUDIT.md) · [Control inventory](Documentation/Inventory.md) · [Regression results](Documentation/Regression.md) · [Physical checklist](Documentation/Commissioning.md)
 
 ## Run the desk
 
-Start with the desktop shortcut. Opening the QXW file in a stock QLC+ installation skips the Python controller and custom UI. Use **Live** for performance, **Visuals** for the GPU wall and **Shows** for synchronized playback. Strobe starts off. Full depth can produce full-screen flashes. The tested patch uses four spots, four PARs and a simulated laser. Each launch starts on localhost Art-Net port-address 0. Open **Art-Net / DMX** at the top right of any page. A connected SoundSwitch Micro appears automatically. Choose **SoundSwitch Micro** to send the current mix to USB. Selecting Art-Net closes USB. The same Micro reconnects automatically while selected. Confirm the actual fixture modes and addresses before enabling physical output. The USB path sends only the eight patched lights and zeros the simulated laser and all other slots. Physical DMX and hot-plug behavior still need hardware verification.
+Use the QLC Live shortcut. Opening Live.qxw alone bypasses the controller. **Live** runs the desk, **Shows** starts native timecode, and **Visuals** controls the wall. QLC+ sends the logical patch on loopback Art-Net port-address 0. The school profile can select a single ready Micro at startup with the rig stopped under blackout. Switching to USB requires Stop all and Blackout. A failed Micro needs operator recovery. Streaming does not prove optical output.
+
+The [physical rig](Documentation/Physical%20DMX%20Patch.md) has four moving heads, three PARs, Superfly and a separately inhibited Wookie. Strip 8 feeds the colored derby only when explicitly enabled. The physical laser never follows preview graphics or AutoLoops. Use the school plugin built from this tree. The historical MicroV2 updater, SHOW-PC handoff, legacy DJ Lighting project and standalone show launchers predate this release. Do not install those over Live.
 
 - [Operator guide](outputs/Live/Operator%20guide.md) and [AutoLoop mappings](outputs/Live/AutoLoops.md)
 - [Wall controls](outputs/Live/Visuals.md) and [scene director](outputs/Live/director.py)
@@ -25,7 +29,7 @@ $qt = (Resolve-Path work/qt/6.10.2/mingw_64).Path
 $cc = (Resolve-Path work/qt/Tools/mingw1310_64/bin).Path
 $env:PATH = "$cc;$qt/bin;$env:PATH"
 cmake -S work/plugin-build-source -B work/plugin-build -G Ninja "-DCMAKE_PREFIX_PATH=$qt" -DCMAKE_BUILD_TYPE=Release
-cmake --build work/plugin-build --target soundswitch soundswitch_protocol_tests ss_smoke
+cmake --build work/plugin-build --target soundswitch school_test school_replay soundswitch_protocol_tests ss_smoke
 Copy-Item work/plugin-build/soundswitch/soundswitch.dll outputs/App/Plugins
 & work/plugin-build/soundswitch/soundswitch_protocol_tests.exe
 & work/plugin-build/soundswitch/soundswitch_plugin_smoke_tests.exe (Resolve-Path outputs/App/Plugins/soundswitch.dll).Path --allow-no-hardware
@@ -45,9 +49,9 @@ Pop-Location
 ```
 
 5. For a development run, use `outputs/Check system.cmd` after copying `outputs/App/qml/QtQuick/Controls/Basic` into `outputs/App/QtQuick/Controls/Basic`, or run `& $py -X utf8 outputs/prepare.py --install` in a **local working copy**. That mode resolves music paths for the current machine. Keep the relative paths in version control. Launch `outputs/Start Live.cmd`. The app uses localhost ports 18490, 18494 and 18495. Avoid competing instances. Keep controller session files private.
-6. For separate installation media, use a clean populated tree before the first launch. Place the signed Stream Deck 7.5.1.22901 MSI and Microsoft Visual C++ x64 14.44.35211 runtime under `installer/Packages` as `StreamDeck.msi` and `VC_redist.x64.exe`. Review the hashes in Setup.ps1 if you build different binaries. Run `py -3.12 installer/build_media.py`. The builder creates Lighting.zip and updates the kit hash in Setup.ps1. Keep private media off GitHub.
+6. For separate installation media, use a clean populated tree before the first launch. Place the signed Stream Deck 7.5.1.22901 MSI and Microsoft Visual C++ x64 14.44.35211 runtime under `installer/Packages` as `StreamDeck.msi` and `VC_redist.x64.exe`. Review the hashes in Setup.ps1 if you build different binaries. Run `py -3.12 installer/build_media.py`. Use the tested native DLL hash or verify a fresh build and pin its digest first. The builder creates Lighting.zip and updates the kit hash in Setup.ps1. Keep private media off GitHub.
 
-The X-Touch uses MC over USB. Use the plugin-installed **QLC Live XL** profile to enable two-way page control. The supplied native SoundSwitch module uses WinUSB. Test hardware separately in an appropriate workspace before considering physical use. The laser simulation is a preview only.
+The X-Touch uses MC over USB. Use the plugin-installed **QLC Live XL** profile to enable two-way page control. The supplied native SoundSwitch module uses WinUSB. Test hardware separately in an appropriate workspace before considering physical use. See the commissioning checklist before connecting any output.
 
 ## Source and notices
 

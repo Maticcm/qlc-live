@@ -1,0 +1,36 @@
+# QLC Live 1.5 · release candidate
+
+**Software regression passed. Event sign-off remains open.** Compared with 9d32574 on Windows x64, QLC+ 5.3.0 and an RTX 3080. [Issue register](QUALITY_AUDIT.md) · [Test record](Documentation/Regression.md) · [Inventory](Documentation/Inventory.md) · [Update](Documentation/Updates.md) · [Commissioning](Documentation/Commissioning.md)
+
+## Decisions and evidence
+
+- 27 entries. 23 confirmed issues corrected and rechecked at the software, simulation or document level. One visual refinement compared by eye. Three open observations concern vendor diagnostics, receive timing and host reload.
+- The two P0 fixes prevent a stale transient cue from relighting zero output and stop pan data alone from enabling Superfly white. Native replay and zero-input assertions passed. Physical performance is unverified.
+- Desk startup checks conflicts before touching QLC+. Invalid recalls and malformed controls no longer disrupt running loops. The affected show is unavailable if its audio is missing or damaged. AutoLoops start at their own musical origin. The wall link defaults off for a new configuration. Explicit choices survive migration.
+- Both muted shows completed under QLC+ with 1,593 sampled readbacks. The initial repair exposed a remaining QML meter suppression during playback. After correcting that branch the second pass showed fixture color, level, track position and tempo. A stopped output and blackout produced zero sampled levels.
+- The XL simulator initially failed, then passed after feedback settling, updated mapping assertions and regenerated graphics. The real host reported a restart but retained its prior process. Restart Stream Deck through the tray before relying on 1.5. Controller devices, USB output, production displays and audio latency were not tested physically.
+- Isolated installation, update, rollback on a deliberately missing WAV and checksum rejection passed. Private media, calibration and session files are excluded from the public update. The full installation kit remains private.
+
+## Measurements
+
+| Measurement | Baseline | Updated |
+|---|---:|---:|
+| Startup to UI probe, including 500 ms settle | 2.594 s | 2.632 s |
+| 100 local control requests, median / p95 | 1.038 / 1.340 ms | 0.996 / 1.419 ms |
+| QLC+ and controller CPU, median | 56.2% / 4.7% in capture pass | 13.8% / 6.1% during playback |
+| QLC+ and controller working set | 252 / 44 MiB in capture pass | 201–202 / 46–47 MiB during playback |
+
+The CPU and memory rows use different workloads and cannot establish an improvement. CPU is expressed relative to one logical core. Timing is local request/response, without fixture latency. During playback the wall reported median 60 fps, 16.67 ms frame time and 0.16 ms GPU time. System GPU load was about 35% median with other applications present. These samples do not demonstrate event-length thermal or memory stability.
+
+The screenshot harness observed 1,130 loopback packets with p95 gap 47.46 ms and max 136.81 ms. A separate blocking receiver without screenshot traffic captured 1,296 packets at 50.1/s, median 19.92 ms, p95 21.78 ms and max 64.14 ms. All packets in that second capture used address 0 and 512 channels with the preview laser block dark. The tail requires show-PC measurement. Neither test measured a physical DMX bus.
+
+## Rendered comparisons
+
+Same 1366×720 console area in a private QLC+ test copy. Frame content varies with the running cue. Original controls, status and typography are visible at full size.
+
+| Before | After |
+|---|---|
+| ![Show with blank fixture meters](Documentation/QA/show-before.png) | ![Updated timecode and live fixture feedback](Documentation/QA/show-after.png) |
+| ![Rhythm and undersized legend](Documentation/QA/rhythm-before.png) | ![Rhythm with clearer labels and selection](Documentation/QA/rhythm-after.png) |
+
+See [remaining test boundaries](Documentation/Regression.md#outstanding-coverage). Historical commissioning notes are preserved separately from this release.

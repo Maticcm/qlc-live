@@ -6,9 +6,9 @@ uid='local.qlc.livexl'
 d=Path(uid+'.sdPlugin')
 name='QLC Live XL'
 m=json.loads((d/'manifest.json').read_text(encoding='utf-8-sig'))
-m.update(Version='1.4.0.0',CategoryIcon='images/category')
+m.update(Version='1.5.0.0',CategoryIcon='images/category')
 m['Actions'][0]['States']=[dict(Image='images/offline',TitleAlignment='top',FontSize=17,TitleColor='#ffbe58',FontStyle='Bold')]
-m['Description']='Live control and feedback for the QLC+ eight-fixture virtual console.'
+m['Description']='Live control and feedback for the QLC+ Live console and school rig.'
 (d/'manifest.json').write_text(json.dumps(m,indent=2))
 def guid(n):return str(uuid.uuid5(uuid.NAMESPACE_URL,uid+'/'+str(n))).upper()
 root=guid('root')+'.sdProfile/'

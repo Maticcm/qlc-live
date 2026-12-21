@@ -6,7 +6,7 @@ Open [Start Live.cmd](Start%20Live.cmd) in this directory. This transfer edition
 
 ## Show bank
 
-Watch ten cue studies with audio | Motion strips | Still gallery
+
 
 **Show** contains ten scenes. **Spaces**, **Matter** and **Orbit** narrow the selection. **Archive** keeps the original 23 looks available for manual use and custom assignments. Autopilot chooses from nine production scenes. Marquee stays manual. The arrows cycle within the current bank of new or archived looks.
 
@@ -18,9 +18,9 @@ Watch ten cue studies with audio | Motion strips | Still gallery
 
 ## Strobe
 
-The bottom strip controls the shared clock from **1 to 20 Hz** in 0.1 Hz steps. Drag the dial or use the wheel. Tap Strobe to latch, tap again to stop, or hold for at least 350 ms and release. **Rhythm** also has separate Hold, Lock and End controls.
+The bottom strip sets the requested 1–20 Hz clock and depth. Only its manual strobe key starts the effect. XL and X-Touch can cancel it.
 
-**Visuals > Sync > Wall strobe link** is enabled by default. In standby the button reads **Wall strobe** and affects only Program. With live output and a selection it also affects the captured fixtures in the local Capture simulation. Preview is a clean source audition. Check Program or the separate LED window. **Strobe depth** directly sets overlay opacity from 0% (clear) to 100% (solid) at every rate. Lighting FX adjusts scene responses separately. The wall master, overall level, ceiling and blackout still apply. Each flash adds one solid colour layer over the whole active image, including dark areas. The scene keeps moving underneath. The overlay samples the brightest selected light at each rising edge and holds that RGB for the flash. This follows the captured fixture selection and AutoLoop colours even when **Follow colour** is off. In standby the selected fixture colour is used without its dimmer. The first selected fixture supplies the timing reference. The other fixtures can still be staggered at higher rates. Only the background is smoothed. The on and off frames use the same underlying animation, so the colour leaves no afterimage in the renderer. At 100% this can produce full-screen flashes. Start with low depth when previewing. Blackout, a frozen image, test patterns, zero level or an active timecoded show prevent a normal live wall response. Disable the link for fixture-only use.
+**Visuals → Sync → Wall strobe link** defaults off on fresh installs. Existing explicit settings are preserved. When linked, the manual gate places the brightest selected logical color over Program at the requested depth. Preview stays clean. Wall black, zero master, freeze, the brightness cap and test patterns have priority. A Micro rounds rates to its writer clock, so optical timing and wheel colors may differ. Leave the link off for general school use.
 
 ## Operate
 
@@ -51,5 +51,5 @@ The bottom strip controls the shared clock from **1 to 20 Hz** in 0.1 Hz steps. 
 
 - [Scene catalogue and settings](wall.py) · [Creative director](director.py) · [OpenGL renderer](render_wall.py) · [Show scenes](hero.glsl) | [GPU geometry](hero.py) | [Archive](visual.glsl) · [Output pass](compose.glsl) · [Workspace](Visuals.qml) · [Audio features](analysis_wall.py).
 - The production bank uses hero.py and hero.glsl. [Offline capture script](review_wall.py) renders all ten music studies using the local WAV files and ffmpeg. It replaces the clips and frame strips when run. Ratings and poster frames in the gallery belong to this reviewed version.
-- Verified all 24 loop mappings over 109 simulated bars including queue, hold, return, assignment and blackout behavior. Offscreen 60 Hz renders at 1, 6, 11.1, 18.5 and 20 Hz matched a direct blend at 0%, 25%, 73% and 100% depth. The monitor refresh rate determines which samples are visible. Tests included cyan spot and blue PAR selection, changing the leading colour on a new flash, and blackout. The local console accepted 20 Hz without starting a strobe. The 30 Hz desk monitor can alias fast motion. Evaluate the actual Program output separately.
+- The regression run verifies the 24 loop scores and the hidden renderer test covers all 33 presets. See the quality report for measurement limits.
 - Earlier archive checks on the RTX 3080 used a hidden 7,200-frame 1080p simulation, all 23 visuals and ten transitions, black-frame checks, synthetic 120 BPM audio, local QLC+ channel reads, live Preview/GO, freeze and blackout, independent master scaling, a forced renderer restart in standby, and a local Spout sender/receiver colour test. The accelerated simulation is not an event-length endurance test. No physical fixtures, wall, mixer feed, exclusive-mode audio, hot unplug or audience safety were validated.

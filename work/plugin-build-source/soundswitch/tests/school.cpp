@@ -42,6 +42,10 @@ int main() {
     CHECK(!cue.update(true,{},now));
     CHECK(cue.update(true,values,now));
     cue.apply(sample,now);
+    CHECK(!sample[300] && !cue.active);
+    sample[167]=1;
+    CHECK(cue.update(true,values,now));
+    cue.apply(sample,now);
     CHECK(sample[300]==192 && sample[302]==8 && sample[308]==64);
     sample.fill(0);
     cue.apply(sample,now+std::chrono::milliseconds(181));
@@ -82,6 +86,10 @@ int main() {
     sample.fill(0);
     gate.apply(sample,now);
     CHECK(sample[144]==0); // Blackout cannot be relit by the gate.
+    sample[160]=42;
+    sample[231]=200;
+    gate.apply(sample,now);
+    CHECK(!sample[144]);
     sample[167]=100;
     gate.apply(sample,now);
     CHECK(sample[144]==189 && sample[140]==0);

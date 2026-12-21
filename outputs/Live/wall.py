@@ -40,11 +40,11 @@ maps=dict(pulse=[23,10,9,3,20,112],chase=[8,1,16,1,35,135],sweep=[0,0,9,0,95,210
           colour=[0,0,0,0,22,92],dimmer=[45,0,0,0,40,120],laser=[5,0,7,0,55,180],scatter=[6,1,12,1,30,165])
 defaults=dict(enabled=1,black=0,auto=1,hold=0,freeze=0,live=25,cue=23,transition=0,duration=1600,master=71,
  ceiling=82,overall=100,speed=100,contrast=100,complexity=63,scale=100,rotation=0,camera=46,sync=80,follow=1,
- tint=85,direction=75,regionL=15,regionR=240,primary='57ddff',secondary='7961ff',sensitivity=78,bass=75,high=52,
- beat=38,residence=32,bias=0,style=0,echo=1,headline="DANCE",edition=1,delay=0,device=-1,endpoint="",pair=0,gain=0,buffer=2048,norm=1,quality=100,
+ tint=85,direction=75,regionL=15,regionR=112,primary='57ddff',secondary='7961ff',sensitivity=78,bass=75,high=52,
+ beat=38,residence=32,bias=0,style=0,echo=0,headline="DANCE",edition=1,delay=0,device=-1,endpoint="",pair=0,gain=0,buffer=2048,norm=1,quality=100,
  display=0,mode=0,width=1920,height=1080,left=0,top=0,fit=100,cropX=0,cropY=0,flipX=0,flipY=0,turn=0,safe=0,
  pattern=0,spout=0,linkLoops=1,bindings=[-1]*len(scores),fav=[],mapping=maps)
-limits={'live':(0,len(library)-1),'cue':(0,len(library)-1),'transition':(0,9),'duration':(100,8000),'speed':(0,250),'contrast':(50,180),
+limits={'ceiling':(0,87),'live':(0,len(library)-1),'cue':(0,len(library)-1),'transition':(0,9),'duration':(100,8000),'speed':(0,250),'contrast':(50,180),
  'scale':(25,240),'rotation':(-180,180),'residence':(12,240),'bias':(-2,2),'style':(0,4),'delay':(-120,500),
  'device':(-1,65535),'pair':(0,127),'gain':(-30,24),'buffer':(1024,8192),'width':(128,7680),'height':(64,4320),
  'left':(-20000,20000),'top':(-15000,15000),'fit':(25,300),'cropX':(0,45),'cropY':(0,45),'safe':(0,40),
@@ -64,15 +64,27 @@ class Wall:
   self.c=json.loads(json.dumps(defaults))
   if settings.exists():
    try:
-    for k,v in json.loads(settings.read_text()).items():
-     if k in self.c and type(v)==type(self.c[k]):self.c[k]=v
-   except Exception as e:log('restore',e)
+    data=json.loads(settings.read_text(encoding='utf-8-sig'))
+    if not isinstance(data,dict):raise ValueError('Expected a settings object')
+    for k,v in data.items():
+     if k not in defaults or type(v)!=type(defaults[k]):continue
+     if k=='mapping':
+      for key,row in v.items():
+       if key in maps and isinstance(row,list) and len(row)==6 and all(type(x)==int and 0<=x<=(100 if i<4 else 2000) for i,x in enumerate(row)):
+        self.c[k][key]=row
+      continue
+     if k=='bindings' and (len(v)!=len(scores) or any(type(x)!=int or not -1<=x<len(library) for x in v)):continue
+     if k=='fav':v=[x for x in v if type(x)==int and x in range(len(library))]
+     if k in ('primary','secondary') and (len(v)!=6 or any(x not in 'abcdefABCDEF0123456789' for x in v)):continue
+     if isinstance(v,int) and not limits.get(k,(0,100))[0]<=v<=limits.get(k,(0,100))[1]:continue
+     self.c[k]=v
+   except (ValueError,OSError) as e:log('restore',e)
   migrate=False
   if self.c['edition']==1 and settings.exists():
    try:
     if 'edition' not in json.loads(settings.read_text()):
-     self.c.update(echo=1,live=25,cue=23);migrate=True
-   except (ValueError,OSError):pass
+     self.c.update(live=25,cue=23);migrate=True
+   except (TypeError,ValueError,OSError):pass
   self.countEpoch=None;self.c.update(mode=0,pattern=0,spout=0,freeze=0,hold=0)
   self.c['mapping']={**json.loads(json.dumps(maps)),**self.c['mapping']}
   self.status={};self.catalog=0;self.devices=[];self.audio={};self.dirty=time.perf_counter() if migrate else 0;self.seen=0;self.poll=0;self.rev=0
@@ -84,6 +96,16 @@ class Wall:
   self.events.append([time.perf_counter(),k,x])
  def change(self,k,v,beat,bpm):
   c=self.c;now=time.perf_counter()
+  if not isinstance(k,str):return
+  if k=='bind':
+   if not isinstance(v,list) or len(v)!=2 or not all(type(x)==int for x in v):return
+  elif k=='map':
+   if not isinstance(v,list) or len(v)!=3 or not isinstance(v[0],str) or type(v[1])!=int or not isinstance(v[2],(int,float)) or not -1e9<v[2]<1e9:return
+  elif k in ('primary','secondary','headline'):
+   if not isinstance(v,str):return
+  elif k in ('star','pick'):
+   if type(v)!=int or not 0<=v<len(library):return
+  elif isinstance(c.get(k),int) and (not isinstance(v,(int,float)) or not -1e9<v<1e9):return
   if getattr(self,'showclock',None) is not None:
    beat=self.showclock;bpm=self.showrate
   if k=='restart':self.c.update(mode=0,pattern=0,spout=0);self.restart=True;self.idle=False;return
@@ -109,7 +131,7 @@ class Wall:
    if not manual and (not c['auto'] or self.pending!=-1 or self.link):return
    if manual and self.link:
     c['linkLoops']=0
-   target={'go':c['cue'],'prev':c['live']-1,'next':c['live']+1,'pick':int(v)}[k]%len(library)
+   target=v if not manual else c['cue']
    if k in ('prev','next'):
     base=self.link['id'] if self.link else c['live'];lo,hi=(23,len(library)) if base>=23 else (0,23)
     target=lo+(base-lo+(1 if k=='next' else -1))%(hi-lo)
@@ -167,14 +189,16 @@ class Wall:
   self.link=dict(id=scene,name=name,index=i,serial=serial,beat=b,part=part,bar=bar,bars=s['loopBars'][i],
    gesture=gesture,age=t-self.linkSince,sign=-1 if reverse else 1,size=size*s['loopSize']*.01,
    energy=gain,notes=notes,cut=cut)
+ def song_clock(self,show,t):
+  bpm,zero=(90,.126) if show==61 else (155,.024)
+  return bpm,(t-self.begin-zero)*bpm/60
  def packet(self,m,t):
   c=self.c;s=m.s
   show=bool(s['show']);valid=show and t-self.ext<.45 and self.ext>=self.begin
   bpm=s['bpm'];beat=m.beat+(t-m.last)*bpm/60
   elapsed=t-self.begin if show else 0
   if show:
-   bpm,zero=(90,.126) if s['show']==61 else (155,.024)
-   beat=(elapsed-zero)*bpm/60
+   bpm,beat=self.song_clock(s['show'],t)
   self.showrate=bpm;self.showclock=beat if show else None
   live=bool(m.armed and m.v[10]) and not show
   self.followLoops(m,t,live)
@@ -225,7 +249,7 @@ class Wall:
      start=time.perf_counter();self.seen=start;self.status={}
      while not self.restart:
       now=time.perf_counter()
-      if proc.returncode is not None:
+      if not self.idle and proc.returncode is not None:
        if proc.returncode==0:
         self.idle=True;self.status={};self.c.update(mode=0,pattern=0,spout=0)
        else:raise RuntimeError('exit '+str(proc.returncode))
@@ -236,7 +260,7 @@ class Wall:
         if not raw.startswith(token.encode()):continue
         self.seen=now;addr=peer
         state=json.loads(raw[32:])
-        if 'fps' in state:self.status=state
+        if 'fps' in state:self.status=state;failures=0
         if state.get('window'):self.c.update(mode=0,pattern=0,spout=0)
         if 'pick' in state:self.change('pick',state['pick'],m.beat,m.s['bpm'])
        if now-self.seen>(16 if not addr else 5):raise TimeoutError('no renderer heartbeat')
@@ -255,6 +279,10 @@ class Wall:
     if proc and proc.returncode is None:
      try:proc.kill();await proc.wait()
      except OSError:pass
+   if failures>=3 and not self.restart:
+    self.idle=True
+    while not self.restart:await asyncio.sleep(.2)
+    failures=0
    if not self.restart:await asyncio.sleep(min(15,1+failures))
    self.idle=False
 

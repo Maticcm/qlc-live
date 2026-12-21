@@ -27,7 +27,7 @@ function pad(i){return {label:loops[i],icon:icons[i],k:'loop',x:i,tone:[mint,vio
 start()
 key('AutoLoops','infinity','page',9,ice)
 row.push(pad(0),pad(9),pad(11))
-key('Hit','sun','flash',[9,1],gold);key('Disabled','zap','smartGate',['xl',1],red)
+key('Hit','sun','flash',[9,1],gold);key('End strobe','zap-off','strobeOff',0,red)
 key('Clear FX','eraser','clear',0,red);key('End roll','octagon','endPulse',0,red)
 key('Presets','layers','page',8,mint)
 list('look','Vocal Break Build','mic-vocal eclipse trending-up',[1,2,3]);roll()

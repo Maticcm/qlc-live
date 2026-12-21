@@ -114,7 +114,7 @@ class Loops:
   self.s=s
   self.base=[None]*8;self.holds={};self.presses={};self.pending=[None]*8
   self.prev=[None]*8;self.fade=[None]*8
-  self.clock=0.;self.serial=0
+  self.clock=0.;self.serial=0;self.origins={}
   self.centers=[None]*4
   self.wallNotes=[None]*8
   s.update(loopAim=[{} for _ in range(4)])
@@ -172,6 +172,8 @@ class Loops:
   limits={'loopRate':(0,4),'loopSize':(0,100),'loopEnergy':(0,100),'loopPhase':(0,100),'loopFade':(100,1600),'loopRelease':(0,1600),'loopQuant':(0,2),'loopMode':(0,1),'loopReverse':(0,1),'loopBank':(0,1)}
   if k in limits and type(x)==int:s[k]=clamp(x,*limits[k])
  def tick(self,beats):self.clock+=beats*2**(self.s['loopRate']-2)
+ def position(self,item):
+  return self.clock-self.origins.get(item[2],0.)
  def resolve(self,i,beat,now):
   s=self.s
   item=self.pending[i]
@@ -182,6 +184,14 @@ class Loops:
    if mask>>i&1:
     if beat>=h[1]:a=h
     else:pending=h
+  # Store the origin at the resolved beat, compensating the first frame's overshoot.
+  if a and a[2] not in self.origins:
+   self.origins[a[2]]=self.clock-max(0.,beat-a[1])*2**(s['loopRate']-2)
+  if i==7 and len(self.origins)>48:
+   keep=[*self.base,*self.pending,*[h for _,h in self.holds.values()]]
+   for _,targets in self.presses.values():
+    for original,queued,_ in targets.values():keep.extend((original,queued))
+   self.origins={x[2]:self.origins[x[2]] for x in keep if x and x[2] in self.origins}
   s['queued'][i]=pending[0] if pending else -1
   s['loops'][i]=a[0] if a else -1
   if i<4 and not a and not pending:
@@ -193,7 +203,7 @@ class Loops:
   return a
  def apply(self,i,l,item,now):
   s=self.s;k=item[0]
-  b=self.clock+4*s['loopPhase']/100
+  b=self.position(item)+4*s['loopPhase']/100
   aim,motion,speed,offset,rev,scale,bar,part=phrase(k,b,i)
   amp,c=accent(k,b,i,bool(s['loopReverse']),bar,part)
   self.wallNotes[i]=(b,amp,bar,part,rev ^ bool(s['loopReverse']),scale)

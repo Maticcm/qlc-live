@@ -113,15 +113,15 @@ Rectangle {
  readonly property bool linked:stats.fps!==undefined
  readonly property var banks:["Show","Spaces","Matter","Orbit","Archive","★","Recent"]
  readonly property var labels:["Energy","Ambient","Low","Medium","High","Peak"]
- readonly property var groupMasks:[255,15,240,51,204,102,153,85,170]
- readonly property var groupNames:["All","Spots","PARs","Left","Right","Inner","Outer","Odd","Even"]
+ readonly property var groupMasks:[255,15,112,51,76,6,9,85,170,128,240,204,102,153]
+ readonly property var groupNames:["All","Spots","PARs","Left","Right","Inner","Outer","Odd","Even","FX only","PARs + FX","Right + FX","Mid strips","Edge strips"]
  readonly property var starred:c.fav||[]
  readonly property var choices:ready?(filter===6?history:names.map((n,i)=>i)).filter(i=>{
   let f=i<23?4:[23,28,30,32].includes(i)?1:[25,27,29].includes(i)?2:3
   return ((filter===0&&i>=23)||filter===6||filter===f||(filter===5&&starred.includes(i)))&&(!energy||(energy>=levels[i][0]&&energy<=levels[i][1]))&&names[i].toLowerCase().includes(search.text.toLowerCase())
  }):[]
  function edit(k,x,drag=false){
-  if(k!=="star"&&k!=="map")ops=ops.filter(a=>a[0]!==k)
+  if(drag&&k!=="map")ops=ops.filter(a=>a[0]!==k)
   if(k==="map")ops=ops.filter(a=>a[0]!=="map"||a[1][0]!==x[0]||a[1][1]!==x[1])
   ops.push([k,x]);edits++
   if(drag){if(!flush.running)flush.start()}else poll()
@@ -173,7 +173,14 @@ Rectangle {
  component B:Rectangle{
   id:b;property string label:"";property color tone:v.mint;property bool lit:false;property int fs:14
   signal go()
-  width:82;height:34;radius:2;opacity:enabled?1:.35
+  width:82;height:34;radius:2;opacity:enabled?1:.44
+  activeFocusOnTab:visible&&enabled
+  Accessible.role:Accessible.Button
+  Accessible.name:label
+  border.width:activeFocus?2:0
+  border.color:v.paper
+  Keys.onSpacePressed:event=>{if(!event.isAutoRepeat)go()}
+  Keys.onReturnPressed:event=>{if(!event.isAutoRepeat)go()}
   color:lit||hit.pressed?tone:hit.containsMouse?"#484d54":"#34373c"
   T{anchors.fill:parent;anchors.margins:3;text:b.label;color:b.lit||hit.pressed?v.ink:b.tone===v.mint?v.paper:b.tone;font.pixelSize:b.fs;horizontalAlignment:Text.AlignHCenter;fontSizeMode:Text.HorizontalFit;minimumPixelSize:11}
   MouseArea{id:hit;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.PointingHandCursor;onPressed:b.go()}
@@ -184,6 +191,12 @@ Rectangle {
   property int submitted:0;property int shown:slide.pressed||submitted>v.ack?temp:val
   property var apply:function(n){v.edit(f.key,n,true)}
   width:200;height:43
+  Accessible.role:Accessible.Slider
+  Accessible.name:label
+  activeFocusOnTab:visible&&enabled
+  Keys.onLeftPressed:slide.set(shown-1)
+  Keys.onRightPressed:slide.set(shown+1)
+  Rectangle{anchors.fill:parent;visible:f.activeFocus;color:"transparent";border.color:v.quiet}
   T{height:20;text:f.label;color:v.quiet;font.pixelSize:14}
   N{height:20;width:parent.width;horizontalAlignment:Text.AlignRight;text:f.shown+f.unit;color:v.paper}
   Rectangle{y:28;width:parent.width;height:5;color:v.ink
@@ -219,9 +232,10 @@ Rectangle {
   color:v.ink;height:36;width:99
   T{x:7;height:36;text:num.title;color:v.quiet;font.pixelSize:13}
   TextInput{x:29;width:parent.width-34;height:36;text:String(v.c[num.key]||0);font.family:"Consolas";font.pixelSize:15;selectByMouse:true;color:v.paper
-   validator:IntValidator{bottom:-20000;top:20000}
+   validator:IntValidator{bottom:num.key==="width"?128:num.key==="height"?64:-20000;top:num.key==="width"?7680:num.key==="height"?4320:20000}
    horizontalAlignment:TextInput.AlignRight;verticalAlignment:TextInput.AlignVCenter
-   onEditingFinished:{v.edit(num.key,Number(text));focus=false}
+   onEditingFinished:{if(acceptableInput)v.edit(num.key,Number(text));else text=String(v.c[num.key]||0);focus=false}
+   Keys.onEscapePressed:{text=String(v.c[num.key]||0);focus=false}
   }
  }
  component Monitor:Rectangle{
@@ -371,7 +385,7 @@ Rectangle {
     Switch{y:146;key:"linkLoops";width:168;label:"Link AutoLoops"}
     N{x:183;y:153;width:235;text:v.stats.loop?"Playing   "+v.stats.loop:v.c.linkLoops?"Ready on loop launch":"Manual scenes"}
     Step{y:194;span:422;items:v.desk&&v.desk.loopNames?v.desk.loopNames:[];selected:v.loopIndex;onChoose:n=>v.loopIndex=n}
-    N{y:239;width:422;color:v.blue;text:v.mapped>=0?"Custom   /   "+v.names[v.mapped]:"Score   /   "+((v.defaults[v.loopIndex]||[]).map(i=>v.names[i]).filter((n,i,a)=>i===0||n!==a[i-1]).join(" → "))}
+    N{y:239;width:422;elide:Text.ElideRight;color:v.blue;text:v.mapped>=0?"Custom   /   "+v.names[v.mapped]:"Score   /   "+((v.defaults[v.loopIndex]||[]).map(i=>v.names[i]).filter((n,i,a)=>i===0||n!==a[i-1]).join(" → "))}
     B{y:266;width:247;label:"Assign cue   /   "+(v.names[v.c.cue]||"");tone:v.gold;onGo:v.edit("bind",[v.loopIndex,v.c.cue])}
     B{x:254;y:266;width:168;label:"Restore score";enabled:v.mapped>=0;onGo:v.edit("bind",[v.loopIndex,-1])}
     N{y:312;width:422;font.pixelSize:13;text:"GO overrides a playing loop. Relink here to follow."}
@@ -393,7 +407,7 @@ Rectangle {
     N{x:140;y:313;text:"Esc → window   "+(v.stats.render||[]).join(" × ")}
    }
    Rectangle{y:399;width:450;height:189;color:"#191b1e"
-    N{x:12;y:8;width:305;text:(v.desk?v.desk.audioState:"")+"   "+(v.desk?v.desk.audioDevice:"");font.pixelSize:13}
+    N{x:12;y:8;width:300;elide:Text.ElideRight;text:(v.desk?v.desk.audioState:"")+"   "+(v.desk?v.desk.audioDevice:"");font.pixelSize:13}
     N{x:321;y:8;text:(v.desk&&v.desk.audioState==="tracking"?v.desk.audioBpm:"—")+" BPM  "+Math.round(100*(v.audio.confidence||0))+"%";color:v.blue;font.pixelSize:13}
     Canvas{id:scope;x:12;y:31;width:298;height:49
      onPaint:{

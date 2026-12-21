@@ -1,12 +1,17 @@
 from pathlib import Path
-import asyncio, sys, time, tempfile, shutil
+import asyncio, sys, time, tempfile
 sys.path.insert(0,str(Path('../../outputs/Live').resolve()))
 import mix
 async def run():
  with tempfile.TemporaryDirectory(dir='.') as tmp:
   d=Path(tmp).resolve()
   mix.lastMix=d/'snapshot.json'
+  mix.memory=d/'memory.json'
+  mix.custom=d/'colors.json'
   m=mix.Mixer()
+  mix.show_media=lambda _:{}  # Simulated transport, no WAV playback.
+  m.s['mediaErrors']={}
+  m.act('storeScene',0)
   act=m.act
   def edit(k,x=0):
    if k=='simulateRotate':

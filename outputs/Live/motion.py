@@ -127,7 +127,7 @@ class Travel:
             goal=p.copy()
         else:
             self.elapsed+=dt
-            u=min(1.,self.elapsed/self.duration)
+            u=min(1.,self.elapsed/self.duration) if self.duration else 1.
             if u<1 and not freeze:
                 # A continuous handoff to a moving destination, including the
                 # outgoing velocity. Repeated XY drags track the latest point.

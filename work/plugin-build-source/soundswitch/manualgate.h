@@ -30,8 +30,10 @@ struct ManualGate {
         // On this unit 9/189 followed the gate. 0/180 and 0/255 missed
         // pulses. Lead by one writer tick to match measured lens transitions.
         const int whitePhase=period>=8 ? (step+1)%period : step;
-        if (whiteBank &&
-            std::any_of(frame.begin(),frame.end(),[](auto b){return b!=0;}))
+        bool lit=false;
+        for (int i=0;i<8;++i)
+            if ((mask & (1<<i)) && frame[masters[i]-1]) lit=true;
+        if (whiteBank && lit)
             frame[144]=whitePhase<period/2 ? 189 : 9;
         for (int i=0;i<8;++i) {
             if (!(mask & (1<<i))) continue;

@@ -127,7 +127,7 @@ def render(m,now,out):
  t=m.laserClock
  if item:
   k=item[0]
-  b=m.auto.clock+4*s['loopPhase']/100
+  b=m.auto.position(item)+4*s['loopPhase']/100
   bar=floor(b/4)%BOOK[k][1]
   part=bar*len(BOOK[k][4])//BOOK[k][1]
   p=CUES[k][bar]

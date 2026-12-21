@@ -31,8 +31,11 @@ struct OperatorCue {
         active=true;
         return true;
     }
-    void apply(std::array<std::uint8_t,512> &frame, Clock::time_point now) const {
-        if (!valid(now)) return;
+    static bool dark(const std::array<std::uint8_t,512> &frame) {
+        return std::none_of(frame.begin(),frame.end(),[](auto b){return b!=0;});
+    }
+    void apply(std::array<std::uint8_t,512> &frame, Clock::time_point now) {
+        if (!valid(now) || dark(frame)) { clear(); return; }
         frame[300]=192;
         frame[301]=0;
         frame[302]=std::uint8_t((value[0]-1)*8);

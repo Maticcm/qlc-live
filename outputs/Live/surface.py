@@ -66,7 +66,7 @@ def matches(s, k, v):
     for i, l in enumerate(s['lanes']):
         if not s['mask'] >> i & 1 or (i >= 4 and k in HEADS): continue
         if k == 'pair':
-            if (l['a'], l['b']) != pair: return False
+            if l['blend'] < 2 or (l['a'], l['b']) != pair: return False
         elif l.get(k) != v or (k == 'aim' and l['xy'] is not None): return False
     return bool(s['mask'] & (15 if k in HEADS else 255))
 
@@ -209,7 +209,6 @@ class Surface(legacy.XTouch):
                 self.sent.pop(('m',i),None)
             return
         if not down:
-            if n==79: act('gate',0)
             if n in self.held:
                 j,handle = self.held.pop(n)
                 if self.m.flash.get(j) is handle: act('flash',[j,0])
@@ -227,6 +226,7 @@ class Surface(legacy.XTouch):
             k,v = row(b,n,s)
             if k in ('reverse','mirror'): v = int(not matches(s,k,v))
             act(k,v)
+            if k=='pair': act('blend',2)
         elif n<32: act('select',n-24)
         elif n<40: act('group',n-32)
         elif 54<=n<62: act('color',s['colors'][n-54+8*int(b==2)])

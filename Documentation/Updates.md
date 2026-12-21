@@ -1,0 +1,28 @@
+# Updating the school PC to QLC Live 1.5
+
+Use the Windows account that runs the show. The updater is for the private Windows x64 QLC Live 5.3.0 school kit with a complete runtime, local media, Live/physical.json and the original application layout. A Git checkout alone cannot run the desk. A development installation with Capture uses different paths.
+
+1. Stop all output, engage blackout, leave the workspace on loopback Art-Net, close QLC+ and exit Stream Deck through the system tray. Let Live finish saving.
+2. Run **installer/Update.cmd** from the updated checkout or the new kit. To use only [Update.ps1](https://raw.githubusercontent.com/Maticcm/qlc-live/main/installer/Update.ps1), save it in an empty directory and run the first command below there. The second command selects a specific installed folder if several copies exist.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Update.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Update.ps1 -Root "D:\QLC Live"
+```
+
+3. Wait for **Verified QLC Live 1.5**. Start Stream Deck, select the plugin-provided QLC Live XL profile and launch the QLC Live shortcut. If the plugin was absent, open the supplied .streamDeckPlugin first. A previously imported static profile may still display the old layout. The plugin-provided profile supports page following. Keep the existing personal profiles.
+4. Check the output route before taking live. The updater preserves the existing preferMicro setting. Complete the [commissioning checks](Commissioning.md).
+
+The desktop QLC Live shortcut takes precedence over the default folder under LocalAppData/Programs. Use -Root if the intended shortcut is dated. The script prefers the adjacent QLC-Live-1.5.zip. Without it, it fetches the archive from this repository. For offline use copy the matching PS1 and ZIP together. SHA-256 is checked before extraction. No elevation, driver installation, permanent execution-policy change or Python download is needed for an update.
+
+### Recovery
+
+- A checksum error means the ZIP and script do not match. Obtain both from the same commit. A missing dependency or mismatched QLC+ executable requires the complete private school kit.
+- If the route needs repair, close all senders and launch the original Live shortcut in isolation to restore the known loopback patch. Close cleanly before retrying. Do not edit the fixture addresses to bypass the check.
+- Files replaced during the update are backed up in `Backups/Pre-1.5-…` inside the installation. Failure during installation or validation runs a file rollback. Abrupt power loss or locked files can interrupt rollback. Keep the backup until commissioning is complete.
+- To revert after success, close both apps. Copy the contents of the backup's app folder back over the installation and the plugin folder over `%APPDATA%\Elgato\StreamDeck\Plugins\local.qlc.livexl.sdPlugin`. Consult changes.json for newly added files without predecessors. Preserve local changes before removing any such file.
+- The update changes application code, the project-built SoundSwitch module, XL files and manuals. It excludes the workspace, media, calibration, memories, saved mix, custom colors, wall settings, credentials and unrelated Elgato profiles. Keep custom source edits under version control. The backup includes changed source files.
+
+### Release build
+
+Rebuild the plugin and profile with work/xl/pack.py. After independently verifying and pinning the native build in Setup.ps1, run `py -3.12 installer/build_update.py path\to\soundswitch.dll`. Commit the generated archive and matching Update.ps1 together. For a fresh installation use the separate private INSTALL.cmd kit. Re-running that installer with a different kit hash keeps the old installation and makes a separate folder. Use Update for an in-place upgrade.

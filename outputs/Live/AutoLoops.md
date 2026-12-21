@@ -1,10 +1,12 @@
-# Live performance · AutoLoops and XL 1.4
+# Live performance · AutoLoops and XL 1.5
 
 [Start Live](Start%20Live.cmd) · Home keys · Bank A · Bank B
 
 ## Live gestures
 
-**Strobe** sits below Grand master and on XL Home, row 2 key 6. With live output on, select lit fixtures. Press for immediate output. Release before 350 ms to lock. Hold for 350 ms or more and release to end without a toggle. When locked, the next press stops it immediately, even if you keep holding. The selection is captured at the start. The bottom strip has rate and depth. Rhythm has dedicated Hold and Lock keys. Blackout and Stop all also cancel it. This is a local Capture preview. Avoid exposing photosensitive viewers to flashes.
+Launch Now, Beat or Bar. Each new launch starts its own phrase on the common clock. A rate change before a queued start does not move that boundary. Existing groups retain their running positions. Loop Rate is independent of the global multiplier.
+
+**Strobe** starts only in the console footer. Tap to latch or hold for 350 ms and release. XL Home row 2 key 6 ends it. GROUP, SAVE and CANCEL on X-Touch also end it. The wall link is independent.
 
 **Tempo** follows the native QLC+ BPM by default. A manual BPM change or a second valid tap overrides it. Hold Tap BPM, BPM −/+, Follow QLC+ or Tap pulse for 600 ms to return to QLC+ tempo. A newly started roll ends on that hold. The XL uses the same gesture. X-Touch uses CLICK or READ/OFF. Follow matches speed. Use Resync on the downbeat to reset phase and restart the AutoLoop phrase. This cancels pending launches and temporary holds.
 
@@ -65,7 +67,7 @@ Software checks covered full loop cycles, timing, group layering, gesture handli
 
 ## Laser score
 
-Enable **Go live** and choose **Auto** beside Laser FX. The red fan is a Capture-only simulation. The native Wookie stays dark. Choose a shape in **Laser FX** to override, then **Auto** to rejoin the current bar. Open the [operator guide](Operator%20guide.md#center-laser-preview) for the patch.
+On loopback Art-Net, **Auto** beside Laser FX drives the seven simulated rays. They never reach the Micro. Physical Wookie cues are independent and inhibited by default.
 
 Each step below lasts one bar. The fan follows the same clock, phase, speed, direction and accent envelopes as the loop. Energy and size combine with the laser level and width trims. Reverse laser flips the direction independently. Queued launches wait for their beat or bar. When different fixture groups play different loops, the newest active launch leads. Release a temporary hold to return to the underlying phrase. Auto playback can continue when the console window loses focus.
 

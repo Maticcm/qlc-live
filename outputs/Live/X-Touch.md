@@ -2,15 +2,15 @@
 
 [AutoLoops, BPM holds and live Strobe](AutoLoops.md)
 
-**GROUP** holds strobe. **SAVE** toggles strobe lock. **CANCEL** ends either one. **CYCLE** blacks out the rig. The printed **DROP** button resets beat timing. Use **TOUCH** for the lighting drop.
+**GROUP**, **SAVE** and **CANCEL** stop strobe. The printed **DROP** button resets beat timing. **TOUCH** triggers the lighting drop. **CYCLE** toggles Blackout.
 
 [Launch the console](Start%20Live.cmd) · [Operator guide](Operator%20guide.md) · [Mapping source](surface.py)
 
-Print the four-page photo manual · Original photo
 
-Control surface with numbered callouts
 
-The supplied photo shows the printed legends. Its LCD text, transport lights and fader positions are illustrative. This map is for the full-size nine-fader X-Touch in **MC mode over USB**. The lighting controller looks for X-TOUCH input and output ports. Leave the local engine running. Release the faders before switching banks.
+
+
+Use the full-size nine-fader X-Touch in MC mode over USB. Release all faders before switching banks.
 
 ## Quick start
 
@@ -21,22 +21,22 @@ The supplied photo shows the printed legends. Its LCD text, transport lights and
 
 ## Right panel
 
-Annotated photograph of performance keys
 
-![Right-side controls mapped to lighting actions. Amber highlights the strobe controls and teal marks the pulse roll controls.](Preview/X-Touch-keys.svg)
 
-### Strobe · Capture preview only
 
-On **Effects**, set the rate and depth first. With Live on, blackout off and lit fixtures selected, the next press takes effect directly. The selection is captured at the start of the effect.
+
+### Strobe feedback and cancel
+
+Only the on-screen footer starts manual strobe. These keys cancel it.
 
 | Printed key | MIDI note | Action |
 |---|---:|---|
-| GROUP | 79 | Hold for strobe. Release to stop. |
-| SAVE | 80 | Lock or unlock. Press while holding GROUP to keep the effect running after release. |
+| GROUP | 79 | End strobe |
+| SAVE | 80 | End strobe |
 | CANCEL | 82 | Stop strobe. Other layers keep running. |
 | Jog wheel | CC 60 | While strobing, adjust by 0.1 Hz per step from 1 to 20 Hz. Otherwise adjust BPM by one per step. |
 
-The GROUP and SAVE lamps indicate held and locked states. There is no timer or cooldown. **End strobe** on the console, blackout, Stop, changing looks, a lighting drop or a lost console link also end strobe. The controller disconnect handler stops it when it detects the missing port. Strobe stays off on startup. Flashing screens can trigger seizures. Keep the effect off for the school audience. See [Epilepsy Foundation guidance](https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity).
+GROUP and SAVE indicate held and locked states. Disconnect clears the gate and releases held accents.
 
 ### Build and drop
 
@@ -70,9 +70,9 @@ Tap **READ/OFF** four times with the song. Press **WRITE** to halve the gap betw
 
 ## Channel strips and banks
 
-Encoder and strip assignments on the hardware
 
-Close-up of the bank selection, movement and jog controls
+
+
 
 ### Direct bank selection
 
@@ -87,13 +87,13 @@ Tap a key in **ENCODER ASSIGN** for direct access. Release every fader before ch
 | PLUG-IN | 43 | 04 Playback | Eight assigned playback levels |
 | INST | 45 | 06 Rhythm | Chases, intensity envelopes and pulses |
 
-![Six banks of eight motorized faders in physical strip order](Preview/X-Touch-banks.svg)
 
-**FADER BANK ◀ / ▶** (46 / 47) steps through the six rows. **MAIN** is always the grand master. S01–S04 are the four spots and P01–P04 are the PARs, each ordered left to right. The three Color rates, Motion speed and Rhythm speed step from Link to ¼×, ½×, 1×, 2×, 4× and 8×. Link follows the global multiplier.
+
+**FADER BANK ◀ / ▶** (46 / 47) steps through the six rows. **MAIN** is always the grand master. Strips 1–4 are the heads. Strips 5–7 are PARs. Strip 8 is Superfly. PAR trim includes strip 8, while PAR selection excludes it. The three Color rates, Motion speed and Rhythm speed step from Link to ¼×, ½×, 1×, 2×, 4× and 8×. Link follows the global multiplier.
 
 | Fader bank | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| Fixtures | S01 | S02 | S03 | S04 | P01 | P02 | P03 | P04 |
+| Fixtures | F1 | P4 | P7 | F9 | 12x3 | 18x1 | PAR8 | FX5 |
 | Parameters | Selection level | Spot trim | PAR trim | Hit | Pulse depth | Strobe depth | Global rate | Color fade |
 | Color | Red | Green | Blue | Spot trim | PAR trim | Motion rate | Rhythm rate | Color rate |
 | Playback | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 | Slot 6 | Slot 7 | Slot 8 |
@@ -108,8 +108,8 @@ Spot and PAR trims scale their entire groups regardless of selection. The two tr
 |---|---|---|---|---|---|---|---|---|
 | Encoder turn | Intensity | Travel | Rhythm depth | Motion phase | Attack | Release | Color fade | Hit strength |
 | Encoder push | All | Spots | PARs | Inner | Outer | Left | Right | None |
-| SELECT | S01 | S02 | S03 | S04 | P01 | P02 | P03 | P04 |
-| REC | S01 hit | S02 hit | S03 hit | S04 hit | P01 hit | P02 hit | P03 hit | P04 hit |
+| SELECT | F1 | P4 | P7 | F9 | 12x3 | 18x1 | PAR8 | FX5 |
+| REC | F1 hit | P4 hit | P7 hit | F9 hit | 12x3 hit | 18x1 hit | PAR8 hit | FX5 hit |
 
 SELECT toggles individual fixtures. Encoder pushes replace the selection. Strip REC holds an individual accent. Accents have a four-second release safeguard independent of strobe.
 
@@ -170,4 +170,4 @@ Only touched faders can write values. Motor updates pause under your fingers. Th
 
 For diagnostics, REC, SOLO, MUTE, SELECT and encoder pushes occupy notes 0–7, 8–15, 16–23, 24–31 and 32–39. Encoder turns use CC 16–23. The nine faders use pitch bend on channels 1–9 with touch notes 104–112. Note numbers are decimal. Button identities were checked against the [Mackie Control protocol table](https://github.com/NicoG60/TouchMCU/blob/main/doc/mackie_control_protocol.md) and the [X-Touch integration note assignments](https://github.com/Kik07L/Behringer-X-Touch-for-ableton/blob/main/XTouch/consts.py).
 
-Software simulation covered all 48 bank faders and 96 SOLO/MUTE assignments, the eight encoders, display messages, pickup, strobe keys, lock transfer, blackout, transport and disconnect/reconnect. With hardware connected, check port selection, touch sensing, motor travel, LCD colors, ring direction and key legends with the grand master down before enabling output.
+Software checks exercised six banks, 48 strip fader assignments, all 96 row choices and the eight encoders. Confirm motor travel, takeover, lamps and LCD colors with a connected unit.

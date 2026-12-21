@@ -59,8 +59,8 @@ function draw(context,v){
   send('setImage',context,{target:0,image:cache.get(id)})
   v.id=id
  }
- if(['tap','select','smartGate'].includes(a.k)){
-  const title=a.k==='tap'?(state?String(state.bpm):''):a.label
+ if(a.k==='tap'){
+  const title=state?String(state.bpm):''
   if(title!==v.title){send('setTitle',context,{target:0,title});v.title=title}
  }
 }
@@ -92,7 +92,7 @@ async function update(){
   token??=readFileSync(join(process.env.LOCALAPPDATA,'QLC DJ','live-session'),'utf8').trim()
   do{
    const next=queue.shift()
-   const actions=next?.gateUp!=null?[['smartGate',['xl',next.gateUp]]]:next?.hold!=null?[['tempoHold',next.hold]]:next?.release?[[ 'loopUp',next.release ]]:next?bindings.command(state,next.a,next.time):[]
+   const actions=next?.hold!=null?[['tempoHold',next.hold]]:next?.release?[[ 'loopUp',next.release ]]:next?bindings.command(state,next.a,next.time):[]
    if(next&&!actions.length){send('showAlert',next.context,{});continue}
    const pages=[]
    for(const d of surfaces.values())if(d.input!=null){
@@ -103,7 +103,8 @@ async function update(){
    for(const [context,v] of visible)draw(context,v)
   }while(queue.length||[...surfaces.values()].some(d=>d.input!=null))
  }catch{
-  for(const v of visible.values())clearTimeout(v.timer)
+  for(const v of visible.values()){clearTimeout(v.timer);v.token=null}
+  for(const d of surfaces.values()){d.sent=null;d.expected=null;d.input=null}
   state=token=null
   queue.length=0
   retry=Date.now()+550
@@ -116,11 +117,7 @@ deck.onmessage=({data})=>{
  if(['keyUp','willDisappear','deviceDidDisconnect'].includes(event)){
   for(const [id,v] of visible)if(event==='deviceDidDisconnect'?v.device===device:id===context){
    clearTimeout(v.timer)
-   if(v.gate){
-    const tap=event==='keyUp'&&Date.now()-v.gate<350
-    v.gate=0
-    if(state){queue.push({gateUp:tap?0:-1,a:{k:'smartGate'}});update()}
-   }
+
   }
   for(const [id,v] of visible)if(v.token&&(event==='deviceDidDisconnect'?v.device===device:id===context)){
    if(state)queue.push({release:v.token,a:{k:'loopUp'}})
@@ -149,10 +146,6 @@ deck.onmessage=({data})=>{
  if(event==='keyDown'&&visible.has(context)){
   if(!state)return send('showAlert',context,{})
   const a={...keys[mapped(visible.get(context))]}
-  if(a.k==='smartGate'){
-   if(visible.get(context).gate)return
-   visible.get(context).gate=Date.now()
-  }
   if(['tap','pulseTap','nudgeBpm','follow'].includes(a.k)){
    const v=visible.get(context),hold=+(a.k==='pulseTap'&&!state.pulse)
    clearTimeout(v.timer)
@@ -161,9 +154,9 @@ deck.onmessage=({data})=>{
    },600)
   }
   if(a.k==='loop'){a.token='xl'+context;visible.get(context).token=a.token}
-  if(a.k==='stop'||a.k==='black'){
+  if(['stop','black','strobeOff'].includes(a.k)){
    // An emergency action supersedes queued looks. Preserve queued emergency commands.
-   for(let j=queue.length-1;j>=0;j--)if(!['stop','black'].includes(queue[j].a.k))queue.splice(j,1)
+   for(let j=queue.length-1;j>=0;j--)if(!['stop','black','strobeOff'].includes(queue[j].a.k))queue.splice(j,1)
   }
   queue.push({a,time:Date.now(),context})
   update()

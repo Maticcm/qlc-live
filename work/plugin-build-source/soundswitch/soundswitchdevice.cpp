@@ -464,7 +464,7 @@ bool SoundSwitchDevice::manualCue(int action,const OperatorCue::Values &values)
 {
     std::lock_guard<std::mutex> lock(m_dataMutex);
     if (!m_openPorts[0] || m_state.load()!=State::Streaming ||
-        m_gate.valid(ManualGate::Clock::now()) || (action!=1 && action!=2)) {
+        OperatorCue::dark(m_universes[0]) || m_gate.valid(ManualGate::Clock::now()) || (action!=1 && action!=2)) {
         m_cue.clear();
         return false;
     }
@@ -507,6 +507,11 @@ void SoundSwitchDevice::outputDmx(int port, const QByteArray &data)
         std::memcpy(normalized.data(), data.constData(), copyLength);
 
     std::lock_guard<std::mutex> lock(m_dataMutex);
+    // A blackout supersedes both transient overlays even between USB ticks.
+    if (port == 0 && OperatorCue::dark(normalized)) {
+        m_cue.clear();
+        m_gate.clear();
+    }
     m_universes[static_cast<std::size_t>(port)] = normalized;
 }
 

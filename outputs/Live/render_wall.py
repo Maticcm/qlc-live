@@ -240,7 +240,7 @@ def main():
  w=g.create_window(960,540,'Visuals   /   LED wall preview',None,None)
  if not w:raise RuntimeError('OpenGL unavailable')
  g.make_context_current(w);g.swap_interval(0);g.set_input_mode(w,g.CURSOR,g.CURSOR_HIDDEN)
- cache.mkdir(exist_ok=True);D=Director();R=Renderer(sim)
+ cache.mkdir(parents=True,exist_ok=True);D=Director();R=Renderer(sim)
  if sim:
   if '--share' in sys.argv:share_test(R)
   else:test(R,D)

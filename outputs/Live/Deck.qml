@@ -97,6 +97,10 @@ Rectangle {
   property var labels
   property var lanes
   property var show
+  property var patchReady
+  property var mediaErrors
+  property var showMs
+  property var loopProgress
   property var live
   property var look
   property var mask
@@ -195,14 +199,14 @@ Rectangle {
    deck.startupRouteChecked=true
    route.scan()
    cmd("usbStatus",route.status)
-   if(s.preferMicro && s.black && !s.live && !s.show && route.available("Micro"))
+   if(s.patchReady && s.preferMicro && s.black && !s.live && !s.show && route.available("Micro"))
     route.selectOutput("Micro")
   }
  }
  property bool fallback:false
  property bool storeMode:false
  property int tab:0
- property bool visuals:true
+ property bool visuals:false
  property int screen:0
  function navigate(n,local){outputMenu=false;laserEditor=false;
   visuals=n===10
@@ -246,7 +250,7 @@ Rectangle {
  function cmd(k,x=0){
   if(!online)return
   if(k==="stop"||k==="black"){
-   pendingDrag=null;queue=[]
+   pendingDrag=null;queue=queue.filter(a=>a[0]==="stop"||a[0]==="black")
    storeMode=false;writePos=false;writeCue=false
   }
   submitted++
@@ -260,10 +264,7 @@ Rectangle {
   pump()
  }
  function strike(name){
-  if(!online)return
-  let req=new XMLHttpRequest()
-  req.open("POST","http://127.0.0.1:18495/"+token)
-  req.send(JSON.stringify([[name,Date.now()]]))
+  cmd(name,Date.now())
  }
  function pump(){
   if(busy)return
@@ -289,7 +290,7 @@ Rectangle {
    if(queue.length||needsRead)pump()
   }
   inflight=req
-  req.send(JSON.stringify({rev:revision,displayPage:screen,actions:queue.splice(0),light:dragging>0}))
+  req.send(JSON.stringify({rev:revision,displayPage:visuals?10:screen,actions:queue.splice(0),light:dragging>0}))
  }
  Timer {interval:50;running:true;repeat:true;onTriggered:{
   if(Date.now()-last>1200){
@@ -330,7 +331,8 @@ Rectangle {
   opacity:enabled?1:.44
   border.width:activeFocus?2:0;border.color:paper
   activeFocusOnTab:visible&&enabled&&!hold
-  Keys.onSpacePressed:if(!hold)go()
+  Keys.onSpacePressed:event=>{if(!hold&&!event.isAutoRepeat)go()}
+  Keys.onReturnPressed:event=>{if(!hold&&!event.isAutoRepeat)go()}
   color:ma.pressed?Qt.darker(accent,1.08):on?accent:ma.containsMouse?Qt.lighter(base,1.34):base
   Accessible.role:Accessible.Button
   Accessible.name:label
@@ -361,8 +363,12 @@ Rectangle {
   opacity:enabled?1:.4
   Accessible.role:Accessible.Slider
   Accessible.name:label
-  Txt{text:r.label;font.pixelSize:15}
-  Txt{anchors.right:parent.right;text:Math.round(r.display-r.zero)+r.suffix;color:r.tone;font.pixelSize:16;font.family:"Consolas"}
+  activeFocusOnTab:visible&&enabled
+  Keys.onLeftPressed:edit(Math.max(minimum,value-1))
+  Keys.onRightPressed:edit(Math.min(limit,value+1))
+  Rectangle{anchors.fill:parent;visible:r.activeFocus;color:"transparent";border.color:dim}
+  Txt{text:r.label;width:parent.width-51;height:20;font.pixelSize:15;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12;elide:Text.ElideRight}
+  Txt{anchors.right:parent.right;text:r.label.includes("mixed")&&!handle.pressed?"—":Math.round(r.display-r.zero)+r.suffix;color:r.tone;font.pixelSize:16;font.family:"Consolas"}
   Rectangle{y:32;width:r.width;height:4;radius:0;color:"#101214"
    Rectangle{width:parent.width*Math.min(1,Math.max(0,(r.display-r.minimum)/(r.limit-r.minimum)));height:4;radius:0;color:r.tone
     Rectangle{x:parent.width-5;y:-6;width:10;height:16;radius:1;color:handle.pressed?r.tone:"#f6f9ff"}
@@ -412,6 +418,7 @@ Rectangle {
  readonly property color paper:"#ebedef"
  readonly property string mono:"Consolas"
  // Lens centers from the audience view. Keep controller lane numbers stable.
+ readonly property bool canDerby:route.usb && online && !!s.live && !s.black && !s.show && route.status==="Streaming" && !route.pending
  readonly property bool whitePulse:!!(route.usb && s.whitePulse && online && route.status==="Streaming")
  readonly property var rigOrder:[0,4,5,1,7,-1,2,6,3]
  readonly property var rigX:[26,65,108,151,207,267,344,415,485]
@@ -548,7 +555,7 @@ Rectangle {
   Num{visible:!padKey.isLoop&&padKey.height>90;x:10;y:49;color:padKey.on?ink:dim;font.pixelSize:13;text:s.lookInks&&!padKey.isLoop?moves[s.lookInks[padKey.number][2]]+"  /  "+beats[s.lookInks[padKey.number][3]]:""}
   Num{visible:padKey.isLoop;anchors.right:parent.right;anchors.rightMargin:10;y:7;font.pixelSize:13;color:padKey.on?ink:padKey.pending?gold:dim;text:padKey.pending?"QUEUED":padKey.on?"PLAY":s.loopBars?s.loopBars[padKey.number]+(s.loopBars[padKey.number]===1?" BAR":" BARS"):""}
   Txt{id:caption;x:10;width:parent.width-15;anchors.bottom:parent.bottom;anchors.bottomMargin:padKey.height<70?4:7;text:padKey.isLoop?(s.loopNames?s.loopNames[padKey.number]:""):lookNames[padKey.number];font.pixelSize:16;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12;color:padKey.on||padKey.pressed?ink:paper}
-  Rectangle{anchors.bottom:parent.bottom;width:padKey.on&&padKey.isLoop&&s.loopBars?parent.width*((s.loopClock||0)%(4*s.loopBars[padKey.number]))/(4*s.loopBars[padKey.number]):parent.width;height:padKey.pending||padKey.on&&padKey.isLoop?3:0;color:padKey.pending?gold:"#17705c"}
+  Rectangle{anchors.bottom:parent.bottom;width:padKey.on&&padKey.isLoop&&s.loopBars?parent.width*((s.loopProgress||{})[padKey.number]||0)/(4*s.loopBars[padKey.number]):parent.width;height:padKey.pending||padKey.on&&padKey.isLoop?3:0;color:padKey.pending?gold:"#17705c"}
  }
 
  Item{
@@ -556,18 +563,18 @@ Rectangle {
   Rectangle{width:1600;height:48;color:"#1a1b1e"
    Row{x:7
     Repeater{model:[0,1,2,3,4,5,7,8,6,9,10]
-     Item{width:108;height:48;property bool active:visuals?modelData===10:screen===modelData
+     Item{width:[88,108,97,111,118,102,102,99,104,121,99][modelData];height:48;property bool active:visuals?modelData===10:screen===modelData
       Rectangle{anchors.fill:parent;color:parent.active?"#303337":nav.containsMouse?"#292b2e":"transparent"}
       Glyph{x:6;y:14;name:pageIcons[modelData];opacity:parent.active?1:.7}
-      Txt{x:32;width:75;height:48;text:pageNames[modelData];font.pixelSize:15;fontSizeMode:Text.HorizontalFit;minimumPixelSize:13;color:parent.active?paper:dim}
+      Txt{x:32;width:parent.width-37;height:48;text:pageNames[modelData];font.pixelSize:15;fontSizeMode:Text.HorizontalFit;minimumPixelSize:13;color:parent.active?paper:dim}
       Rectangle{anchors.bottom:parent.bottom;height:3;width:parent.width;color:mint;visible:parent.active}
       MouseArea{id:nav;anchors.fill:parent;cursorShape:Qt.PointingHandCursor;hoverEnabled:true;onPressed:navigate(modelData,true)}
      }
     }
    }
-   Rectangle{x:1207;y:21;width:7;height:7;radius:4;color:s.midi?mint:"#73767c"}
-   Txt{x:1222;width:126;height:48;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12;text:"X-Touch   "+(s.midi?banks[s.bank]:"offline");color:dim;font.pixelSize:14}
-   Btn{x:1354;y:7;width:65;height:34;label:"Banks";fs:14;on:screen===1&&tab===3;onGo:{navigate(1,true);tab=3}}
+   Rectangle{x:1181;y:21;width:7;height:7;radius:4;color:s.midi?mint:"#73767c"}
+   Txt{x:1195;width:150;height:48;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12;text:"X-Touch   "+(s.midi?banks[s.bank]:"offline");color:dim;font.pixelSize:14}
+   Btn{x:1354;y:7;width:65;height:34;label:"Banks";fs:14;on:!visuals&&screen===1&&tab===3;onGo:{navigate(1,true);tab=3}}
    Btn{x:1428;y:6;width:161;height:36;on:outputMenu;accent:lilac;Accessible.name:"DMX output "+route.active
     onGo:{route.scan();route.error="";outputMenu=!outputMenu}
     Rectangle{x:10;y:14;width:8;height:8;radius:4;color:!route.active?rose:route.usb?route.status==="Streaming"?mint:rose:route.ready?mint:"#838992"}
@@ -603,7 +610,7 @@ Rectangle {
    Repeater{model:8
     Rectangle{id:fx;x:0;y:45+index*34+(index>=4?6:0);width:310;height:33
      property bool chosen:!!(s.mask&(1<<index))
-     property bool muted:!!(s.mute&(1<<index))
+     property bool muted:!s.show&&!!(s.mute&(1<<index))
      property int level:s.meters?s.meters[index]:0
      color:fxMouse.containsMouse?"#404449":chosen?"#30383a":"#202225"
      Rectangle{width:3;height:33;color:mint;visible:fx.chosen}
@@ -611,8 +618,8 @@ Rectangle {
      Rectangle{x:50;y:10;width:14;height:14;color:hue(index);radius:1}
      Txt{x:73;width:93;height:33;font.pixelSize:14;color:fx.muted?rose:s.queued&&s.queued[index]>=0?gold:paper;elide:Text.ElideRight
       text:fx.muted?"Muted":route.usb&&index===7&&!s.derby?"FX off":s.show?"Timecode":s.queued&&s.queued[index]>=0?"› "+s.loopNames[s.queued[index]]:running(index)?s.loopNames[s.loops[index]]:s.lanes?(index<4?moves[s.lanes[index].motion]:beats[s.lanes[index].beat]):""}
-     Meter{x:169;y:13;width:70;level:s.show?0:fx.level;tone:fx.level>95?gold:mint}
-     Num{x:242;height:33;width:48;horizontalAlignment:Text.AlignRight;font.pixelSize:14;color:fx.level?paper:dim;text:s.show?"—":fx.level+"%"}
+     Meter{x:169;y:13;width:70;level:fx.level;tone:fx.level>95?gold:mint}
+     Num{x:242;height:33;width:48;horizontalAlignment:Text.AlignRight;font.pixelSize:14;color:fx.level?paper:dim;text:fx.level+"%"}
      Rectangle{x:297;width:5;y:7;height:20;color:gold;visible:!!(s.pulse&(1<<index))}
      MouseArea{id:fxMouse;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.PointingHandCursor;onPressed:cmd("select",index)}
      Accessible.role:Accessible.CheckBox;Accessible.name:lamp(index);Accessible.checked:chosen
@@ -625,7 +632,7 @@ Rectangle {
      Num{x:6;y:20;width:101;text:laserStatus;elide:Text.ElideRight;font.pixelSize:13;color:s.laserOn?rose:dim}
     }
     Btn{x:120;y:4;width:182;height:34;visible:route.usb;label:s.derby?"Derby 5   •   ON":"Derby 5   •   OFF";on:!!s.derby;accent:gold;fs:14
-     enabled:s.derby||(online&&s.live&&!s.show&&!s.black&&route.status==="Streaming")
+     enabled:!!s.derby||canDerby
      onGo:cmd("derby",!s.derby)}
     Row{x:120;y:4;spacing:3;visible:!route.usb
      Repeater{model:["Off","Auto","Manual"]
@@ -657,7 +664,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
         function onBlackChanged(){scope.requestPaint()}
         function onLiveChanged(){scope.requestPaint()}
         function onShowChanged(){scope.requestPaint()}
-        function onOutputRGBChanged(){if(scope.visible&&!s.live)scope.requestPaint()}
+        function onOutputRGBChanged(){if(scope.visible&&!s.live&&!s.show)scope.requestPaint()}
        }
        onPaint:{
         if(route.usb){
@@ -671,11 +678,11 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
           c.beginPath();c.moveTo(0,j);c.lineTo(514,j);c.stroke()
          }
          c.fillStyle="#49565c";c.fillRect(15,28,484,3)
-         if(!s.positions||!s.meters||s.show)return
+         if(!s.positions||!s.meters)return
          for(let n=0;n<9;n++){
           let i=rigOrder[n],x=rigX[n],y=i<4?47:42
           if(i<0)continue
-          let level=s.black||!s.live||!online||route.status!=="Streaming"?0:Math.sqrt(s.meters[i]/100)
+          let level=s.black||(!s.live&&!s.show)||!online||route.status!=="Streaming"?0:Math.sqrt(s.meters[i]/100)
           if(i===7&&whitePulse)level=1
           if(!level)continue
           let origin=i===7 && whitePulse?"#ffffff":rigColor(i)
@@ -705,7 +712,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
         for(let j=0;j<=16;j++){c.beginPath();c.moveTo(394+(j-8)*30,40);c.lineTo(394+(j-8)*57,253);c.stroke()}
         for(let j=0;j<10;j++){let h=40+Math.pow(j/9,1.5)*212;c.beginPath();c.moveTo(0,h);c.lineTo(788,h);c.stroke()}
         c.setLineDash([4,5]);c.strokeStyle="#525559";c.beginPath();c.moveTo(394,34);c.lineTo(394,253);c.stroke();c.setLineDash([])
-        if(!s.positions||!s.meters||s.show)return
+        if(!s.positions||!s.meters)return
         for(let i=0;i<8;i++){
          let x=[154,314,474,634,230,358,430,558][i],y=i<4?47:63
          let origin=hue(i),level=Math.sqrt(Math.min(1,s.meters[i]/75))
@@ -728,7 +735,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        Item{
         property int lane:rigOrder[index]
         property bool selected:lane>=0 && !!(s.mask&(1<<lane))
-        property bool lit:lane<0?operatorPanel.sending:!!(online && route.status==="Streaming" && s.live && !s.black && s.meters && (s.meters[lane] || (lane===7&&whitePulse)))
+        property bool lit:lane<0?operatorPanel.sending:!!(online && route.status==="Streaming" && (s.live||s.show) && !s.black && s.meters && (s.meters[lane] || (lane===7&&whitePulse)))
         x:rigX[index];y:0
         Num{x:-21;y:5;width:42;height:18;horizontalAlignment:Text.AlignHCenter;text:rigNames[index];font.pixelSize:11;color:lane<0?rose:selected?mint:dim}
         Rectangle{x:-9;y:27;width:18;height:lane>=0&&lane<4?21:15;radius:lane===7||lane<0?2:7
@@ -865,8 +872,8 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      Repeater{model:["Ice","Sunset","Lagoon","Neon","Flame","Halo","UV","Jade"]
       Btn{x:438+(index%2)*176;y:61+74*Math.floor(index/2);width:170;height:68;enabled:sel.length>0;label:modelData
        property var pair:[[3,2],[4,1],[7,3],[6,2],[1,4],[0,4],[5,6],[3,7]][index]
-       on:!!s.colors&&same("a",s.colors[pair[0]])&&same("b",s.colors[pair[1]])
-       onGo:cmd("pair",index)
+       on:!!s.colors&&sel.every(l=>l.blend>=2)&&same("a",s.colors[pair[0]])&&same("b",s.colors[pair[1]])
+       onGo:{cmd("pair",index);cmd("blend",2)}
        Rectangle{x:10;y:53;width:75;height:6;color:s.colors?"#"+s.colors[parent.pair[0]]:ink}
        Rectangle{x:85;y:53;width:75;height:6;color:s.colors?"#"+s.colors[parent.pair[1]]:ink}
       }}
@@ -950,12 +957,13 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        }}
      }
      Line{y:458;width:788}
-     Cap{y:485;text:"SUPERFLY XS"}
-     Txt{x:160;y:524;font.pixelSize:12;color:dim;text:"Strobe also fires the fixed-intensity white LEDs. FX controls only the colored derby."}
-     Btn{x:160;y:471;width:145;height:52;label:s.derby?"FX ON":"FX OFF";enabled:route.usb&&!s.show&&!s.black;on:!!s.derby;onGo:cmd("derby",!s.derby)}
+     Cap{y:480;text:"SUPERFLY XS"}
+     Txt{x:0;y:515;width:788;height:25;font.pixelSize:14;color:canDerby?gold:dim
+      text:!route.usb?"Color and speed require a streaming Micro. FX only selects the effect lane.":canDerby?"Manual strobe includes fixed white LEDs. FX controls the colored derby.":"Stop playback, release blackout and go live on a streaming Micro to enable the derby."}
+     Btn{x:160;y:468;width:145;height:43;label:s.derby?"FX ON":"FX OFF";enabled:!!s.derby||canDerby;on:!!s.derby;onGo:cmd("derby",!s.derby)}
      Repeater{model:["Static","Slow","Fast"]
-      Btn{x:310+index*120;y:471;width:115;height:52;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
-     Btn{x:670;y:471;width:115;height:52;label:"FX only";on:s.mask===128;onGo:{cmd("group",7);cmd("select",7)}}
+      Btn{x:310+index*120;y:468;width:115;height:43;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
+     Btn{x:670;y:468;width:115;height:43;label:"FX only";on:s.mask===128;onGo:{cmd("group",7);cmd("select",7)}}
     }
     Item{visible:screen===3;anchors.fill:parent
      Choices{x:0;y:9;span:786;items:forms;field:"aim";enabled:heads.length>0}
@@ -1022,10 +1030,13 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      Btn{x:140+105*index;y:491;width:99;height:42;label:s.labels&&s.labels[index]?s.labels[index]:"P 0"+(index+1);fs:14;fg:s.stored&&s.stored.pos[index]?mint:dim;enabled:writePos||!!(s.stored&&s.stored.pos[index]);onGo:{cmd(writePos?"storePos":"recallPos",index);writePos=false}}}
     }
     Item{visible:screen===6;anchors.fill:parent
-         Cap{x:0;y:17;text:"TIMECODE PLAYBACK"}
+     Cap{x:0;y:17;text:"TIMECODE PLAYBACK"}
+     Txt{x:226;y:12;width:552;height:26;color:gold;visible:!!s.mediaErrors&&Object.keys(s.mediaErrors).length>0;text:"Restore the original WAV and restart to enable the affected show."}
     Repeater{model:[61,161]
      Rectangle{id:track;x:0;y:46+index*77;height:73;width:788;color:field
       property bool playing:s.show===modelData
+      readonly property string problem:s.mediaErrors?s.mediaErrors[modelData]||"":""
+      readonly property int elapsed:playing?Math.floor((s.showMs||0)/1000):0
       property var values:[[5, 6, 6, 6, 6, 6, 7, 11, 12, 14, 7, 12, 11, 11, 13, 14, 9, 10, 9, 16, 14, 12, 15, 14, 11, 14, 15, 16, 13, 16, 15, 15, 7, 20, 22, 21, 22, 21, 22, 21, 21, 22, 20, 22, 22, 21, 21, 22, 21, 23, 21, 22, 23, 21, 22, 22, 23, 22, 23, 20, 17, 16, 16, 9, 14, 13, 14, 15, 14, 13, 15, 12, 18, 15, 14, 17, 16, 14, 15, 17, 18, 16, 18, 15, 15, 14, 17, 17, 17, 17, 17, 17, 17, 21, 21, 20, 21, 20, 21, 22, 21, 21, 20, 21, 21, 20, 22, 22, 22, 22, 21, 22, 22, 21, 21, 23, 23, 22, 23, 14, 7, 7, 7, 6, 4, 2, 1, 0, 0, 0], [8, 8, 8, 7, 7, 7, 5, 4, 7, 6, 6, 6, 6, 7, 7, 4, 8, 11, 11, 11, 11, 11, 11, 10, 11, 11, 12, 11, 11, 12, 11, 11, 9, 11, 10, 9, 9, 10, 10, 10, 6, 7, 7, 19, 22, 23, 22, 22, 22, 22, 22, 22, 23, 22, 22, 22, 23, 20, 5, 2, 7, 8, 8, 8, 7, 8, 6, 6, 7, 7, 7, 7, 7, 7, 7, 5, 9, 11, 11, 11, 11, 11, 11, 11, 12, 11, 11, 11, 12, 13, 12, 12, 9, 5, 4, 3, 2, 3, 3, 4, 3, 10, 9, 9, 8, 10, 9, 8, 6, 19, 22, 22, 23, 23, 22, 22, 22, 22, 23, 22, 23, 23, 23, 22, 22, 10, 1, 1, 1, 0]][index]
       Rectangle{width:3;height:73;color:track.playing?mint:rule}
       Txt{x:17;y:12;text:index?"Save The World":"Faded";font.pixelSize:18;color:track.playing?mint:paper}
@@ -1034,8 +1045,10 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        let c=getContext("2d");c.reset();c.fillStyle="#a5b1bd"
        for(let i=0;i<130;i++){let h=track.values[i];c.fillRect(3*i,24-h,2,h*2+1)}
       }}
-      Num{x:606;height:73;text:index?"3:15":"3:32";color:dim}
-      Btn{x:670;y:12;width:105;height:49;label:track.playing?"Stop":"Play";on:track.playing;accent:mint;onGo:track.playing?cmd("stop"):cmd("show",modelData)}
+      Rectangle{x:202;y:64;height:3;width:391;color:rule;visible:track.playing
+       Rectangle{height:3;color:mint;width:parent.width*Math.min(1,(s.showMs||0)/(index?195140:212427))}}
+      Num{x:605;height:73;text:track.playing?Math.floor(track.elapsed/60)+":"+("0"+track.elapsed%60).slice(-2):index?"3:15":"3:32";color:track.playing?mint:dim}
+      Btn{x:670;y:12;width:105;height:49;enabled:!track.problem||track.playing;label:track.playing?"Stop":track.problem||"Play";on:track.playing;accent:mint;onGo:track.playing?cmd("stop"):cmd("show",modelData)}
      }
     }
     Cap{x:0;y:239;text:"SCENE MEMORY"}
@@ -1093,7 +1106,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
     Cap{x:20;y:176;text:"PLAYBACKS    /    RECALL AND TRIM"}
     Repeater{model:8
      Item{x:20+378*(index%2);y:208+61*Math.floor(index/2)
-      Btn{width:140;label:s.slots?["Atmosphere","Vocal","Breakdown","Build","Drop","Peak","Cinema","Techno","House","Festival","Minimal","Outro"][s.slots[index]]:"";on:s.slot===index;onGo:cmd("slot",index)}
+      Btn{width:140;label:s.slots?["Atmosphere","Vocal","Breakdown","Build","Drop","Peak","Cinema","Techno","House","Festival","Minimal","Outro"][s.slots[index]]:"";on:s.slot===index;enabled:sel.length>0&&!s.show;onGo:cmd("slot",index)}
       Rail{x:159;width:190;label:"Level";value:s.play?s.play[index]:0;onEdit:v=>cmd("play",[index,v])}
      }
     }
@@ -1102,8 +1115,8 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      Repeater{model:["Ice","Sunset","Lagoon","Neon","Flame","Halo","UV","Jade"]
       Btn{width:88;label:modelData;enabled:sel.length>0
        property var pair:[[3,2],[4,1],[7,3],[6,2],[1,4],[0,4],[5,6],[3,7]][index]
-       on:!!s.colors&&same("a",s.colors[pair[0]])&&same("b",s.colors[pair[1]])
-       onGo:cmd("pair",index)
+       on:!!s.colors&&sel.every(l=>l.blend>=2)&&same("a",s.colors[pair[0]])&&same("b",s.colors[pair[1]])
+       onGo:{cmd("pair",index);cmd("blend",2)}
        Rectangle{x:8;y:37;width:36;height:4;color:s.colors?"#"+s.colors[parent.pair[0]]:ink}
        Rectangle{x:44;y:37;width:36;height:4;color:s.colors?"#"+s.colors[parent.pair[1]]:ink}
       }}
@@ -1249,12 +1262,26 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    }
   }
   Rectangle{visible:!visuals;x:1144;y:118;width:333;height:588;color:surface
-   Bar{title:"Active layers";detail:s.show?"Timecode":sel.length===8?"All fixtures":sel.length+" selected"}
-   Repeater{model:["AutoLoops","Queue","Position","Movement","Rhythm","Color"]
+   Bar{title:s.show?"Playback":"Active layers";detail:s.show?"Timecode":sel.length===8?"All fixtures":sel.length+" selected"}
+   Item{visible:!!s.show;x:17;y:55;width:299;height:224
+    readonly property int total:s.show===61?212427:195140
+    readonly property int ms:s.showMs||0
+    function stamp(t){let n=Math.floor(Math.max(0,t)/1000);return Math.floor(n/60)+":"+("0"+n%60).slice(-2)}
+    Cap{text:s.black?"BLACKOUT   /   CLOCK RUNNING":"QLC+   /   TIMECODE";color:s.black?rose:mint}
+    Txt{y:26;font.pixelSize:21;text:song}
+    Num{y:67;font.pixelSize:26;text:parent.stamp(parent.ms);color:mint}
+    Num{y:75;anchors.right:parent.right;text:"−"+parent.stamp(parent.total-parent.ms);color:dim}
+    Rectangle{y:111;height:5;width:299;color:rule
+     Rectangle{height:5;width:299*Math.min(1,parent.parent.ms/parent.parent.total);color:mint}}
+    Num{y:134;text:(s.show===61?"90":"155")+" BPM    /    "+(route.usb?"Micro":"Art-Net");color:dim}
+    Btn{y:177;width:145;label:"Take live";onGo:cmd("live")}
+    Btn{x:151;y:177;width:148;label:"Stop show";fg:rose;onGo:cmd("stop")}
+   }
+   Repeater{model:s.show?[]:["AutoLoops","Queue","Position","Movement","Rhythm","Color"]
     Rectangle{id:layer;x:0;y:44+42*index;width:333;height:41
      property var chosen:s.lanes?s.lanes.map((v,i)=>i).filter(i=>(s.mask&(1<<i))&&(index===2||index===3?i<4:true)):[]
      property int dest:[9,9,3,4,5,2][index]
-     property string detail:!chosen.length?"—":s.show?song:index===0?loopString(chosen.map(i=>s.loops?s.loops[i]:-1)):index===1?loopString(chosen.map(i=>s.queued?s.queued[i]:-1)):
+     property string detail:!chosen.length?"—":index===0?loopString(chosen.map(i=>s.loops?s.loops[i]:-1)):index===1?loopString(chosen.map(i=>s.queued?s.queued[i]:-1)):
        describe(chosen.map(i=>{let l=s.lanes[i],auto=running(i)
         if(index===2)return auto&&s.loopAim&&Object.keys(s.loopAim[i]).length?"Override":auto&&s.activeAim?forms[s.activeAim[i]]:l.xy?"XY":forms[l.aim]
         if(index===3)return s.frozen?"Frozen":moves[auto&&s.activeMotion?s.activeMotion[i]:l.motion]
@@ -1373,15 +1400,15 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    Btn{x:16;y:47;width:183;height:46;label:"Art-Net";on:route.active==="Art-Net";accent:lilac
     enabled:!route.pending&&(on||route.available("Art-Net"));onGo:if(!on)route.selectOutput("Art-Net")}
    Btn{x:206;y:47;width:224;height:46;label:route.usb&&route.status==="Fault"?"Retry USB":"SoundSwitch Micro";on:route.usb;accent:gold
-    enabled:!route.pending&&(on||!!(s.black&&!s.show&&!s.live&&route.available("Micro")));onGo:{
+    enabled:!route.pending&&(on?route.status==="Fault"&&!!s.black&&!s.live&&!s.show:!!(s.patchReady&&s.black&&!s.show&&!s.live&&route.available("Micro")));onGo:{
      if(!on)route.selectOutput("Micro")
      else if(route.status==="Fault"&&s.black&&!s.live&&!s.show)route.hardware.retryMicro()
     }}
-   Txt{x:17;y:100;text:"127.0.0.1    /    Port 0";font.pixelSize:14;color:dim}
+   Txt{x:17;y:100;text:"127.0.0.1   /   Net 0   U 0";font.pixelSize:14;color:dim}
    Txt{x:207;y:100;text:"USB    /    "+route.status;font.pixelSize:14;color:route.ready||route.status==="Streaming"?mint:route.usb?rose:dim}
    Line{x:16;y:130;width:414;height:1}
    Txt{x:16;y:140;width:414;height:54;wrapMode:Text.WordWrap;font.pixelSize:15;color:route.error?rose:dim
-    text:route.error||(!route.active?"Check the Universe 1 patch in QLC+.":route.usb?
+    text:route.error||(!s.patchReady?"Micro unavailable. Check Live/physical.json and restart.":!route.active?"Check the Universe 1 patch in QLC+.":route.usb?
      route.status==="Streaming"?"USB writer active. Check the rig visually. Wookie is manual only. Check the interlock.":"On fault, Stop All, engage blackout, reconnect and press Retry USB.":
      route.ready?"Press Stop All and engage blackout before selecting Micro. Check the physical patch.":
      route.status==="Multiple devices"?"Connect only the Micro you want to use.":route.status==="Plugin missing"?"SoundSwitch Hardware is unavailable. Check the installation.":"Plug in a SoundSwitch Micro. It appears automatically. Art-Net stays active until you switch.")

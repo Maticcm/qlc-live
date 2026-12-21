@@ -1,5 +1,5 @@
 """Busking layers for the QLC+ VC. No MIDI or transport I/O here."""
-import math,json,time,random
+import math,json,time
 from pathlib import Path
 from statistics import median
 from collections import deque
