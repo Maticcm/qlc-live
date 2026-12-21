@@ -43,6 +43,7 @@ public:
     ~SoundSwitchPlugin() override;
 
     void init() override;
+    Q_INVOKABLE QVariantList microPorts() const;
     QString name() const override;
     int capabilities() const override;
     QString pluginInfo() const override;
@@ -84,6 +85,7 @@ private:
     void rebuildBindingsLocked();
 
 private:
+    const bool m_liveDesk = qEnvironmentVariableIsSet("QLC_LIVE_DESK");
     mutable QMutex m_mutex;
     QHash<QString, SoundSwitchDevice *> m_devices;
     QSet<QString> m_presentDeviceUids;

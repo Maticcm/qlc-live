@@ -2,6 +2,14 @@ import QtQuick
 Rectangle {
  id: deck
  property string token
+ property bool outputMenu:false
+ OutputRoute {
+  id:route
+  manager:typeof ioManager!=="undefined"?ioManager:null
+  online:deck.online
+  onActiveChanged:if(online&&active!==s.outputRoute)cmd("outputRoute",active)
+ }
+
  QtObject {
   id:s
   property var page
@@ -55,6 +63,7 @@ Rectangle {
   property var loopBank
   property var resume
   property var direct
+  property var outputRoute
   property var preview
   property var held
   property var midi
@@ -167,7 +176,7 @@ Rectangle {
  property int tab:0
  property bool visuals:true
  property int screen:0
- function navigate(n,local){laserEditor=false;
+ function navigate(n,local){outputMenu=false;laserEditor=false;
   visuals=n===10
   if(visuals)return
   if(screen!==n){
@@ -356,8 +365,8 @@ Rectangle {
   }
  }
  property bool laserEditor:false
- readonly property bool laserReady:online&&!!s.preview&&!!s.live&&!s.show&&!s.black&&s.gm>0
- readonly property string laserStatus:!s.preview?"Preview unavailable":s.show?"Timecode":s.black?"Blackout":!s.live?"Go live first":!s.gm?"Master at zero":s.laserMode===0?"Off":s.laserLevel===0?"Level at zero":s.laserMode===1&&s.laserSource<0?"Waiting":!s.laserOn?"Rest":s.laserNames&&s.laserCue>=0?s.laserNames[s.laserCue]:"Ready"
+ readonly property bool laserReady:!route.usb&&online&&!!s.preview&&!!s.live&&!s.show&&!s.black&&s.gm>0
+ readonly property string laserStatus:route.usb?"Art-Net only":!s.preview?"Preview unavailable":s.show?"Timecode":s.black?"Blackout":!s.live?"Go live first":!s.gm?"Master at zero":s.laserMode===0?"Off":s.laserLevel===0?"Level at zero":s.laserMode===1&&s.laserSource<0?"Waiting":!s.laserOn?"Rest":s.laserNames&&s.laserCue>=0?s.laserNames[s.laserCue]:"Ready"
  readonly property var pageNames:["Live","Fixtures","Colors","Positions","Movement","Rhythm","Shows","Tempo","Presets","AutoLoops","Visuals"]
  readonly property var pageIcons:["layout-dashboard","sliders-vertical","palette","crosshair","orbit","audio-lines","clapperboard","gauge","layers","infinity","scan-line"]
  readonly property var lookNames:["Atmosphere","Vocal","Breakdown","Build","Drop","Peak","Cinema","Techno","House","Festival","Minimal","Outro"]
@@ -506,18 +515,25 @@ Rectangle {
   Rectangle{width:1600;height:48;color:"#1a1b1e"
    Row{x:7
     Repeater{model:[0,1,2,3,4,5,7,8,6,9,10]
-     Item{width:121;height:48;property bool active:visuals?modelData===10:screen===modelData
+     Item{width:108;height:48;property bool active:visuals?modelData===10:screen===modelData
       Rectangle{anchors.fill:parent;color:parent.active?"#303337":nav.containsMouse?"#292b2e":"transparent"}
-      Glyph{x:11;y:14;name:pageIcons[modelData];opacity:parent.active?1:.7}
-      Txt{x:39;height:48;text:pageNames[modelData];font.pixelSize:15;color:parent.active?paper:dim}
+      Glyph{x:6;y:14;name:pageIcons[modelData];opacity:parent.active?1:.7}
+      Txt{x:32;width:75;height:48;text:pageNames[modelData];font.pixelSize:15;fontSizeMode:Text.HorizontalFit;minimumPixelSize:13;color:parent.active?paper:dim}
       Rectangle{anchors.bottom:parent.bottom;height:3;width:parent.width;color:mint;visible:parent.active}
       MouseArea{id:nav;anchors.fill:parent;cursorShape:Qt.PointingHandCursor;hoverEnabled:true;onPressed:navigate(modelData,true)}
      }
     }
    }
-   Rectangle{x:1348;y:21;width:7;height:7;radius:4;color:s.midi?mint:"#73767c"}
-   Txt{x:1366;height:48;text:"X-Touch   "+(s.midi?banks[s.bank]:"offline");color:dim;font.pixelSize:14}
-   Btn{x:1506;y:7;width:82;height:34;label:"Banks";fs:14;on:screen===1&&tab===3;onGo:{navigate(1,true);tab=3}}
+   Rectangle{x:1207;y:21;width:7;height:7;radius:4;color:s.midi?mint:"#73767c"}
+   Txt{x:1222;width:126;height:48;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12;text:"X-Touch   "+(s.midi?banks[s.bank]:"offline");color:dim;font.pixelSize:14}
+   Btn{x:1354;y:7;width:65;height:34;label:"Banks";fs:14;on:screen===1&&tab===3;onGo:{navigate(1,true);tab=3}}
+   Btn{x:1428;y:6;width:161;height:36;on:outputMenu;accent:lilac;Accessible.name:"DMX output "+route.active
+    onGo:{route.scan();route.error="";outputMenu=!outputMenu}
+    Rectangle{x:10;y:14;width:8;height:8;radius:4;color:!route.active?rose:route.usb?route.status==="Streaming"?mint:rose:route.ready?mint:"#838992"}
+    Txt{x:26;width:117;height:36;font.pixelSize:14;color:parent.on?ink:paper;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12
+     text:route.pending?"Switching...":route.usb?"Micro  /  "+(route.status==="Disconnected"?"Lost":route.status):route.active?route.ready?"Art-Net  /  USB ready":"Art-Net  /  DMX":"Check output"}
+    Txt{x:141;height:36;font.pixelSize:17;text:outputMenu?"\u2303":"\u2304";color:parent.on?ink:dim}
+   }
   }
   Rectangle{y:50;width:1600;height:65;color:"#292b2f"
    Btn{x:12;y:11;width:133;height:43;label:s.show?"Take live":s.live?"Output on":"Go live";on:!!s.live;onGo:cmd("live")}
@@ -569,7 +585,7 @@ Rectangle {
     }
     Row{x:120;y:4;spacing:3
      Repeater{model:["Off","Auto","Manual"]
-      Btn{width:[45,55,72][index];height:34;fs:14;label:modelData;accent:index===1?mint:rose;enabled:index!==2||laserReady;on:s.laserMode===index
+      Btn{width:[45,55,72][index];height:34;fs:14;label:modelData;accent:index===1?mint:rose;enabled:!route.usb&&(index!==2||laserReady);on:s.laserMode===index
        onGo:{cmd("laserMode",index);if(index===2)laserEditor=true}}
      }
     }
@@ -1019,7 +1035,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      }
      Row{x:429;spacing:4
       Repeater{model:["Off","AutoLoops","Manual"]
-       Btn{width:[74,141,136][index];height:39;label:modelData;accent:index===1?mint:rose;enabled:index!==2||laserReady;on:s.laserMode===index;onGo:cmd("laserMode",index)}
+       Btn{width:[74,141,136][index];height:39;label:modelData;accent:index===1?mint:rose;enabled:!route.usb&&(index!==2||laserReady);on:s.laserMode===index;onGo:cmd("laserMode",index)}
       }
      }
      Txt{x:430;y:50;width:357;height:50;wrapMode:Text.WordWrap;font.pixelSize:15;color:dim
@@ -1175,6 +1191,25 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
    Btn{x:1394;y:17;width:191;height:97;label:"DROP";glyph:"arrow-down-to-line";fs:19;accent:gold;base:"#59442a";fg:gold;enabled:!s.show&&(!!s.pulse||sel.length>0);onGo:cmd("drop")}
   }
   Timer{id:resetTimer;interval:2200}
+  Rectangle{
+   x:1143;y:117;width:446;height:205;z:300;visible:outputMenu;color:"#202327";border.color:"#52575d"
+   MouseArea{anchors.fill:parent}
+   Cap{x:16;y:14;text:"DMX OUTPUT    /    UNIVERSE 1"}
+   Btn{x:395;y:7;width:39;height:29;label:"\u00d7";fs:20;base:field;onGo:outputMenu=false}
+   Btn{x:16;y:47;width:183;height:46;label:"Art-Net";on:route.active==="Art-Net";accent:lilac
+    enabled:!route.pending&&(on||route.available("Art-Net"));onGo:if(!on)route.selectOutput("Art-Net")}
+   Btn{x:206;y:47;width:224;height:46;label:"SoundSwitch Micro";on:route.usb;accent:gold
+    enabled:!route.pending&&(on||route.available("Micro"));onGo:if(!on)route.selectOutput("Micro")}
+   Txt{x:17;y:100;text:"127.0.0.1    /    Port 0";font.pixelSize:14;color:dim}
+   Txt{x:207;y:100;text:"USB    /    "+route.status;font.pixelSize:14;color:route.ready||route.status==="Streaming"?mint:route.usb?rose:dim}
+   Line{x:16;y:130;width:414;height:1}
+   Txt{x:16;y:140;width:414;height:54;wrapMode:Text.WordWrap;font.pixelSize:15;color:route.error?rose:dim
+    text:route.error||(!route.active?"Check the Universe 1 patch in QLC+.":route.usb?
+     route.status==="Streaming"?"Physical DMX selected. Four spots and four PARs only. Laser simulation is excluded.":"Waiting for the selected Micro. Output resumes on reconnect. Choose Art-Net to cancel.":
+     route.ready?"Selecting Micro sends current levels to the rig. Check the fixture modes and addresses first.":
+     route.status==="Multiple devices"?"Connect only the Micro you want to use.":route.status==="Plugin missing"?"SoundSwitch Hardware is unavailable. Check the installation.":"Plug in a SoundSwitch Micro. It appears automatically. Art-Net stays active until you switch.")
+   }
+  }
  }
 
 

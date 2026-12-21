@@ -2,7 +2,7 @@ set(module_name "soundswitch")
 
 project(${module_name})
 
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Qml)
 
 add_library(${module_name} SHARED)
 
@@ -22,6 +22,7 @@ target_compile_features(${module_name} PRIVATE cxx_std_17)
 
 target_link_libraries(${module_name} PRIVATE
     Qt${QT_MAJOR_VERSION}::Core
+    Qt6::Qml
     setupapi
     winusb
     ole32

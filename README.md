@@ -6,7 +6,7 @@ A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wal
 
 ## Run the desk
 
-Start with the desktop shortcut. Opening the QXW file in a stock QLC+ installation skips the Python controller and custom UI. Use **Live** for performance, **Visuals** for the GPU wall and **Shows** for synchronized playback. Strobe starts off. Full depth can produce full-screen flashes. The tested patch uses four spots, four PARs and a simulated laser. Output stays on localhost Art-Net port-address 0. The main launcher validates that route. It does not drive physical fixtures.
+Start with the desktop shortcut. Opening the QXW file in a stock QLC+ installation skips the Python controller and custom UI. Use **Live** for performance, **Visuals** for the GPU wall and **Shows** for synchronized playback. Strobe starts off. Full depth can produce full-screen flashes. The tested patch uses four spots, four PARs and a simulated laser. Each launch starts on localhost Art-Net port-address 0. Open **Art-Net / DMX** at the top right of any page. A connected SoundSwitch Micro appears automatically. Choose **SoundSwitch Micro** to send the current mix to USB. Selecting Art-Net closes USB. The same Micro reconnects automatically while selected. Confirm the actual fixture modes and addresses before enabling physical output. The USB path sends only the eight patched lights and zeros the simulated laser and all other slots. Physical DMX and hot-plug behavior still need hardware verification.
 
 - [Operator guide](outputs/Live/Operator%20guide.md) and [AutoLoop mappings](outputs/Live/AutoLoops.md)
 - [Wall controls](outputs/Live/Visuals.md) and [scene director](outputs/Live/director.py)

@@ -27,7 +27,7 @@ def theme():
 }
 ''')
  # Use Qt's incremental raster compositor for the VC only. Capture and the wall keep hardware acceleration.
- return dict(os.environ,QT_QUICK_BACKEND='software',QML_IMPORT_PATH=os.pathsep.join(filter(None,[str(P),os.environ.get('QML_IMPORT_PATH')])),QT_FORCE_STDERR_LOGGING='1',QT_LOGGING_RULES='*.debug=false')
+ return dict(os.environ,QLC_LIVE_DESK='1',QT_QUICK_BACKEND='software',QML_IMPORT_PATH=os.pathsep.join(filter(None,[str(P),os.environ.get('QML_IMPORT_PATH')])),QT_FORCE_STDERR_LOGGING='1',QT_LOGGING_RULES='*.debug=false')
 
 
 

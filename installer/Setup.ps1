@@ -13,7 +13,7 @@ if($verify){
     $pluginRoot=Join-Path $dest 'TestPlugins'
 }
 $checks=@{
- 'Lighting.zip'='36244feae2e33efccbf33823d6c0894588075da18cbb3ee0571567322b8e93ab'
+ 'Lighting.zip'='7ca156b5cd32081f425ca1dce1fa6380ceb4dd7a434f8456ba4c5d6bf4fb4bb9'
  'StreamDeck.msi'='65c1c2c1709c6b95aa1ea5671d314feebe03803a1ecdb1386165c5e7c0c08556'
  'VC_redist.x64.exe'='cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b'
 }
@@ -81,7 +81,7 @@ $runtime=Join-Path $dest 'runtime'
 if($LASTEXITCODE){throw 'Creating the application Python environment failed.'}
 $py=Join-Path $runtime 'Scripts\python.exe'
 Confirm-FileHash "$dest\App\qlcplus5.exe" 'E97AC1410814E62A0E95D3588BB2AA138305CF75DEAC4F313000BF1810FD9B2B'
-Confirm-FileHash "$dest\App\Plugins\soundswitch.dll" 'C46641F5A85D9A22D3EAD1920C1E405CBF561BC96AE6CED1C943A4E714E9E934'
+Confirm-FileHash "$dest\App\Plugins\soundswitch.dll" 'FABAE52891225FE1902B29DC15F89F48C52121181B5D0710BF6EF9F34C1365DA'
 $mode=if($fresh){'--install'}else{'--check'}
 & $py -B -X utf8 "$dest\prepare.py" $mode
 if($LASTEXITCODE){throw "Application check failed under $dest. See the first error above."}
@@ -117,7 +117,7 @@ foreach($folder in @('DesktopDirectory','Programs')){
     $shortcut.Save()
 }
 Write-Host "Installed in $dest"
-Write-Host 'Start QLC Live from the desktop. Physical USB output is not enabled.'
+Write-Host 'Start QLC Live from the desktop. Use the Art-Net / DMX menu to select a connected SoundSwitch Micro.'
 Write-Host 'Select QLC Live XL on your Stream Deck. Use Check system.cmd in the installed folder for diagnostics.'
 exit 0
 

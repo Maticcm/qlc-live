@@ -6,7 +6,17 @@
 
 [Start Live](Start%20Live.cmd) · Capture movement review · X-Touch photo manual · [Stream Deck XL](../Stream%20Deck%20XL/Guide.md) · Verification and handover
 
-Use **Start Live.cmd** for the integrated console. Close any other timecode sender first. The launcher opens the private QLC+ 5.3 workspace and LED wall. Leave the engine running. In Capture, choose **Gamma** for the audience view. This setup sends to local Art-Net 0 only.
+Use **Start Live.cmd** for the integrated console. Close any other timecode sender first. The launcher opens the private QLC+ 5.3 workspace and LED wall. Leave the engine running. In Capture, choose **Gamma** for the audience view. The desk starts on local Art-Net 0.
+
+## Switching DMX output
+
+Use **Art-Net / DMX** at the top right of any page. **Stop all** and **Blackout** remain accessible above the menu.
+
+- **Art-Net** sends universe 1 to 127.0.0.1, port-address 0. This is the default on every launch.
+- **SoundSwitch Micro** becomes available when the native plugin detects a single Micro. Allow about two seconds. Selecting it sends the current mix to physical DMX after a short dark warm-up. Check fixture addresses and modes before switching. Use Blackout for a dark handover.
+- **Streaming** is the USB writer state. It cannot confirm light output at the fixture. If the cable comes out, the plugin retries and resumes the current mix when the same Micro returns. Select Art-Net to cancel recovery. If it keeps retrying, close other applications using the dongle and check its driver.
+- Only one destination runs at a time. The Micro sends a 512-slot frame with the PARs at 101, 111, 121 and 131 (10 channels) and spots at 161, 193, 225 and 257 (28 channels). All other slots are zero, including the laser and preview graphics.
+- QLC+ may mark a route change as an edit. You can discard that change on exit. Even if saved, the Live launcher restores the local Art-Net route next time. Always launch through the shortcut.
 
 ## Capture cameras
 

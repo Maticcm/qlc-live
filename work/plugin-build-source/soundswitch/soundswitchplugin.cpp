@@ -24,6 +24,7 @@
 
 #include <QMutexLocker>
 #include <QDateTime>
+#include <QtQml/qqml.h>
 
 #include <algorithm>
 
@@ -60,6 +61,8 @@ SoundSwitchPlugin::~SoundSwitchPlugin()
 
 void SoundSwitchPlugin::init()
 {
+    if (m_liveDesk)
+        qmlRegisterSingletonInstance("LiveDMX", 1, 0, "MicroPorts", this);
     m_midiInput = new SoundSwitchMidiInput(this);
     connect(m_midiInput, &SoundSwitchMidiInput::valueChanged,
             this, &SoundSwitchPlugin::midiValueChanged);
@@ -137,7 +140,8 @@ bool SoundSwitchPlugin::openOutput(quint32 output, quint32 universe)
             m_feedbackUniverses.insert(universe);
         }
     }
-    else if (binding.device == nullptr || !binding.device->openPort(binding.port))
+    else if (binding.device == nullptr || !binding.device->openPort(
+                 binding.port, m_liveDesk && binding.device->kind() == SoundSwitchProtocol::DeviceKind::Micro))
         return false;
 
     addToMap(universe, output, Output);
@@ -180,6 +184,26 @@ QStringList SoundSwitchPlugin::outputs()
     for (const OutputBinding &binding : std::as_const(m_bindings))
         result.append(binding.name);
     return result;
+}
+
+// Read only this native scanner's cached bindings. Polling every QLC+ driver
+// from the VC would block the GUI thread during fader and XY gestures.
+QVariantList SoundSwitchPlugin::microPorts() const
+{
+    QMutexLocker lock(&m_mutex);
+    QVariantList ports;
+    for (qsizetype i = 0; i < m_bindings.size(); ++i)
+    {
+        const auto &binding = m_bindings.at(i);
+        auto *device = binding.device;
+        if (!device || device->kind() != SoundSwitchProtocol::DeviceKind::Micro)
+            continue;
+        const QString status = !m_presentDeviceUids.contains(device->uid())
+            ? QStringLiteral("Disconnected") : device->hasOpenPorts()
+            ? device->outputState() : QStringLiteral("Ready");
+        ports.append(QVariantMap{{"line", int(i)}, {"name", binding.name}, {"status", status}});
+    }
+    return ports;
 }
 
 QStringList SoundSwitchPlugin::outputsUID()
@@ -236,6 +260,24 @@ void SoundSwitchPlugin::writeUniverse(quint32 universe, quint32 output,
 
     if (binding.kind == OutputBinding::SurfaceFeedback || binding.device == nullptr)
         return;
+
+    if (m_liveDesk && binding.device->kind() == SoundSwitchProtocol::DeviceKind::Micro)
+    {
+        // Live.qxw has four 10-channel PARs and four 28-channel spots.
+        // Never send the virtual laser, Capture proxies or unused addresses.
+        QByteArray rig(512, 0);
+        if (universe == 0)
+        {
+            for (int first : {100, 160, 192, 224, 256})
+            {
+                const int end = first + (first == 100 ? 40 : 28);
+                if (data.size() >= end)
+                    std::copy(data.constData() + first, data.constData() + end, rig.data() + first);
+            }
+        }
+        binding.device->outputDmx(binding.port, rig);
+        return;
+    }
 
     QByteArray outputData = data;
     {

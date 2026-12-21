@@ -188,12 +188,18 @@ def check_patch():
  if len(outputs)!=1 or fixtures!=expected or laser is None or laser.findtext('{*}Model')!='Wookie series' or laser.findtext('{*}Mode')!='9 Channel (150G/200R/600B)':
   raise RuntimeError('Live requires the Spot patch and the center Wookie 200 R at 301')
  out=outputs[0];params=out.find('{*}PluginParameters')
- if (out.get('Plugin')!='ArtNet' or out.get('Name')!='127.0.0.1' or out.get('UID') not in ('','127.0.0.1') or
-     params is None or params.get('outputIP','127.0.0.1')!='127.0.0.1' or params.get('outputUni','0')!='0'):
-  raise RuntimeError('Live requires the saved Capture loopback route')
- if not params.get('outputIP') or not out.get('UID'):
-  repaired=re.sub(r'<Output [^>]+>\s*<PluginParameters [^>]+/>','<Output Plugin="ArtNet" Name="127.0.0.1" UID="127.0.0.1" Line="0"><PluginParameters outputIP="127.0.0.1" outputUni="0" transmitMode="Full" UniverseChannels="512" />',xml,count=1)
-  if repaired==xml:raise RuntimeError('Could not restore local Art-Net destination')
+ # A QLC+ Save during a performance can persist the temporary Micro line.
+ # Restore only this known rig's route before launching any DMX process.
+ uid=out.get('UID','')
+ micro=out.get('Plugin')=='SoundSwitch Hardware' and uid.startswith('soundswitch:micro:') and uid.endswith(':dmx:1')
+ local=(out.get('Plugin')=='ArtNet' and out.get('Name')=='127.0.0.1' and uid in ('','127.0.0.1') and
+        (params is None or (params.get('outputIP','127.0.0.1')=='127.0.0.1' and params.get('outputUni','0')=='0')))
+ if not local and not micro:raise RuntimeError('Unexpected Live output patch')
+ if micro or params is None or not params.get('outputIP') or not uid:
+  route='<Output Plugin="ArtNet" Name="127.0.0.1" UID="127.0.0.1" Line="0"><PluginParameters outputIP="127.0.0.1" outputUni="0" transmitMode="Full" UniverseChannels="512" /></Output>'
+  repaired,n=re.subn(r'<Output\b[^>]*(?:/>|>.*?</Output>)',route,xml,count=1,flags=re.S)
+  if not n:raise RuntimeError('Could not restore local Art-Net destination')
+  ET.fromstring(repaired)
   temp=path.with_suffix('.tmp')
   temp.write_text(repaired,encoding='utf8')
   temp.replace(path)

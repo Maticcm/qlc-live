@@ -52,7 +52,7 @@ class Mixer:
   self.book=json.loads(memory.read_text()) if memory.exists() else {'pos':[None]*6,'scene':[None]*8}
   self.book.setdefault('names',['']*8)
   self.book.setdefault('labels',['']*6)
-  self.s.update(names=self.book['names'],labels=self.book['labels'],preview=self.preview,frozen=False,solo=0,mute=0,darkMove=False,recall=-1,previous=False)
+  self.s.update(names=self.book['names'],labels=self.book['labels'],preview=self.preview,outputRoute='Art-Net',frozen=False,solo=0,mute=0,darkMove=False,recall=-1,previous=False)
   self.undo=None;self.soloUntil=0;self.moving=[False]*4
   self.dragSerial=(0,0)
   self.revision=0;self.cache={}
@@ -174,7 +174,13 @@ class Mixer:
   if k in ('drop','pulseTap','shorten','loop','black','gate','sync','flash','beat','motion','look','show','stop','freeze'):
    self.wall.stamp(k,x)
    if k=='black' and not v[14]:self.wall.cut=t+.12
-  if k.startswith('laser'):laser.control(self,k,x);return
+  if k=='outputRoute':
+   s['outputRoute']=x
+   if x!='Art-Net':laser.cut(self)
+   return
+  if k.startswith('laser'):
+   if s['outputRoute']=='Art-Net':laser.control(self,k,x)
+   return
   if k in ('stop','black','live','reset','clear','show','restoreRig','resumeRig') or (k=='gm' and x==0):laser.cut(self)
   if k=='reset':laser.init(s)
   if k=='smartGate':

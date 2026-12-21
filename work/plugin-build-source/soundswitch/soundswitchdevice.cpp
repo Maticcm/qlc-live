@@ -408,7 +408,7 @@ bool SoundSwitchDevice::hasOpenPorts() const
     return anyPortOpenLocked();
 }
 
-bool SoundSwitchDevice::openPort(int port)
+bool SoundSwitchDevice::openPort(int port, bool retryInitial)
 {
     if (port < 0 || port >= outputCount())
         return false;
@@ -423,7 +423,7 @@ bool SoundSwitchDevice::openPort(int port)
         m_openPorts[static_cast<std::size_t>(port)] = true;
     }
 
-    if (firstPort && !openTransport())
+    if (firstPort && !openTransport() && !retryInitial)
     {
         std::lock_guard<std::mutex> dataLock(m_dataMutex);
         m_openPorts[static_cast<std::size_t>(port)] = false;

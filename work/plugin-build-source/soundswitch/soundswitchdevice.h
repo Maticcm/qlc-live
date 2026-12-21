@@ -59,7 +59,8 @@ public:
     int outputCount() const;
 
     void updateIdentity(const SoundSwitchDeviceIdentity &identity);
-    bool openPort(int port);
+    bool openPort(int port, bool retryInitial = false);
+    QString outputState() const { return stateName(m_state.load()); }
     void closePort(int port);
     bool hasOpenPorts() const;
     void outputDmx(int port, const QByteArray &data);

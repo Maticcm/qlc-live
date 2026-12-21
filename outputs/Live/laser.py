@@ -111,7 +111,7 @@ def render(m,now,out):
  # These are virtual optics on the loopback universe. The native Wookie
  # stays at 0, including its mode channel. The proxy uses 321-474 only.
  out.update(dict.fromkeys(range(301,310),0))
- ready=bool(m.preview and m.armed and m.v[10] and m.v[15] and not m.v[14] and not s['show'])
+ ready=bool(s.get('outputRoute','Art-Net')=='Art-Net' and m.preview and m.armed and m.v[10] and m.v[15] and not m.v[14] and not s['show'])
  if not ready and s['laserOn']:cut(m)
  auto=s['laserMode']==1
  item=None
