@@ -2,7 +2,7 @@
 param([string]$Root, [string]$Package, [switch]$InstallIfMissing, [string]$TestRoot)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
-$digest = 'CF1857C8EA29AED9B7ADCA0BF4A298D5DBDB539695E0B5CA93017FCD28DE0C00'
+$digest = '4858DCAB53EF2CF7D2CBBE0B1A9D5B5D0870942554999FD16A18631610F607F6'
 if(![Environment]::Is64BitProcess){throw 'Use 64-bit Windows PowerShell or Install or Update.cmd.'}
 if($Root -and $TestRoot){throw 'Use one target only.'}
 $explicit=[bool]$Root
@@ -73,11 +73,11 @@ $stage=Join-Path ([IO.Path]::GetTempPath()) ('qlc-update-'+[guid]::NewGuid().ToS
 [IO.Directory]::CreateDirectory($stage)|Out-Null
 try{
 if(!$Package){
-    $Package=Join-Path $PSScriptRoot 'QLC-Live-1.5.7.zip'
+    $Package=Join-Path $PSScriptRoot 'QLC-Live-1.5.8.zip'
     if(!(Test-Path -LiteralPath $Package)){
         $Package="$stage\update.zip"
         [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
-        Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Maticcm/qlc-live/main/installer/QLC-Live-1.5.7.zip' -OutFile $Package
+        Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Maticcm/qlc-live/main/installer/QLC-Live-1.5.8.zip' -OutFile $Package
     }
 }
 if((Get-FileHash -LiteralPath $Package).Hash -ne $digest){throw 'Wrong update checksum. Download the matching Update.ps1 and ZIP again.'}
@@ -85,7 +85,7 @@ $source="$stage\payload"
 [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $Package).Path,$source)
 $bundle="$source\Stream Deck XL\local.qlc.livexl.streamDeckPlugin"
 [IO.Compression.ZipFile]::ExtractToDirectory($bundle,"$stage\deck")
-$backup=Join-Path $Root ('Backups\Pre-1.5.7-'+[guid]::NewGuid().ToString('N'))
+$backup=Join-Path $Root ('Backups\Pre-1.5.8-'+[guid]::NewGuid().ToString('N'))
 $changes=New-Object System.Collections.ArrayList
 function Install-ChangedFiles([string]$From,[string]$To,[string]$Label){
     foreach($file in Get-ChildItem -LiteralPath $From -File -Recurse){
@@ -139,7 +139,7 @@ try{
     }
     throw "Update failed. Previous files restored. $($_.Exception.Message)"
 }
-Write-Host "Verified QLC Live 1.5.7 at $Root. Updated $($changes.Count) files. Start Stream Deck and QLC Live normally."
+Write-Host "Verified QLC Live 1.5.8 at $Root. Updated $($changes.Count) files. Start Stream Deck and QLC Live normally."
 }finally{
     $temp=[IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
     $actual=(Resolve-Path -LiteralPath $stage).Path

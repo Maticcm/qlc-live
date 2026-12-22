@@ -8,6 +8,7 @@ async def run():
     qt=Path(os.environ['QT_ROOT'])
     with tempfile.TemporaryDirectory() as tmp:
         d=Path(tmp)
+        mix.wookieFile=d/'wookie-default.json'
         mix.memory=d/'memory.json'
         mix.custom=d/'colors.json'
         mix.lastMix=d/'last-mix.json'
@@ -40,6 +41,14 @@ async def run():
                 if not (d/'results.txt').exists():raise RuntimeError('No QtTest results')
                 print((d/'results.txt').read_text(encoding='utf8', errors='replace'))
                 if code:raise SystemExit(1)
+                restored=mix.Mixer()
+                assert restored.s['wookieDefault']==list(range(1,8))
+                assert not restored.s['laserOn']
+                for bad in ([],mix.wookieDraft,[1,1,0,0,0,0,128],[True,1,0,0,0,0,0],[14,1,0,0,0,0,0],[1,0,0,0,0,0,0]):
+                    try:mix.checked_wookie(bad)
+                    except ValueError:continue
+                    raise AssertionError('Accepted malformed cue')
+                print('Disarmed local default restored in a fresh mixer')
             finally:
                 task.cancel()
                 if proc.returncode is None:proc.kill();await proc.wait()

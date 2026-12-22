@@ -2,6 +2,8 @@
 
 A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wall, 24 AutoLoops, a Behringer X-Touch surface, a ten-page Stream Deck XL profile and two timecoded workspaces. This edition runs independently of Capture.
 
+**1.5.8** · [Wookie default cue](outputs/Live/Operator%20guide.md#superfly-and-position-cues) supports local save and disarmed recall across restarts.
+
 **1.5.7** · Superfly now follows strip 8 throughout all 24 AutoLoops on the Micro.
 
 **1.5.6** · [Superfly strobe options and Wookie position cues](outputs/Live/Operator%20guide.md#superfly-and-position-cues) include a slow rotation default, optional FX blackout during strobe and local cue recall.

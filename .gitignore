@@ -28,6 +28,7 @@ outputs/Live/wall_lib/
 outputs/Live/WallCache/
 outputs/Live/WallVideo/monitor.moc
 outputs/Live/last-mix.json
+outputs/Live/wookie-default.*
 outputs/Live/my-colors.json
 outputs/Live/wall-settings.json
 work/qt/

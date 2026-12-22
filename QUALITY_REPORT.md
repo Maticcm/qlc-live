@@ -1,4 +1,8 @@
-# QLC Live 1.5.7 · Superfly live mix
+# QLC Live 1.5.8 · Wookie default recall
+
+Offscreen Qt tests cover the incomplete starter, save and recall with synthetic data, unchanged disarmed state and restoration in a fresh mixer. The installer excludes local cue data. No projector output was tested.
+
+## QLC Live 1.5.7 · Superfly live mix
 
 The mixer regression checks strip 8 outside the first beat of each eight-beat phrase in all 24 AutoLoops, blackout restore, explicit FX OFF and USB loss. The camera recorded Superfly flashes at a requested 9.9 Hz with 100% depth and 25 ms lead. A 30 fps feed cannot establish 25 ms alignment or verify full extinction on every cycle.
 

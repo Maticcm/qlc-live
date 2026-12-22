@@ -13,7 +13,7 @@ dll = Path(sys.argv[1]) if len(sys.argv)>1 else repo/'work/plugin-build/soundswi
 sha = hashlib.sha256(dll.read_bytes()).hexdigest().upper()
 if sha not in (here/'Setup.ps1').read_text(encoding='ascii'):
     raise SystemExit('Verify the native build and pin its SHA256 in Setup.ps1 first.')
-bundle = here/'QLC-Live-1.5.7.zip'
+bundle = here/'QLC-Live-1.5.8.zip'
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for folder in (live,live/'Fixtures',outputs/'Stream Deck XL'):
         for f in sorted(folder.iterdir()):

@@ -75,6 +75,8 @@ Rectangle {
   property var direct
   property var derby
   property var derbyIndex
+  property var wookieDefault
+  property var wookieSave
   property var fxStrobe
   property var fxLead
   property var usbStatus
@@ -1177,6 +1179,34 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      readonly property string positionKey:heads.length?JSON.stringify([s.mask&15,heads.map(h=>[h.aim,h.xy,h.spread])]):""
      readonly property bool hasPosition:!!positionKey && !!cueBook[positionKey]
      property string notice:""
+     readonly property bool hasDefault:!!s.wookieDefault && s.wookieDefault.length===7
+     readonly property bool draftDefault:hasDefault && s.wookieDefault[5]==null
+     property bool saving:false
+     function saveDefault(){
+      if(armed||sending||saving||!online)return
+      const v=settings()
+      if(v.length!==7){notice="Fill all seven fields first";return}
+      saving=true
+      notice="Saving default…"
+      saveTimeout.restart()
+      deck.cmd("saveWookieDefault",v)
+     }
+     Timer{id:saveTimeout;interval:4000;onTriggered:{operatorPanel.saving=false;operatorPanel.notice="Save unconfirmed"}}
+     Connections{
+      target:s
+      function onWookieSaveChanged(){
+       if(!operatorPanel.saving)return
+       saveTimeout.stop()
+       operatorPanel.saving=false
+       operatorPanel.notice=s.wookieSave>0?"Default saved locally":"Save failed"
+      }
+     }
+     function loadDefault(){
+      if(armed||sending||saving||!hasDefault)return
+      values=[]
+      for(let i=0;i<7;i++)parameters.itemAt(i).entry.text=s.wookieDefault[i]==null?"":String(s.wookieDefault[i])
+      notice=draftDefault?"Starter cue · verify all fields and supply X and Y":"Loaded · verify all values"
+     }
      function storePosition(){
       const v=settings()
       if(!positionKey||v.length!==7||armed){notice="Select heads and fill all seven fields";return}
@@ -1243,12 +1273,14 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
       }
      }
      Txt{x:24;y:248;width:770;height:27;color:dim;font.pixelSize:15
-      text:"Pattern 1–13   ·   Size 1–127   ·   Rotation and position 0–127   ·   Session only"}
+      text:"Pattern 1–13   ·   Size 1–127   ·   Rotation and position 0–127   ·   Position cues last this session"}
      Btn{x:24;y:280;width:207;height:40;fs:15;label:"Save for position";enabled:!!operatorPanel.positionKey&&!operatorPanel.armed;onGo:operatorPanel.storePosition()}
      Btn{x:240;y:280;width:175;height:40;fs:15;label:"Load cue";enabled:operatorPanel.hasPosition&&!operatorPanel.armed;onGo:operatorPanel.loadPosition()}
-     Txt{x:426;y:280;width:368;height:40;color:mint;verticalAlignment:Text.AlignVCenter;font.pixelSize:15
+     Btn{x:425;y:280;width:177;height:40;fs:15;label:operatorPanel.hasDefault&&!operatorPanel.draftDefault?"Replace default":"Save default";enabled:online&&!operatorPanel.armed&&!operatorPanel.saving;onGo:operatorPanel.saveDefault()}
+     Btn{x:612;y:280;width:180;height:40;fs:15;label:"Load default";enabled:operatorPanel.hasDefault&&!operatorPanel.armed&&!operatorPanel.saving;onGo:operatorPanel.loadDefault()}
+     Txt{x:24;y:414;width:768;height:28;color:mint;verticalAlignment:Text.AlignVCenter;font.pixelSize:15
       text:operatorPanel.notice||(!operatorPanel.positionKey?"Select moving heads to link a cue":operatorPanel.hasPosition?"Position cue available":"No cue for this position")}
-     Btn{x:24;y:332;width:295;height:78;label:operatorPanel.armed?"Disarm":"Verify and arm";enabled:operatorPanel.ready
+     Btn{x:24;y:332;width:295;height:78;label:operatorPanel.armed?"Disarm":"Verify and arm";enabled:operatorPanel.ready&&!operatorPanel.saving
       onGo:{
        if(operatorPanel.armed){operatorPanel.disarm();return}
        operatorPanel.values=operatorPanel.settings()

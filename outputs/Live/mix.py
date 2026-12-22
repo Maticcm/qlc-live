@@ -89,6 +89,13 @@ def load_file(path,default,validate):
   except OSError as err:print('Settings backup failed:',err,flush=True)
   print(f'Cannot restore {path.name} ({exc}). Check the file before saving.',flush=True)
   return default
+wookieFile=P/'wookie-default.json'
+wookieDraft=[1,1,0,0,0,None,None]  # No projector coordinates until local verification.
+def checked_wookie(v):
+ if (type(v)!=list or len(v)!=7 or any(type(n)!=int or not 0<=n<=127 for n in v)
+     or not 1<=v[0]<=13 or v[1]==0):
+  raise ValueError('Invalid Wookie 9CH cue')
+ return v.copy()
 def checked_book(data):
  if not isinstance(data,dict):raise ValueError('Invalid memory')
  for k,n in [('pos',6),('scene',8),('names',8),('labels',6)]:
@@ -154,6 +161,7 @@ class Mixer:
         0<patch['limit']<=255 and all(valid_axis(patch.get(k)) for k in axes))
   self.s['preferMicro']=self.s['patchReady'] and patch.get('preferMicro') is True
   self.s['mediaErrors']=show_media(P/'Live.qxw')
+  self.s.update(wookieDefault=load_file(wookieFile,wookieDraft.copy(),checked_wookie),wookieSave=0)
   self.derbyWanted=True
   self.s.update(derby=False,derbyIndex=140,fxStrobe=True,fxLead=1,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
   self.gatePhase=0.;self.linkTime=0.;self.smart=None
@@ -700,6 +708,18 @@ class Mixer:
     if stream:actions=self.dragActions(request)
     for a in actions:
      if not isinstance(a,list) or len(a) not in (1,2):raise ValueError('action')
+     if a[0]=='saveWookieDefault':
+      # Only accept a normal desk edit. This never updates DMX or arms a cue.
+      if partial and not stream and len(a)==2 and self.s['outputRoute']=='Micro':
+       seq=abs(self.s['wookieSave'])+1
+       try:
+        cue=checked_wookie(a[1])
+        atomic(wookieFile,cue)
+       except (OSError,ValueError):
+        self.s['wookieSave']=-seq
+       else:
+        self.s.update(wookieDefault=cue,wookieSave=seq)
+      continue
      self.act(*a)
     if actions:self.push.set()
     if stream:
