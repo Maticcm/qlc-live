@@ -10,6 +10,7 @@ def rgb(code):return tuple(v/255 for v in bytes.fromhex(code))
 def blend(a,b,f):return tuple(x+(y-x)*f for x,y in zip(a,b))
 class Director:
  def __init__(self):
+  self.kick=self.drive=self.bass=self.hi=self.balance=0.
   self.tension=0.;self.reveal=0.;self.impact=0.;self.rest=0.;self.openness=.45;self.lastHero=-100.;self.charge=0.
   self.stage='Establish';self.family=0;self.cool=0;self.word=0;self.gate=(0.,0.,1.);self.bar=0.;self.lastCue=-1
   self.gateColor=(0.,0.,0.);self.gateMask=0;self.gateLead=-1;self.gateLast=None
@@ -68,8 +69,10 @@ class Director:
   self.beat=beat%1;self.phrase=round(beat%8,2) if d['show'] else None
   audio=self.audio=d['audio'];bands=audio.get('bands',[0]*6)
   sens=c['sensitivity']*.01
-  bass=self.bass=max(bands[:2])*sens*c['bass']*.01
-  hi=self.hi=max(bands[4:])*sens*c['high']*.01
+  bass=max(bands[:2])*sens*c['bass']*.01
+  self.bass=smooth(self.bass,bass,dt,27 if bass>self.bass else 115)
+  hi=max(bands[4:])*sens*c['high']*.01
+  self.hi=smooth(self.hi,hi,dt,19 if hi>self.hi else 74)
   self.section=audio.get('section','quiet')
   active=d['live'] or bool(d['show']);semantic=d['live']
   light=d['light'];lanes=d['lanes'];levels=[l[0]/255 for l in light]
@@ -159,12 +162,29 @@ class Director:
    for j in range(4):mix[j]+=row[j]*amp*.01*(1 if k in ('bass','treble') else sync)
   self.layers=[k for k,n in self.env.items() if abs(n)>.06 and any(c['mapping'][k][:4])]
   if d['show']:self.fx=['DMX • inferred']
-  self.kick=max(bass*audio.get('kick',0),math.exp(-self.beat*7)*c['beat']*.01)
-  self.drive=sat(self.env['drop']*sync+.5*self.kick+.44*self.env['pulse']*sync)
+  # Land the geometric crest on the beat. A short pickup closes the seam
+  # between repeated strokes. Hard accents and the gate retain their own edges.
+  pickup=min(.21,.045*d['bpm']/60*(2**(d['loopRate']-2) if score else 1))
+  fall=.5+.5*math.cos(math.pi*min(1,self.beat/.54))
+  rise=.5+.5*math.cos(math.pi*min(1,(1-self.beat)/pickup))
+  self.kick=max(smooth(self.kick,bass*audio.get('kick',0),dt,21 if bass>self.kick else 59),
+                (rise+fall)*c['beat']*.01)
+  impulse=sat(self.env['drop']*sync+.5*self.kick+.44*self.env['pulse']*sync)
+  self.drive=smooth(self.drive,impulse,dt,24 if impulse>self.drive else 93)
   self.gain=clamp(1+mix[0]+self.kick*.11,.01,1.35)
   if semantic:self.gain*=1.-sync*.55*(1.-sat(mean*8))
-  if d['show']:self.gain*=1.-sync*(1.-sat(mean*12))
-  self.ratio=1+min(.52,mix[1]+mix[3]+self.kick*.05)
+  if d['show']:
+   # Native channel polling can still describe the preceding dark frame
+   # at a scored cut. Take the four wall hits from the transport clock.
+   # The independent blackout, stale-data and master gates always win.
+   timed=c['auto'] and d.get('songNext') is not None
+   landing=timed and any(0<=sec-cut<.15 for cut in cuts)
+   silence=timed and any(-.1<=sec-cut<0 for cut in cuts)
+   self.gain*=1.-sync*(1.-max(sat(mean*12),float(landing)))
+   if silence or (c['auto'] and (not d['gm'] or not (any(levels) or landing))):self.black=True
+  scale=1+min(.52,mix[1]+mix[3]+self.kick*.05)
+  self.size=smooth(getattr(self,'size',scale),scale,dt,33 if scale>getattr(self,'size',scale) else 88)
+  self.ratio=self.size
   self.detail=sat(c['complexity']*.01+.2*self.env['build']*sync+(.22*(self.energy-.4) if c['auto'] else 0))
   self.t+=dt*c['speed']*.01*(.68+.46*self.energy if c['auto'] else .92)*clamp(1+mix[2],.1,2.4)*(1+sync*(clamp(d['bpm']/120*2**((d['loopRate'] if loop else d['rate'])-2),.5,2)-1))
   self.x=smooth(getattr(self,'x',0),clamp(pan,-1,1)*.34,dt,65)
@@ -174,7 +194,8 @@ class Director:
   delta=(d['aim'][3][0]-d['aim'][0][0])/150
   centre=sum((i%4-1.5)*l for i,l in enumerate(levels))/max(.1,sum(levels))
   self.ratio*=1+clamp(delta,-1.,1.)*.12*amount
-  self.offset=(amount*self.x+.16*centre*self.env['chase']*sync*c['direction']*.01+.095*c['camera']*.01*math.sin(self.t*.57),amount*self.y+.063*c['camera']*.01*math.sin(self.t*.88))
+  self.balance=smooth(self.balance,centre,dt,65)
+  self.offset=(amount*self.x+.16*self.balance*self.env['chase']*sync*c['direction']*.01+.095*c['camera']*.01*math.sin(self.t*.57),amount*self.y+.063*c['camera']*.01*math.sin(self.t*.88))
   # Choreography follows the same signed path, eighth notes and motion size as the fixture score.
   x=y=zoom=turn=0.
   if score:
@@ -182,19 +203,34 @@ class Director:
    side=sum((j%4-1.5)*v for j,v in enumerate(notes))/max(.05,sum(notes))
    hit=max(notes);direction=score['sign'];a=beat*math.pi/2
    stroke=math.sin(a)*direction;arc=math.cos(a)
-   if mode=='cross':turn=.23*stroke;zoom=.08*abs(arc)
+   # A held charge radiates out on the last stroke, then returns to zero.
+   release=.5-.5*math.cos(math.pi*sat((1.-prog)*4*score['bars']))
+   pressure=prog*release
+   if mode=='cross':turn=.23*stroke;zoom=.08*arc*arc
    elif mode=='bounce':x=.26*side;y=.1*math.sin(2*a)
    elif mode=='step':y=.18*side;x=.24*side
    elif mode=='orbit':turn=.45*stroke;x=.14*stroke;y=.14*arc
-   elif mode=='rush':x=.17*side;zoom=.13*hit+.12*prog
+   elif mode=='rush':x=.17*side;zoom=.13*hit+.12*pressure
    elif mode=='impact':zoom=.23*hit;turn=.11*side
-   elif mode=='charge':zoom=.18*prog;turn=.24*stroke*prog
+   elif mode=='charge':zoom=.18*pressure;turn=.24*stroke*pressure
    elif mode=='pump':zoom=.27*hit
    elif mode=='wave':y=.16*stroke;turn=.09*side
    elif mode=='lift':y=-.18*arc;zoom=.17*hit
    travel=score['size']*sync*c['direction']*.01
    x*=travel;y*=travel;turn*=travel;zoom*=score['size']*sync
-  self.loopMotion=tuple(smooth(p,n,dt,55 if score else 160) for p,n in zip(self.loopMotion,(x,y,zoom,turn)))
+  elif d['show']:
+   # Faded passes the lead from fan to lift. WINSON travels through the
+   # mirrored centre on alternating phrases. Use the actual spot readback.
+   panSpan=(d['aim'][3][0]-d['aim'][0][0])/38
+   lift=(d['aim'][1][1]+d['aim'][2][1]-30)/25
+   direction=sync*c['direction']*.01
+   if d['show']==61:
+    y=.115*clamp(lift,-1,1)*direction
+    zoom=.13*clamp(panSpan,-1,1)*direction
+   else:
+    turn=.085*math.sin(math.pi*beat/4)*direction*sat(self.energy+self.tension)
+    zoom=.085*abs(panSpan)*direction
+  self.loopMotion=tuple(smooth(p,n,dt,52 if score else 63 if d['show'] else 160) for p,n in zip(self.loopMotion,(x,y,zoom,turn)))
   x,y,zoom,self.spin=self.loopMotion
   self.offset=(self.offset[0]+x,self.offset[1]+y);self.ratio*=1.+zoom
   self.chase=self.env['chase']*sync*c['direction']*.012

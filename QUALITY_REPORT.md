@@ -1,4 +1,12 @@
-# QLC Live 1.5.2 · release candidate
+# QLC Live 1.5.3 · release candidate
+
+[Playback evidence](Documentation/Regression.md) · [Register](QUALITY_AUDIT.md) · [Installation](Documentation/Updates.md) · [Physical checks](Documentation/Commissioning.md)
+
+The 1.5.3 pass addresses Q44 through Q49. The stock scores now anticipate tight reversals and restore 23 rests. AutoLoops approach formations ahead of the downbeat. The wall takes its four scored drop entries from the transport clock. XL stays at 1.5.2.0.
+
+Both full muted shows returned to live with 1,593 fresh readings in total. After those runs the four cuts were rechecked on the GPU with delayed channel data. Desk, school patch, Qt and controller simulations passed. An initial busy-port test conflicted with the isolated playback host and passed on its own. Real device reload and Qt diagnostics remain open under Q27 and Q25. No physical output, projection or acoustic sync was tested.
+
+## 1.5.2 · release candidate
 
 **Software and isolated installation checks passed. Physical commissioning remains open.** [Installer](Documentation/Updates.md) · [Test record](Documentation/Regression.md) · [Issue register](QUALITY_AUDIT.md) · [Site checklist](Documentation/Commissioning.md)
 

@@ -1,6 +1,7 @@
 """One score per loop. Each hex digit lights a subset of a row, bit 0 at audience left.
 Bar tokens encode formation, path, direction of propagation and phrase variation."""
 from math import floor,cos,pi,ceil
+from functools import lru_cache
 from engine import clamp
 from motion import POSES
 # name | bars | two inks | spot and floor eighth notes | path per phrase (aim:motion)
@@ -57,6 +58,9 @@ def phrase(k,b,i):
  if k in (4,8,11,23):
   scale=.42+.58*(bar+1)/bars
   if k==11 and part==6:scale=.18
+ # Leave travel for the cross-stage handoff in Domino. A full-size
+ # overrun here would demand a second reversal immediately before the hit.
+ if k==2:scale=.56
  if k==10 and not outer:motion=5;speed=1
  if k==13 and outer:motion=0
  if k==14 and not outer:motion=3
@@ -65,20 +69,21 @@ def phrase(k,b,i):
  if k==22 and not outer:motion=9
  return aim,motion,speed,offset,bool(rev),scale,bar,part
 
-def accent(k,b,i,reverse,bar,part):
+@lru_cache(maxsize=2048)
+def grid(k,i,reverse,bar):
  _,bars,inks,rows,path=BOOK[k]
+ part=bar*len(path)//bars
  r=i//4;j=i%4
- t=b*2
- if k==7 and not r:t=b*1.5
+ t=2.
+ if k==7 and not r:t=1.5
  if k==4 and bar>=6:t*=2
  if k==8:t*= (.5,1,1,2)[part]
  if k==11 and part in (1,4,7):t*=2
  if k==23:t*= (.5,1,1,1,2,1,2,2)[part]
  if k==10 and not r:t*=.5
- if k==14:t+=.26*r
- if k==17:t+=.5*j
- if k==12 and not r:t=b
- step=floor(t);u=t-step
+ if k==12 and not r:t=1.
+ offset=.26*r if k==14 else .5*j if k==17 else 0
+ step=0
  if reverse ^ bool(k in (2,6,15,20,21) and bar%2):j=3-j
  row=rows[r]
  if k==11:
@@ -91,17 +96,48 @@ def accent(k,b,i,reverse,bar,part):
  if k==9 and bar==3:row=(9,0,6,0,0,0,0,0) if not r else (3,0,12,0,6,0,0,0)
  if k==19 and bar==1:row=(9,0,6,0,0,0,0,0) if not r else (0,1,2,4,8,4,2,1)
  if k==16 and bar in (1,2):j=3-j
- bit=1<<j
+ return t,offset+step,row,1<<j,j
+
+def accent(k,b,i,reverse,bar,part):
+ bars=BOOK[k][1]
+ r=i//4
+ speed,shift,row,bit,j=grid(k,i,reverse,bar)
+ # Whole-cycle phase even for a six-against-eight row or half-time ramp.
+ local=b%(bars*4)
+ t=local*speed+shift
+ step=floor(t);u=t-step
  tail=.30 if k in (1,2,15,18,21) else .68 if k in (3,14,17,22) else .48
- weight=max((tail**d for d in range(4) if row[(step-d)%8]&bit),default=0)
- peak=weight*(1-(1-tail)*smooth((u-.17)/.83))
+ # Read the actual previous row through direction changes and the wrap.
+ # No ghost notes borrowed from an upcoming bar. Decay once per onset.
+ peak=0.
+ for back in range(4):
+  if step-back<4*bar*speed+shift:
+   prev=(bar-1)%bars
+   rate,offset,pattern,channel,_=grid(k,i,reverse,prev)
+   edge=4*(prev+1)*rate+offset
+   n=ceil(edge)-1
+   while n>=prev*4*rate+offset:
+    age=(local-bar*4)*speed+edge-n
+    if age>=4:break
+    if pattern[n%8]&channel:
+     peak=tail**(max(0.,age-.12)**1.25)
+     break
+    n-=1
+   break
+  if row[(step-back)%8]&bit:
+   age=back+u
+   # A short shoulder on the pick, followed by one continuous release.
+   peak=tail**(max(0.,age-.12)**1.25)
+   break
  base=.29 if not r else .34
  if k in (1,2,13,18):base=.14 if not r else .24
  if k==12:peak=1-smooth((b%1-.1)/.85) if r else smooth(b%1)
  if k==22:base=.54 if not r else .32
  if k in (4,8,23):base+=.23*bar/(bars-1)
  if k==11 and part==6:base*=.4;peak*=.55
- if k==9 and bar==3 and b%4>2:base*=.22;peak*=.25
+ if k==9 and bar==3:
+  breath=smooth((b%4-2)/.56)
+  base*=1-.78*breath;peak*=1-.75*breath
  color=r
  if k in (0,5,10,13,18,21):color^=int(j in (1,2))
  if k in (1,6,14,20):color^=int(j>=2)
@@ -229,15 +265,39 @@ class Loops:
   ink=palette[c] if mode==0 else l['ab'[c if mode==1 else mode-2]]
   rate=2**(s['loopRate']-2)
   
+  hz=rate*s['bpm']/60
   xy=None;spread=0
+  size=s['loopSize']
   if i<4:
    pin=s['loopAim'][i]
-   pan,tilt=POSES[aim][i]
-   if pin:
-    xy=[pin.get('pan',pan),pin.get('tilt',tilt)]
+   # At double and quadruple time reduce the distance between formations.
+   # Absolute operator pins always win. Do not divide or reset the beat.
+   room=min(1.,((2.26+.012*l['slew'])/hz)**1.65)
+   if speed==.5:size*=room
+   def focus(index):
+    x,y=POSES[index][i]
+    return [pin.get('pan',x*room),pin.get('tilt',15+(y-15)*room)]
+   if pin or room<1:
+    xy=focus(aim)
     spread=pin.get('spread',0)
-   self.centers[i]=xy or (pan,tilt)
-  return dict(l,xy=xy,spread=spread,aim=aim,motion=motion,building=False,travel=round(scale*s['loopSize']),
+   self.centers[i]=xy or POSES[aim][i]
+  lane=dict(l,xy=xy,spread=spread,aim=aim,motion=motion,building=False,travel=round(scale*size),
    phase=offset if motion in (5,6,11) else 25+offset,order=0,mirror=k in (5,9,22),reverse=bool(rev)^bool(s['loopReverse']),
    transition=s['loopFade'],beat=0,blend=0,a=ink,level=l['level']*amp*s['loopEnergy']/90,
-   attack=3,release=18,fade=l["fade"] if mode else 25),b*speed,speed*rate*s['bpm']/60
+   attack=3,release=18,fade=l["fade"] if mode else 25)
+  if i<4 and not s['darkMove']:
+   lane['gesture']=(tuple(sorted(pin.items())),s['loopSize'],s['loopReverse'])
+   # Anticipate a scored bar, including the last-to-first join. Evaluate
+   # both moving curves at the same clock, so velocity survives the splice.
+   remaining=4-b%4
+   lead=clamp(hz*(1.12+.004*(100-l['slew'])),1.,3.92)
+   if k in (0,2,6):lead=min(3.96,lead*1.29)
+   if remaining<lead:
+    aim2,m2,rate2,offset2,rev2,scale2,_,_=phrase(k,(floor(b/4)+1)*4,i)
+    if (aim,motion,rev,scale)!=(aim2,m2,rev2,scale2):
+     xy2=focus(aim2) if xy else None
+     future=dict(lane,aim=aim2,xy=xy2,motion=m2,travel=round(scale2*size),
+                 phase=offset2 if m2 in (5,6,11) else 25+offset2,reverse=rev2^bool(s['loopReverse']))
+     u=1-remaining/lead
+     lane['arrival']=(future,b*rate2,hz*rate2,smooth(u*1.14))
+  return lane,b*speed,speed*hz

@@ -81,13 +81,13 @@ def shape(p,t,j):
   y=.36*cos(.5*pi*t)
  elif p==5:
   d=(2*t-(j+3)*.5)%4
-  w=.055+.945*max(0,1-d/1.48)**1.4
+  w=.055+.945*(1-smooth(d/1.48)+smooth((d-3.72)/.28))
   y=.55*w-.22
  elif p==6:
   h=t%2
-  x*=.26+.85*smooth(h/1.45)
-  w=.09+.91*(1-smooth((h-.58*a-.16)/1.2))
-  y=.72*(1-a)*sin(pi*h*.5)
+  x*=.26+.85*smooth(h/1.4)*(1-smooth((h-1.42)/.58))
+  w=.09+.91*(1-smooth((h-.58*a-.16)/1.2))*(1-smooth((h-1.36)/.5))+.91*smooth((h-1.86)/.14)
+  y=.72*(1-a)*sin(pi*h*.5)**2
  elif p==7:
   y=.92-1.6*a*a+.14*arc
   w=.5+.5*cos(.5*pi*t-a*pi)**2
@@ -101,7 +101,7 @@ def shape(p,t,j):
   y=.95*cos(.5*pi*t)
   x*=.82+.19*arc
  elif p==11:
-  w=.045+.955*max(0,1-abs(x-swing)*1.6)
+  w=.045+.955*(1-smooth(abs(x-swing)*1.6))
   x*=.85
   y=.43*arc
  return x,y,w
@@ -153,6 +153,15 @@ def render(m,now,out):
  for j in range(-3,4):
   x,y,w=shape(p,t,-j if reverse else j)
   if item:
+   # Morph the virtual fan into the next shape before the bar line.
+   # Never carry a lit ray into a written rest or a blackout.
+   following=CUES[k][(bar+1)%len(CUES[k])]
+   if p>=0 and following!=p and b%4>3.32:
+    f=smooth((b%4-3.32)/.68)
+    if following<0:w*=1-f
+    else:
+     a,z,g=shape(following,t,-j if reverse else j)
+     x+=f*(a-x);y+=f*(z-y);w+=f*(g-w)
    u=(j+3)*.5
    n=int(u)
    gain=notes[n] if u==n else (notes[n]+notes[n+1])*.5

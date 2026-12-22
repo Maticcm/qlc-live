@@ -50,7 +50,7 @@ void main(){
   v+=.74*ink(y,.001)+ink(length(vec2(p.x,p.y+.09))-.38,.003)*smoothstep(-.1,-.04,p.y);
   h=smoothstep(-.6,.33,p.y);
  }else if(scene==2){
-  float u=r*(3.3+detail*3.)-t*1.1-beat*.08;
+  float u=r*(3.3+detail*3.)-t*1.1-beat*.055;
   float f=fract(u);v=ink((f-.25)*.21,.002+.003*bass)*(.55+.4*cos(floor(u)*1.6));
   v+=ink((f-.38)*.21,.0004)*.28;
   v*=smoothstep(.04,.25,r)*(1.-smoothstep(1.05,1.68,r));h=.5+.43*sin(floor(u)*.89+t);
@@ -167,7 +167,7 @@ void main(){
  if(scene==6){
   x=fract(u+t*.046*(1.+v))*4.2-2.1;
   y=.35*sin(2.*x+t*.61+v*2.)+.13*cos(3.*x-t*.35)+.61*(v-.5)+.07*(w-.5);
-  k*=.34+.42*pow(abs(v*2.-1.),3.);
+  k*=(.34+.42*pow(abs(v*2.-1.),3.))*(1.-smoothstep(1.82,2.1,abs(x)));
  }else if(scene==7 || scene==11){
   x=(mod(id,216.)/216.-.5)*4.;z=floor(id/216.)/90.-.5;
   if(scene==7)y=.22*sin(3.*x+t+z*2.)+.24*cos(x*2.-t*.7+z*4.)+.58*z;
@@ -180,7 +180,7 @@ void main(){
  }else if(scene==9){
   z=fract(w+t*.18);
   float r=(.061+.33*v)/(1.08-z);
-  x=r*cos(a);y=r*sin(a);k*=z*z*1.35;
+  x=r*cos(a);y=r*sin(a);k*=z*z*1.35*(1.-smoothstep(.88,1.,z));
  }else if(scene==10){
   float b=fract(t*.26+floor(v*3.)/3.);
   float r=.065+(1.-sq(1.-b))*(.62+w*.86)+.14*drive;

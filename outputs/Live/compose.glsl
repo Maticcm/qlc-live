@@ -38,7 +38,7 @@ vec3 mixOut(vec2 p){
  if(transition==4)return mix(paint(beforeTex,.5+d*(1.-t*.36),heroA),paint(nowTex,.5+d*(1.38-.38*t),heroB),t);
  if(transition==8)p+=w*.18*sin(p.yx*12.+t*4.);
  vec3 a=paint(beforeTex,p,heroA),b=paint(nowTex,p,heroB);
- if(transition==1)return a*max(0.,1.-2.*t)+b*max(0.,2.*t-1.);
+ if(transition==1)return a*(1.-smoothstep(0.,.5,t))+b*smoothstep(.5,1.,t);
  if(transition==2)t=smoothstep(p.x-.09,p.x+.09,t*1.2-.1);
  if(transition==3)t=smoothstep(length(d)-.05,length(d)+.05,t*.82-.06);
  if(transition==5){

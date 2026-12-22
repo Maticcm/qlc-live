@@ -1,4 +1,21 @@
-# Regression record · QLC Live 1.5.2
+# Regression record · QLC Live 1.5.3
+
+## 1.5.3 playback and motion review
+
+The two local WAVs ran end to end in muted QLC+ with all physical outputs removed. The hidden RTX 3080 wall reported a median 60 fps. The desk returned to Live and then Stop gave zero output. Samples are periodic readbacks, not a count of DMX packets.
+
+| Show | Fresh / stale | Wall cues | Written rests | Peak angular acceleration before / after |
+|---|---:|---:|---:|---:|
+| [Faded](QA/faded-153.jpg) | 831 / 0 | 10 / 10 | 9 | 1,475 / 361 °/s² |
+| [Save The World](QA/winson-153.jpg) | 762 / 0 | 16 / 16 | 14 | 2,626 / 361 °/s² |
+
+Peak estimates use the largest absolute second difference of the encoded 16-bit pan and tilt channels at 25 steps per second. They describe the target trajectory only. The first run exposed a 61 to 101 ms wait for the dark channel readback to clear at four drops. Several long dissolves start under intentional darkness. The last correction uses transport time on those four hits. Replayed all four around their cues at 50 fps on the GPU with data delayed by 100 ms. Each preceding frame was black, each target frame was lit and separate master-off and blackout tests stayed black. [Drop sequence samples](QA/drops-153.jpg) show the lead-in, preceding frame, 120 ms and 1.12 seconds after each hit. The final correction received targeted replays, not another full-length run.
+
+- [24 AutoLoops](QA/loops-153.jpg) played across their end joins through the desk and hidden GL renderer. The four traces show pan and tilt. The lower strips show eight dimmers. The 144 BPM first revision still missed a bar target by about 23 degrees. After adjusting anticipations, maximum angular error at native bar lines measured 1.25 degrees or less at 90, 144, 155 and double and quadruple 144 BPM in the [desk cadence test](../work/qa/arrivals.py). These are default settings with no physical feedback.
+- [33 wall scenes](QA/scenes-153.jpg), ten transitions, 13 motion settings including still, 11 formations, ten rhythm settings, five color modes and 12 looks played in accelerated frame-by-frame simulation at 60 samples per second. Reviewed sampled images and motion traces. [Twelve red fan shapes](QA/fan-153.png) were sampled through complete cycles in software. Real laser channels remain off.
+- The Qt suite, all 10,190 sequence frames, simulated X-Touch and XL controls passed. A busy-port test initially collided with the test instance on 18495 and passed after the host closed. Both original songs migrate separately. A modified Faded sequence stayed byte-identical while the original WINSON sequence updated. A second migration changed neither.
+
+### Earlier evidence
 
 ## 1.5.2 release checks
 

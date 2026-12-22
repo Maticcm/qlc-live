@@ -65,12 +65,21 @@ def wave(l,i,beat,hz):
     else:dx,dy=signed*22*sn,6*cs
     w=tau*hz/4
     # Constrain the throw before asking the axis to follow an impossible path.
-    peak=(1,20,15,11,20,13,14,23,22,15,21,33,22)[k]
-    scale=l['travel']*.01*min(1,(24+.77*l['slew'])/(peak*w),300/(peak*w*w))
-    # Taper the whole stroke at extreme centres instead of hitting a flat stop.
-    span=(0,0,0,11,5,13,0,15 if not outer else 6,4,12,0,16,6)[k]
-    if span:scale=min(scale,max(0,min(43-el,el+68))/span)
-    return yaw+scale*dx,el+scale*dy
+    horizontal=(0,20,15,11,17,0,14,18,22,0,21,0,22)[k]
+    vertical=(0,0,0,11,10,13,0,10,4,11,0,21,6)[k]
+    scale=l['travel']*.01
+    if horizontal:scale*=min(1,(18+.87*l['slew'])/(horizontal*w),345/(horizontal*w*w))
+    if vertical:
+        curve=20 if k==4 else 33 if k==11 else vertical
+        scale=min(scale,l['travel']*.01*min(1,(13+.68*l['slew'])/(vertical*w),280/(curve*w*w)))
+    # Compress only the outward stroke near a rail. Retain the full return.
+    def stroke(centre,offset,lo,hi):
+        centre=clamp(centre,lo,hi)
+        space=(hi-centre if offset>0 else centre-lo)
+        if abs(offset)<=space*.76:return centre+offset
+        width=.24*space
+        return centre+(1 if offset>0 else -1)*(space-width*width/(abs(offset)-space*.76+width))
+    return stroke(yaw,scale*dx,-65,65),stroke(el,scale*dy,-68,43)
 
 def follow(p,v,goal,feed,dt,vmax,acc,lo,hi):
     # Match the velocity of the reference path. Braking against each isolated
@@ -102,10 +111,17 @@ class Travel:
         elif self.frozen is None:
             self.frozen=[a+b*abs(b)/(2*acc) for a,b,acc in zip(p,v,(430,350))]
         target=self.frozen or wave(l,i,beat,hz)
+        if not freeze and 'arrival' in l:
+            future,b,f,w=l['arrival']
+            landing=wave(future,i,b,f)
+            target=[x+(y-x)*w for x,y in zip(target,landing)]
         bounds=((-65,65),(-68 if preview else 11,43))
         goal=[clamp(a,*bound) for a,bound in zip(target,bounds)]
         key=(l['motion'],l['aim'],tuple(l['xy'] or ()),l['spread'],l['phase'],l['order'],
              l['mirror'],l['reverse'],l['travel'],freeze,epoch)
+        # Authored bar changes already have a lead-in. Only an operator
+        # handoff (including a manual pin) should restart the transition.
+        if 'gesture' in l:key=(l['gesture'],freeze,epoch)
         if key!=self.key:
             self.key=key
             if dark:

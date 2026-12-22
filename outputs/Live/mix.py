@@ -745,6 +745,11 @@ class Mixer:
       j%2==step%2,j==(step+2*(i//4))%4][ch]
    env=.5+.5*math.cos(math.pi*clamp((u-.07)/(.28+.006*l['release']),0,1)) if ch==6 else 1
    density=r*(2 if ch==9 else 1)
+   if ch and ch!=6:
+    # Let the old column recede before the next arrives. Keep the paired
+    # exchanges broad, and give the skipping and rolling notes a short pick.
+    taper=(0,.26,.30,.56,.56,.78,0,.49,.35,.82)[ch]
+    env=1-taper*smooth((u-.22)/.78)
    level=l['level']*s['trim'][int(i>=4)]*.0255*(1-.83*l['depth']/100*(1-w*env)*min(1,3/density))
    if l['slot']>=0:level*=s['play'][l['slot']]/100
    rolling=bool(s['pulse']>>i&1)
@@ -791,7 +796,10 @@ class Mixer:
    buf=self.light[i]
    for k,dest in enumerate((level,*col)):
     tau=(.024 if hit else (.018+.0018*l['attack'] if dest>buf[k] else .04+.0022*l['release'])) if not k else max(.001,l['fade']*.004,.075 if l['blend']>=2 else 0)
-    if not k and ch==6 and dest>buf[k]:tau=.022+.00075*l['attack']
+    if not k and ch and not hit:
+     # A sixteenth-note run must release faster than a slow vocal pulse.
+     if dest>buf[k]:tau=min(.016+.00125*l['attack'],.15/density)
+     else:tau=min(tau,(.16+.003*l['release'])/density)
     if (self.directColor if k else self.directLevel)>>i&1:buf[k]=dest
     else:buf[k]+=(dest-buf[k])*(1-math.exp(-dt/tau))
    if not live:buf[0]=0

@@ -13,7 +13,7 @@ if($verify){
     $pluginRoot=Join-Path $dest 'TestPlugins'
 }
 $checks=@{
- 'Lighting.zip'='d46e56e8891ba014bfbc345f1442a85645230f96bd2151f1f422aae2c5c04fa2'
+ 'Lighting.zip'='f7b669605a04595e3d85fb2027ffbdfabc5ea3ba6d43f7db40785ed4588a0179'
  'StreamDeck.msi'='65c1c2c1709c6b95aa1ea5671d314feebe03803a1ecdb1386165c5e7c0c08556'
  'VC_redist.x64.exe'='cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b'
 }

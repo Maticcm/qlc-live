@@ -79,6 +79,8 @@ for a in C.iter('Font'):
  f=a.text.split(',');f[1]=str(round(int(f[1])*scale*.94));a.text=','.join(f)
 node(node(C,'Properties'),'Size',Width=round(1705*scale),Height=round(905*scale))
 save(R,P/'Live.qxw')
+from score import migrate
+migrate(P/'Live.qxw',P/'Live.qxw')
 cfg=dict(buttons=buttons,sliders=sliders,defaults=defaults,ids=ids,colors=rgb,pairs=duo,looks=looks)
 (P/'console.json').write_text(json.dumps(cfg,indent=2))
 
