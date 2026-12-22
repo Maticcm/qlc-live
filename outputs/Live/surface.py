@@ -99,7 +99,7 @@ class Surface(legacy.XTouch):
 
     def disconnect(self):
         for j, handle in self.held.values():
-            if self.m.flash.get(j) is handle: self.m.act('flash', [j,0])
+            if self.m.flash.get(('mcu',j)) is handle: self.m.act('flash', [j,0],source='mcu')
         self.m.endGate()
         self.touched.clear()
         self.held.clear()
@@ -211,7 +211,7 @@ class Surface(legacy.XTouch):
         if not down:
             if n in self.held:
                 j,handle = self.held.pop(n)
-                if self.m.flash.get(j) is handle: act('flash',[j,0])
+                if self.m.flash.get(('mcu',j)) is handle: act('flash',[j,0],source='mcu')
             self.m.push.set()
             return
         if n in ASSIGN or n in (46,47):
@@ -220,8 +220,8 @@ class Surface(legacy.XTouch):
         elif n in (48,49): act('rate',s['rate']+(1 if n==49 else -1))
         elif n<8 or n==95:
             j = min(n,8)
-            act('flash',[j,1])
-            self.held[n] = (j,self.m.flash.get(j))
+            act('flash',[j,1],source='mcu')
+            self.held[n] = (j,self.m.flash.get(('mcu',j)))
         elif n<24:
             k,v = row(b,n,s)
             if k in ('reverse','mirror'): v = int(not matches(s,k,v))

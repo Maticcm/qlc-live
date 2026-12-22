@@ -2,6 +2,8 @@
 
 A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wall, 24 AutoLoops, a Behringer X-Touch surface, a ten-page Stream Deck XL profile and two timecoded workspaces. This edition runs independently of Capture.
 
+**1.5.2** · Use [Install or Update.cmd](installer/Install%20or%20Update.cmd) in the full private kit for a new PC or an existing school installation. This release fixes transient lights after blackout, simultaneous control gestures and missed wheel, key and tempo steps. [Results](Documentation/Regression.md)
+
 **1.5.1** · Background USB discovery removes a periodic Art-Net stall. Playback handoff follows the final measured pose. Temporary loop keys recover after controller loss. Both native shows now have scored wall sequences under Autopilot. [Release evidence](QUALITY_REPORT.md)
 
 **Existing school installation** • Close QLC+ and exit Stream Deck, then run [Update.cmd](installer/Update.cmd) from a checkout or use [Update.ps1](installer/Update.ps1) by itself. See [update and rollback](Documentation/Updates.md). This updates the current Windows x64 per-user kit. For a new PC, run INSTALL.cmd in the private transfer kit. Python 3.12 x64 is detected or downloaded by the installer. Music, credentials, the QLC+ application, graphics dependencies and vendor installers are private.

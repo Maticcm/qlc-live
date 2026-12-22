@@ -85,7 +85,7 @@ Drag encoders vertically or use the wheel. The lower strip groups accent, strobe
 
 **Shape the handoff.** Start with Flow and 420 ms. Use Soft for longer reveals or Snap for a fast entrance with a braking tail. The 100–1800 ms setting is a minimum for automated transitions. Long throws can take longer. Large moves at high rates shrink to stay within the programmed travel envelope.
 
-**Mix.** Each fixture has a level and mute. **Solo** isolates the selection while held for up to eight seconds. **Unmute** clears all mutes. Fixtures provides two group masters, per-fixture hits and accent strength. Held hits expire after four seconds. Banks contains playback levels, color combinations and the six X-Touch bank choices. The twelve Looks apply to the selection. They replace multiple attributes at once. For a single adjustment, edit that layer directly.
+**Mix.** Each fixture has a level and mute. **Solo** isolates the selection while held for up to eight seconds. **Unmute** clears all mutes. Fixtures provides two group masters, per-fixture hits and accent strength. Held hits expire after four seconds. Hit, Hold and Solo require live output with blackout released. Stop and blackout clear temporary accents. The X-Touch and console can hold the same fixture independently. Changing selection during an XY or intensity drag discards stale edits. Start a new drag to edit the new selection. The faders accept up and down arrow keys. Dials and horizontal sliders accept left and right arrows. Banks contains playback levels, color combinations and the six X-Touch bank choices. The twelve Looks apply to the selection. They replace multiple attributes at once. For a single adjustment, edit that layer directly.
 
 ## Clock and pulse
 

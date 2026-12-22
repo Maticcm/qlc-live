@@ -162,13 +162,15 @@ Rectangle {
  property int serial:0
  property double nextDrag:0
  property var pendingDrag:null
+ property int dragMask:0
+ property string dragSide:""
  property int outstanding:0
  property bool needsRead:false
  Timer{id:dragFlush;interval:12;repeat:false;onTriggered:flushDrag()}
  function flushDrag(){
   dragFlush.stop()
   if(!pendingDrag||outstanding>=2)return
-  let msg=pendingDrag
+  let packet=pendingDrag
   pendingDrag=null
   outstanding++
   nextDrag=Date.now()+12
@@ -181,9 +183,9 @@ Rectangle {
    if(pendingDrag)flushDrag()
    if(!dragging&&!outstanding){needsRead=true;pump()}
   }
-  req.send(JSON.stringify({stream:streamId,seq:++serial,actions:[msg]}))
+  req.send(JSON.stringify(packet))
  }
- function beginDrag(){dragging++}
+ function beginDrag(){if(!dragging){dragMask=s.mask;dragSide=s.side}dragging++}
  function endDrag(){dragging=Math.max(0,dragging-1);flushDrag();if(!outstanding)pump()}
  property var queue: []
  property bool busy:false
@@ -218,6 +220,7 @@ Rectangle {
   tab=[0,2,0,0,0,0,5,1,5,6][n]
   if(local&&(s.page!==n||busy))cmd("page",n)
  }
+ readonly property bool canAccent:online&&!!s.live&&!s.show&&!s.black
  property bool writePos:false
  property bool writeCue:false
  readonly property int firstSpot:s.lanes?Math.max(0,s.lanes.slice(0,4).findIndex((l,i)=>s.mask&(1<<i))):0
@@ -255,7 +258,7 @@ Rectangle {
   }
   submitted++
   if(dragging&&["laserLevel","laserWidth","loopEnergy","loopSize","loopPhase","loopFade","loopRelease","xy","rgb","level","strip","trim","play","phase","depth","travel","zoom","edge","spread","slew","fade","attack","release","pulseDepth","riseMs","gm","strobeRate","strobeDepth","hit","transition","beatPhase"].includes(k)){
-   pendingDrag=[k,x]
+   pendingDrag={stream:streamId,seq:++serial,mask:dragMask,side:dragSide,actions:[[k,x]]}
    if(Date.now()>=nextDrag)flushDrag()
    else if(!dragFlush.running)dragFlush.start()
    return
@@ -337,12 +340,22 @@ Rectangle {
   Accessible.role:Accessible.Button
   Accessible.name:label
   property bool pressed:ma.pressed
+  property bool heldDown:false
+  function releaseHold(cancelled){
+   tempoHold.stop()
+   if(!heldDown)return
+   heldDown=false
+   if(cancelled&&smart)cmd("smartGate",["ui",-1])
+   else up()
+  }
+  onVisibleChanged:if(!visible)releaseHold(true)
+  onEnabledChanged:if(!enabled)releaseHold(true)
   Glyph{visible:!!btn.glyph;name:btn.glyph;anchors.horizontalCenter:parent.horizontalCenter;y:btn.height*.19;width:27;opacity:btn.on||ma.pressed? 0.62:.87}
   Txt{anchors.fill:parent;anchors.topMargin:btn.glyph?btn.height*.4:0;horizontalAlignment:Text.AlignHCenter;text:btn.label;color:btn.on||ma.pressed?ink:btn.fg;font.pixelSize:btn.fs;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12}
   MouseArea{id:ma;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.PointingHandCursor
-   onPressed:{if(btn.tempoKey){btn.newRoll=btn.pulseKey&&!s.pulse;tempoHold.restart()}btn.go()}
-   onReleased:{tempoHold.stop();if(btn.hold)btn.up()}
-   onCanceled:{tempoHold.stop();if(btn.smart)cmd("smartGate",["ui",-1]);else if(btn.hold)btn.up()}
+   onPressed:{btn.heldDown=btn.hold;if(btn.tempoKey){btn.newRoll=btn.pulseKey&&!s.pulse;tempoHold.restart()}btn.go()}
+   onReleased:btn.releaseHold(false)
+   onCanceled:btn.releaseHold(true)
   }
  }
  component Rail: Item{
@@ -364,8 +377,12 @@ Rectangle {
   Accessible.role:Accessible.Slider
   Accessible.name:label
   activeFocusOnTab:visible&&enabled
-  Keys.onLeftPressed:edit(Math.max(minimum,value-1))
-  Keys.onRightPressed:edit(Math.min(limit,value+1))
+  function step(delta){
+   target=Math.min(limit,Math.max(minimum,Math.round(display)+delta))
+   edit(target);releaseId=submitted
+  }
+  Keys.onLeftPressed:step(-1)
+  Keys.onRightPressed:step(1)
   Rectangle{anchors.fill:parent;visible:r.activeFocus;color:"transparent";border.color:dim}
   Txt{text:r.label;width:parent.width-51;height:20;font.pixelSize:15;fontSizeMode:Text.HorizontalFit;minimumPixelSize:12;elide:Text.ElideRight}
   Txt{anchors.right:parent.right;text:r.label.includes("mixed")&&!handle.pressed?"—":Math.round(r.display-r.zero)+r.suffix;color:r.tone;font.pixelSize:16;font.family:"Consolas"}
@@ -382,7 +399,7 @@ Rectangle {
     r.sent=next;r.edit(next)
    }
    function finish(){r.releaseId=submitted;endDrag()}
-   onWheel:w=>{r.edit(Math.min(r.limit,Math.max(r.minimum,r.value+Math.sign(w.angleDelta.y))));w.accepted=true}
+   onWheel:w=>{r.step(Math.sign(w.angleDelta.y));w.accepted=true}
    onPressed:m=>{beginDrag();r.sent=-1;dragTo(m.x)}
    onPositionChanged:m=>{if(pressed)dragTo(m.x)}
    onReleased:m=>{dragTo(m.x);finish()}
@@ -463,6 +480,16 @@ Rectangle {
   property int temp:0;property int releaseId:0;property int originValue:0
   readonly property int shown:slide.pressed||releaseId>acknowledged?temp:value
   signal edit(int xval)
+  function step(delta){
+   temp=Math.min(100,Math.max(0,shown+delta))
+   edit(temp);releaseId=submitted
+  }
+  Accessible.role:Accessible.Slider
+  Accessible.name:main?"Grand master":"Fixture level"
+  activeFocusOnTab:visible&&enabled
+  Keys.onUpPressed:step(1)
+  Keys.onDownPressed:step(-1)
+  Rectangle{anchors.fill:parent;visible:f.activeFocus;color:"transparent";border.color:dim}
   width:96;height:318
   Num{anchors.horizontalCenter:parent.horizontalCenter;text:f.shown+"%";color:f.main?mint:paper;font.pixelSize:f.main?25:18}
   Item{x:0;y:52;width:f.width;height:f.height-73
@@ -485,11 +512,11 @@ Rectangle {
    MouseArea{id:slide;anchors.fill:parent;anchors.topMargin:-20;anchors.bottomMargin:-20;preventStealing:true;cursorShape:Qt.SizeVerCursor
     property real offset:0
     function move(y){let n=Math.max(0,Math.min(100,Math.round((1-(y-20-offset)/(height-40))*100)));if(n!==f.temp){f.temp=n;f.edit(n)}}
-    onPressed:m=>{beginDrag();f.temp=f.value;offset=m.y-20-(1-f.value/100)*(height-40);if(Math.abs(offset)>21)offset=0;move(m.y)}
+    onPressed:m=>{beginDrag();f.temp=f.releaseId>acknowledged?f.temp:f.value;offset=m.y-20-(1-f.temp/100)*(height-40);if(Math.abs(offset)>21)offset=0;move(m.y)}
     onPositionChanged:m=>{if(pressed)move(m.y)}
-    onReleased:{f.releaseId=submitted;endDrag()}
+    onReleased:m=>{move(m.y);f.releaseId=submitted;endDrag()}
     onCanceled:endDrag()
-    onWheel:w=>{f.edit(Math.min(100,Math.max(0,f.value+Math.sign(w.angleDelta.y))));w.accepted=true}
+    onWheel:w=>{f.step(Math.sign(w.angleDelta.y));w.accepted=true}
    }
   }
  }
@@ -498,6 +525,13 @@ Rectangle {
   property real raw:Number(s[param]||0);property color tone:mint
   property real local:0;property int releaseId:0
   readonly property real current:turn.pressed||releaseId>acknowledged?local:raw
+  function step(delta){turn.change(current+delta*(param==="strobeRate"?0.1:1))}
+  Accessible.role:Accessible.Dial
+  Accessible.name:title
+  activeFocusOnTab:visible&&enabled
+  Keys.onLeftPressed:step(-1)
+  Keys.onRightPressed:step(1)
+  Rectangle{anchors.fill:parent;visible:d.activeFocus;color:"transparent";border.color:dim}
   width:112;height:97
   Cap{anchors.horizontalCenter:parent.horizontalCenter;text:d.title;font.letterSpacing:.45;font.pixelSize:12}
   Item{anchors.horizontalCenter:parent.horizontalCenter;y:22;width:54;height:54
@@ -514,11 +548,11 @@ Rectangle {
   MouseArea{id:turn;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.SizeVerCursor;preventStealing:true
    property real origin;property real start
    function change(v){let next=Math.max(d.low,Math.min(d.high,d.title==="STROBE Hz"?Math.round(v*10)/10:Math.round(v)));d.local=next;cmd(d.param,next);d.releaseId=submitted}
-   onPressed:m=>{start=d.raw;d.local=start;origin=m.y-m.x;beginDrag()}
+   onPressed:m=>{start=d.releaseId>acknowledged?d.local:d.raw;d.local=start;origin=m.y-m.x;beginDrag()}
    onPositionChanged:m=>{if(pressed)change(start+(origin-m.y+m.x)*(d.title==="STROBE Hz"? 0.10:.5))}
    onReleased:endDrag()
    onCanceled:endDrag()
-   onWheel:w=>{change(d.raw+Math.sign(w.angleDelta.y)*(d.title==="STROBE Hz"? 0.1:1));w.accepted=true}
+   onWheel:w=>{d.step(Math.sign(w.angleDelta.y));w.accepted=true}
   }
  }
  component Pad:Btn{
@@ -536,7 +570,6 @@ Rectangle {
   Accessible.name:caption.text
   onGo:{if(isLoop){heldKey=handle;moment=true;cmd("loop",[number,heldKey])}else cmd("look",number)}
   onUp:{if(moment)cmd("loopUp",heldKey);moment=false}
-  onVisibleChanged:if(!visible&&moment){cmd("loopUp",heldKey);moment=false}
   Glyph{x:34;y:6;width:15;name:"scan-line";visible:padKey.isLoop&&s.wallLoop===padKey.number}
   Num{x:10;y:7;text:("0"+(padKey.number+1)).slice(-2);color:padKey.on||padKey.pressed?ink:padKey.pending?gold:dim;font.pixelSize:13}
   Glyph{visible:!padKey.isLoop;name:padKey.isLoop?"":lookIcons[padKey.number];anchors.right:parent.right;anchors.rightMargin:10;y:8;width:17;opacity:padKey.on? 0.45:.76}
@@ -586,13 +619,13 @@ Rectangle {
   Rectangle{y:50;width:1600;height:65;color:"#292b2f"
    Btn{x:12;y:11;width:133;height:43;label:s.show?"Take live":s.live?"Output on":"Go live";on:!!s.live;onGo:cmd("live")}
    Line{x:158;y:9;width:1;height:47}
-   Btn{x:173;y:11;width:42;height:43;label:"−";fs:22;tempoKey:true;onGo:cmd("bpm",s.bpm-1)}
+   Btn{x:173;y:11;width:42;height:43;label:"−";fs:22;tempoKey:true;onGo:cmd("nudgeBpm",-1)}
    Rectangle{x:217;y:11;width:148;height:43;color:field
     Num{x:9;height:43;text:Number(s.bpm||0).toFixed(1);font.pixelSize:29;color:paper}
     Cap{x:104;y:7;text:"BPM";font.pixelSize:11}
     Row{x:103;y:27;spacing:2;Repeater{model:4;Rectangle{width:8;height:6;color:index===Math.floor(s.count)?gold:"#55585c"}}}
    }
-   Btn{x:367;y:11;width:42;height:43;label:"+";fs:21;tempoKey:true;onGo:cmd("bpm",s.bpm+1)}
+   Btn{x:367;y:11;width:42;height:43;label:"+";fs:21;tempoKey:true;onGo:cmd("nudgeBpm",1)}
    Btn{x:416;y:11;width:104;height:43;label:s.taps===1?"Tap again":"Tap BPM";tempoKey:true;accent:gold;onGo:strike("tap")}
    Btn{x:524;y:11;width:91;height:43;label:"Resync";onGo:cmd("sync")}
    Btn{x:619;y:11;width:133;height:43;fs:14;enabled:!!s.qlcBpm;on:!!s.follow&&!!s.qlcBpm
@@ -650,7 +683,7 @@ Rectangle {
     Btn{x:12+72*(index%4);y:413+39*Math.floor(index/4);width:index===6?141:69;height:36;fs:14;label:modelData;on:s.mask===[51,76,6,9,85,170,-1][index];onGo:cmd("group",[5,6,3,4,8,9,10][index])}}
    Rail{x:16;y:496;width:277;enabled:sel.length>0;label:!sel.length?"Select fixtures":same("level",val("level"))?"Intensity":"Intensity   ·   mixed";value:val("level");onEdit:v=>cmd("level",v)}
    Btn{x:12;y:542;width:92;height:37;label:"Mute";enabled:sel.length>0;on:!!s.mask&&(s.mute&s.mask)===s.mask;accent:"#ee8063";onGo:cmd("mute")}
-Btn{x:108;y:542;width:92;height:37;label:"Solo";hold:true;enabled:sel.length>0;on:!!s.solo;onGo:cmd("solo",1);onUp:cmd("solo",0)}
+Btn{x:108;y:542;width:92;height:37;label:"Solo";hold:true;enabled:canAccent&&sel.length>0;on:!!s.solo;onGo:cmd("solo",1);onUp:cmd("solo",0)}
 Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unmute")}
   }
   Rectangle{visible:!visuals;x:313;y:118;width:828;height:588;color:surface
@@ -798,7 +831,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        Rectangle{width:96;height:4;color:hue(index)}
        Btn{y:8;x:5;width:86;height:36;label:lamp(index);on:!!(s.mask&(1<<index));onGo:cmd("select",index)}
        Fader{y:57;height:313;value:s.lanes?s.lanes[index].level:0;level:s.meters?s.meters[index]:0;onEdit:v=>cmd("strip",[index,v])}
-       Btn{x:5;y:388;width:86;height:40;label:"Hit";hold:true;enabled:!s.show;on:!!s.held&&s.held.includes(index);onGo:cmd("flash",[index,1]);onUp:cmd("flash",[index,0])}
+       Btn{x:5;y:388;width:86;height:40;label:"Hit";hold:true;enabled:canAccent;on:!!s.held&&s.held.includes(index);onGo:cmd("flash",[index,1]);onUp:cmd("flash",[index,0])}
       }
      }
      Btn{x:177;y:476;width:416;label:"Wookie 200 R   /   "+laserStatus+"    ›";fg:s.laserOn?rose:paper;onGo:laserEditor=true}
@@ -1373,8 +1406,8 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
   }
   Rectangle{y:709;width:1600;height:131;color:"#25272a"
    Dial{x:2;y:16;title:"ACCENT";param:"hit"}
-   Btn{x:118;y:17;width:94;height:97;label:"Hold";glyph:"sun";enabled:sel.length>0&&!s.show;on:!!s.held&&s.held.includes(8);hold:true;onGo:cmd("flash",[8,1]);onUp:cmd("flash",[8,0])}
-   Btn{x:216;y:17;width:86;height:97;label:"Hit";glyph:"activity";enabled:sel.length>0&&!s.show;on:!!s.held&&s.held.includes(9);onGo:cmd("flash",[9,1])}
+   Btn{x:118;y:17;width:94;height:97;label:"Hold";glyph:"sun";enabled:canAccent&&sel.length>0;on:!!s.held&&s.held.includes(8);hold:true;onGo:cmd("flash",[8,1]);onUp:cmd("flash",[8,0])}
+   Btn{x:216;y:17;width:86;height:97;label:"Hit";glyph:"activity";enabled:canAccent&&sel.length>0;on:!!s.held&&s.held.includes(9);onGo:cmd("flash",[9,1])}
    Line{x:316;y:13;width:1;height:105}
    Dial{x:322;y:16;title:"STROBE Hz";param:"strobeRate";raw:s.hz||0;low:1;high:20;suffix:" Hz";tone:rose}
    Dial{x:427;y:16;title:"STROBE DEPTH";param:"strobeDepth";tone:rose}

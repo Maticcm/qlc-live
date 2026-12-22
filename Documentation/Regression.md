@@ -1,4 +1,26 @@
-# Regression record · QLC Live 1.5.1
+# Regression record · QLC Live 1.5.2
+
+## 1.5.2 release checks
+
+The reference build was 914e72b. No hardware was driven. The development workstation used a separate profile and muted QLC+ workspace with all outputs removed for the full playbacks. The two shorter Art-Net runs used unicast to 127.0.0.2. The complete passes ran during the UI work, before the final keyboard and tempo changes. The desk interaction tests cover those later changes.
+
+| Full playback | Readbacks | Stale | Wall scene entries | Largest launch-relative delay | Median reported wall rate |
+|---|---:|---:|---:|---:|---:|
+| [Faded](QA/live-61.jpg) | 829 | 0 | 10/10 | 52 ms | 60 fps |
+| [Save The World](QA/live-161.jpg) | 762 | 0 | 16/16 | 26 ms | 60 fps |
+
+The renderer logged the first packet timestamp on each scene change. The largest delay occurred at the start of the final 2.3-second Faded dissolve. Each hard cut was within 17 ms of the marker. Inspected one image after each transition. The last transport returned to Live, then Stop produced zero levels. These timings exclude projection, loudspeakers and optical response.
+
+- At zero base intensity, all four local moving-head dimmers previously reached 189 after pressing Hold while stopped and taking Live. The same test now reads zero. Blackout release also returned zero. Disabling the desk connection cleared Solo and Hold. Checked independent releases with simulated MCU messages.
+- Changing selection between streamed samples previously sent the final XY coordinates to the inner pair instead of the outer pair. Repeated with real QML calls against the embedded console, including RGB A/B and spots/PAR selection. The new targets kept their previous values.
+- Qt Quick tests issued real Qt pointer, key and wheel events to a temporary copy of the console with an isolated mixer. Eight rapid steps gave one change before correction and eight afterward. Six rapid tempo clicks changed the tempo by one before correction and six afterward. Checked all page tabs, the five Visuals tabs, loss of a visible held control, XY, mute, master, pulse, tap/hold strobe logic and wall blackout. No visible flashing or stage output.
+- Fresh setup with an existing Python installation, update from 1.5.1, missing-plugin recovery, retained user files and a second run use isolated TestPlugins. Restored 1,420 XL files in an isolated folder and confirmed a second upgrade changed zero files. The first CMD launch inherited PowerShell 7 modules and failed before writing the desk. Both launchers now clear that variable locally. Repeating the CMD launch verified the hashes and completed. MSI, shortcuts and driver behavior require the actual show environment.
+
+To repeat the pointer test in the source checkout, set QT_ROOT to the Qt 6.10.2 MinGW x64 directory and VIDEO_ROOT to a prepared Live folder containing the WallVideo module. Include the MinGW compiler bin directory in PATH. Use the same Python environment as check_live.py.
+
+```powershell
+& $py -B -X utf8 work/qa/qt_live.py
+```
 
 ## 1.5.1 follow-up
 

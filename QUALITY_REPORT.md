@@ -1,4 +1,14 @@
-# QLC Live 1.5.1 · release candidate
+# QLC Live 1.5.2 · release candidate
+
+**Software and isolated installation checks passed. Physical commissioning remains open.** [Installer](Documentation/Updates.md) · [Test record](Documentation/Regression.md) · [Issue register](QUALITY_AUDIT.md) · [Site checklist](Documentation/Commissioning.md)
+
+The follow-up to 914e72b resolves seven additional issues. Across 43 entries, 39 corrections were rechecked, two visual changes reviewed and two observations remain open. Q25 concerns Qt startup diagnostics. Q27 concerns reloading the real Stream Deck host. Exit it through the tray before setup. No physical output was used for this release.
+
+- Hold no longer survives blackout or waits for the next Go Live. Independent console and X-Touch holds release separately. Late XY, level and RGB edits no longer affect a different selection or color side.
+- Rapid fader, dial, keyboard and tempo input passed the [Qt Quick test](work/qa/tst_live.qml). Both native shows ran with all 26 wall scene entries in sequence. Captured frames appear in the test record.
+- [Install or Update.cmd](installer/Install%20or%20Update.cmd) handles a fresh private kit or an existing installation. The public update excludes music and vendor software.
+
+## Previous 1.5.1 verification
 
 **Software checks passed. Physical commissioning is outstanding.** [Audit](QUALITY_AUDIT.md) · [Regression results](Documentation/Regression.md) · [Update](Documentation/Updates.md) · [Show PC checklist](Documentation/Commissioning.md)
 

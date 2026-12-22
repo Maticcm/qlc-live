@@ -51,6 +51,8 @@ limits={'bank':5,'beatOrder':3,'order':3,'motion':12,'aim':10,'beat':9,'blend':4
         'mrate':6,'brate':6,'crate':6,'gobo':5,'easing':2,'look':11,'slot':7,
         'pair':7,'select':7,'group':10,'zone':5,'recallScene':7,'recallPos':5,
         'storeScene':7,'storePos':5,'save':5}
+# A delayed drag may outlive its target when another surface changes selection.
+selection_drags=frozenset('xy rgb level phase depth travel zoom edge spread slew fade attack release transition beatPhase'.split())
 def checked_lane(i,values):
  if not isinstance(values,dict):raise ValueError('Invalid lane')
  l=lane(i)
@@ -226,17 +228,21 @@ class Mixer:
    self.applyMaster()
   elif overall:self.v[15]=round(value*100/overall)
   if not value:laser.cut(self)
+ def clearAccents(self):
+  # A suppressed Hit must not reappear via the release envelope.
+  for _,mask in self.flash.values():self.directLevel|=mask
+  self.flash.clear()
+  self.s['solo']=0
  def event(self,i,value,now,send):
   if i==15:self.reportMaster(value,now);return
   if (i==10 and not value) or (i==14 and value):
-   self.endGate();self.s['derby']=False
+   self.endGate();self.clearAccents();self.s['derby']=False
   if i in (10,14) and value==127:return
   self.v[i]=value
   if (i==10 and not value) or (i==14 and value) or (i==15 and not value):laser.cut(self)
   if i==10:
    self.armed=now if value else 0
    if not value:
-    self.flash.clear()
     self.auto.clear(255)
     self.s.update(pulse=0,division=0,pulseGlow=0)
  def tick(self,t):
@@ -265,11 +271,14 @@ class Mixer:
   return min(.05,dt)
  def selected(self):
   return [i for i in range(8) if self.s['mask']>>i&1]
- def act(self,k,x=0):
+ def act(self,k,x=0,*,source='desk'):
   if not isinstance(k,str):return
   # Reject bad targets before cancelling any active layers or writing state.
   if k in limits and (type(x)!=int or not 0<=x<=limits[k]):return
   if k in ranges and not bounded(x,*ranges[k]):return
+  if k=='nudgeBpm':
+   if type(x)==int and abs(x)==1:self.act('bpm',self.s['bpm']+x)
+   return
   if k=='side' and x not in ('a','b'):return
   if k=='color' and not valid_color(x):return
   if k in ('xy','nudge') and not (pair(x) and all(bounded(a,-180,180) for a in x)):return
@@ -313,6 +322,7 @@ class Mixer:
     self.s['pageSeq']+=1
    return
   t=time.perf_counter();self.tick(t);s=self.s;v=self.v;ls=s['lanes']
+  if (k=='flash' and x[1] or k=='solo' and x) and (not self.armed or not v[10] or v[14] or s['show']):return
   if k in ('drop','pulseTap','shorten','loop','black','gate','sync','flash','beat','motion','look','show','stop','freeze'):
    self.wall.stamp(k,x)
    if k=='black' and not v[14]:self.wall.cut=t+.12
@@ -396,7 +406,7 @@ class Mixer:
   if k in ('stop','black','live','reset','clear','drop','look','slot'):self.endGate()
   if k not in ('group','select','recallScene','bank','side','gm','solo','live','black','flash','storeScene','storePos'):s['recall']=-1
   if k in ('stop','reset','live','black'):
-   s.update(solo=0)
+   self.clearAccents()
    if k in ('stop','reset'):s['frozen']=False
    if k=='reset':s.update(mute=0,darkMove=False)
   # Manual faders bypass the cue envelope for the addressed channels only.
@@ -509,7 +519,8 @@ class Mixer:
     self.drop[i]=self.beat;self.offsets[i].clear()
     ls[i].update(mrate=3,brate=3,aim=1,beat=2 if i>=4 else 0,
                  motion=7 if i<4 else 0,level=96 if i<4 else 86,fade=8,attack=5)
-   self.flash[10]=(t+.24,target);s['mask']=prev
+   if self.armed and v[10] and not v[14]:self.flash['drop',10]=(t+.24,target)
+   s['mask']=prev
   elif k in ('tap','pulseTap'):
    if k=='pulseTap':
     if not s['mask']:return
@@ -544,8 +555,8 @@ class Mixer:
     atomic(custom,s['saved'])
   elif k=='flash':
    j,on=x
-   if on:self.flash[j]=(t+(.32 if j==9 else 4),s['mask'] if j>=8 else 1<<j)
-   else:self.flash.pop(j,None)
+   if on:self.flash[source,j]=(t+(.32 if j==9 else 4),s['mask'] if j>=8 else 1<<j)
+   else:self.flash.pop((source,j),None)
   elif k=='reset':
    self.act('stop')
    s.update(lanes=[lane(i) for i in range(8)],mask=255,look=-1,slot=-1,rate=2,trim=[82,72],side='a',play=[86]*8,previous=False)
@@ -633,8 +644,19 @@ class Mixer:
   s['interval']=round(60000/s['bpm']/2**s['division'])
   s['taps']=len(self.taps) if self.taps and self.last-self.taps[-1]<1.45 else 0
   s.update(live=bool(self.v[10] and self.armed),black=bool(self.v[14]),gm=round(self.v[15]/2.55),count=count%4,
-    meters=[round(x*self.v[15]*self.wall.c['overall']/65025) if not self.v[14] else 0 for x in levels],held=list(self.flash))
+    meters=[round(x*self.v[15]*self.wall.c['overall']/65025) if not self.v[14] else 0 for x in levels],held=sorted({j for _,j in self.flash}))
   return s
+ def dragActions(self,request):
+  seq=(request['stream'],request['seq'])
+  if not all(type(v)==int for v in seq) or seq<=self.dragSerial:return []
+  self.dragSerial=seq
+  actions=request['actions']
+  for action in actions:
+   if not pair(action):raise ValueError('drag')
+   k=action[0]
+   if k in selection_drags and request.get('mask',self.s['mask'])!=self.s['mask']:return []
+   if k=='rgb' and request.get('side',self.s['side'])!=self.s['side']:return []
+  return actions
  async def http(self,r,w):
   try:
    while True:
@@ -660,10 +682,7 @@ class Mixer:
     if not partial:self.deckSeen=time.perf_counter()
     actions=request['actions'] if partial else request
     stream=partial and 'stream' in request
-    if stream:
-     seq=(request['stream'],request['seq'])
-     if seq<=self.dragSerial:actions=[]
-     else:self.dragSerial=seq
+    if stream:actions=self.dragActions(request)
     for a in actions:
      if not isinstance(a,list) or len(a) not in (1,2):raise ValueError('action')
      self.act(*a)
@@ -692,8 +711,9 @@ class Mixer:
  def frame(self,now):
   dt=clamp(now-self.frameTime,0,.05);self.frameTime=now
   self.tick(now);s=self.s;out={};live=self.armed and self.v[10]
-  self.flash={k:v for k,v in self.flash.items() if v[0]>now}
+  if self.flash:self.flash={k:v for k,v in self.flash.items() if v[0]>now}
   if now>=self.soloUntil:s['solo']=0
+  if self.linkTime and now-self.linkTime>1.5 and (self.flash or s['solo']):self.clearAccents()
   for i,base in enumerate([161,225,257,193,121,101,111,131]):
    l=s['lanes'][i];n=i%4
    previous=self.auto.prev[i]

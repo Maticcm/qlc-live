@@ -51,7 +51,7 @@ function status(s,a){
  case 'pulseTap':return s.pulse?4+s.division:0
  case 'shorten':return !s.pulse||s.division===(x===1?3:-2)?'dim':0
  case 'endPulse':return s.pulse?0:'dim'
- case 'flash':return +s.held.includes(9)
+ case 'flash':return !s.live||s.black?'dim':+s.held.includes(9)
  case 'drop':return s.pulse||s.mask?+s.held.includes(10):'dim'
  case 'look':case 'motion':case 'beat':return +all(l=>l[k]===x)
  default:return 0

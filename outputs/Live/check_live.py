@@ -176,9 +176,59 @@ async def midi(m):
         unit.put(k,i,50)
         await unit.input([176,16+i,1])
         assert unit.read(k,i)[0]==51,k
-    await unit.input([144,3,127]);assert 3 in m.flash
-    unit.disconnect();assert not m.touched and 3 not in m.flash
+    m.linkTime=mix.time.perf_counter()
+    if m.v[14]:m.act('black')
+    if not m.armed:m.act('live')
+    await unit.input([144,3,127]);assert 3 in m.state()['held']
+    m.act('flash',[3,1])
+    unit.disconnect();assert not m.touched and 3 in m.state()['held']
+    m.act('flash',[3,0]);assert 3 not in m.state()['held']
+    m.act('flash',[3,1]);await unit.input([144,3,127])
+    m.act('flash',[3,0]);assert 3 in m.state()['held']
+    await unit.input([128,3,0]);assert 3 not in m.state()['held']
     print('6 virtual MCU banks, 48 faders, 96 row keys, 8 encoders and motor echo rejection passed')
+
+
+def accents(clock):
+    m=mix.Mixer()
+    m.send=lambda k,v:m.event(10 if k==13 else k,0 if k==13 else v,clock[0],m.send)
+    def step():
+        clock[0]+=.025
+        m.linkTime=clock[0]
+        m.frame(clock[0])
+    m.act('group',4)
+    request=dict(stream=123,seq=1,mask=9,side='a',actions=[['xy',[3,10]]])
+    assert m.dragActions(request)==request['actions']
+    m.act('group',3)
+    assert not m.dragActions(dict(request,seq=3))
+    assert not m.dragActions(dict(request,mask=6,seq=2))
+    m.act('side','b')
+    assert not m.dragActions(dict(request,mask=6,seq=4,actions=[['rgb',[0,0]]]))
+    assert m.dragActions(dict(request,seq=5,actions=[['gm',83]]))==[['gm',83]]
+    assert m.s['mask']==6 and m.s['side']=='b'
+    m.act('group',0);m.act('level',0);m.act('hit',100)
+    m.act('flash',[8,1]);m.act('solo',1)
+    assert not m.flash and not m.s['solo']
+    m.act('live');step()
+    assert not any(m.sentLevels)
+    for external in (False,True):
+        m.act('flash',[8,1]);m.act('solo',1)
+        for _ in range(6):step()
+        assert any(m.sentLevels) and m.s['solo']
+        if external:m.event(14,255,clock[0],m.send)
+        else:m.act('black')
+        m.act('flash',[9,1]);m.act('solo',1)
+        assert not m.flash and not m.s['solo']
+        step();m.act('black');step()
+        assert not any(m.sentLevels) and not m.state()['held']
+    m.act('level',50);step()
+    assert any(m.sentLevels)
+    m.act('black');step();assert not any(m.sentLevels)
+    m.act('black');step();assert any(m.sentLevels)
+    m.act('flash',[8,1]);m.act('solo',1);step()
+    clock[0]+=1.6;m.frame(clock[0])
+    assert not m.flash and not m.s['solo']
+    print('Blackout, stop, link expiry, clean return and live look restoration passed')
 
 
 def transport(m,clock):
@@ -350,6 +400,7 @@ def main():
             assert not m.s['resume'] and len(m.s['saved'])==6
             m.auto.base[0]=(0,0,1);m.act('recallScene',0);assert m.auto.base[0]
             m.auto.clear(255)
+            accents(clock)
             exercise(m,clock)
             m.saveMix();assert mix.Mixer().s['resume']
             transport(m,clock);wall_handoff(m,clock);show_score(m,clock)

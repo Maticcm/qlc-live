@@ -1,4 +1,4 @@
-# Live performance · AutoLoops and XL 1.5.1
+# Live performance · AutoLoops and XL 1.5.2
 
 [Start Live](Start%20Live.cmd) · Home keys · Bank A · Bank B
 

@@ -1,4 +1,4 @@
-# QLC Live 1.5.1 control inventory
+# QLC Live 1.5.2 control inventory
 
 The desk state lives in Mixer. QLC+ owns the native show transport and patched universe. The wall mirrors resolved frames. The XL and MCU surfaces submit changes and consume snapshots. The inventory describes implemented controls. For verification scope see [Regression](Regression.md).
 
