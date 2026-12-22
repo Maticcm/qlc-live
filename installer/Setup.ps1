@@ -81,7 +81,11 @@ $runtime=Join-Path $dest 'runtime'
 if($LASTEXITCODE){throw 'Creating the application Python environment failed.'}
 $py=Join-Path $runtime 'Scripts\python.exe'
 Confirm-FileHash "$dest\App\qlcplus5.exe" 'E97AC1410814E62A0E95D3588BB2AA138305CF75DEAC4F313000BF1810FD9B2B'
-Confirm-FileHash "$dest\App\Plugins\soundswitch.dll" '26DAE5C5F4C7BF8A668C1DF9077B60A8124CCCEA68368E0CE72592A8ED332F9D'
+$driver="$dest\App\Plugins\soundswitch.dll"
+$updatedDriver='0049A4A8D1F38245FD521238DE85B0A5DF7BC9CE852EE90B4235DDE53E72CB4D'
+if($fresh -or (Get-FileHash -LiteralPath $driver).Hash -ne $updatedDriver){
+    Confirm-FileHash "$dest\App\Plugins\soundswitch.dll" '26DAE5C5F4C7BF8A668C1DF9077B60A8124CCCEA68368E0CE72592A8ED332F9D'
+}
 $mode=if($fresh){'--install'}else{'--check'}
 & $py -B -X utf8 "$dest\prepare.py" $mode
 if($LASTEXITCODE){throw "Application check failed under $dest. See the first error above."}

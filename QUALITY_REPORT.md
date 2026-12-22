@@ -1,4 +1,8 @@
-# QLC Live 1.5.5 · X-Touch strobe and pulse
+# QLC Live 1.5.6 · Superfly timing and position cues
+
+The operator confirmed slow Superfly rotation on the Micro after switching from Static to Slow. Native frame tests exercised 6.0–20.0 Hz requests at 0.1 Hz increments with three white lead offsets and FX blackout. Qt tests covered position association, unarmed recall, unmatched positions, Sync FX and timing choices. The camera was unavailable for high-speed optical verification. No physical Wookie emission test was performed.
+
+## 1.5.5 · X-Touch strobe and pulse
 
 Offline MCU regression passed for SCRUB and jog preset, tempo isolation, GROUP tap and hold, release, cancellation, blackout, disconnect and pulse subdivision limits. The XL keeps its cancel-only key. These checks do not measure physical light output.
 

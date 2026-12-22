@@ -27,7 +27,13 @@ def check_depth():
     assert not m.s['derby']
     m.act('usbStatus','Streaming')
     m.act('derby', 1)
-    assert m.frame(t)[131] > 0
+    assert m.frame(t)[131] > 0 and m.frame(t)[135]==140
+    for value in (64,200,140):
+        m.act('derbyIndex',value)
+        assert m.frame(t)[135]==value
+    for lead in (0,2,1):
+        m.act('fxLead',lead)
+        assert m.state()['fxLead']==lead
     m.act('gate', 1)
     assert m.s['strobing']
     masters = (161, 225, 257, 193, 121, 101, 111, 131)
@@ -53,6 +59,17 @@ def check_depth():
     frame = m.frame(t)
     assert m.sentLevels[4:7] == [0]*3
     assert m.state()["gateMask"] == 112
+    m.act('fxStrobe',False)
+    m.last=t
+    m.gatePhase=0
+    m.frame(t)
+    assert m.sentLevels[7]==0 and not m.state()['whitePulse']
+    assert m.sentLevels[4]>0 and m.s['derby']
+    m.act('fxStrobe',True)
+    m.last=t
+    m.gatePhase=0
+    m.frame(t)
+    assert m.sentLevels[7]>0 and m.state()['whitePulse']
     assert all(frame[a] > 0 for a in masters[:4] + masters[7:])
     m.act('strobeOff')
     assert all(m.frame(t)[a] > 0 for a in masters)

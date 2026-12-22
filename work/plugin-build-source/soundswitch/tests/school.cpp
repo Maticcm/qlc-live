@@ -76,9 +76,33 @@ int main() {
                     CHECK(sample[a-1]==pico);
                     CHECK(sample[a]==(pico==0?10:0));
                 }
-                CHECK(sample[144]==(depth ? ((tick+(period>=8?1:0))%period<period/2?189:9) : 0));
+                CHECK(sample[144]==(depth ? ((tick+1)%period<period/2?189:9) : 0));
                 CHECK(sample[142]==0 && sample[300]==0);
             }
+        }
+    }
+    for (int lead: {-1,0,1,2}) {
+        for (int rate=60;rate<=200;++rate) {
+            ManualGate fx;
+            fx.whiteBank=true;
+            fx.fastLead=lead;
+            fx.update(1,rate/10.,100,now);
+            for (int tick=0;tick<fx.period*3;++tick) {
+                auto t=now+std::chrono::milliseconds(tick*25);
+                if (tick%4==0) fx.update(1,rate/10.,100,t);
+                sample.fill(0);
+                sample[167]=sample[140]=200;
+                sample[143]=140;
+                sample[144]=9;
+                fx.apply(sample,t);
+                CHECK(sample[140]==(lead<0?0:sample[167]));
+                CHECK(sample[144]==(lead>=0 && (tick+lead)%fx.period<fx.period/2?189:9));
+                CHECK(sample[143]==140 && sample[142]==0 && sample[300]==0);
+            }
+            fx.clear();
+            sample[140]=200;sample[144]=9;
+            fx.apply(sample,now);
+            CHECK(sample[140]==200 && sample[144]==9);
         }
     }
     gate.clear();

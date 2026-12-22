@@ -2,6 +2,8 @@
 
 A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wall, 24 AutoLoops, a Behringer X-Touch surface, a ten-page Stream Deck XL profile and two timecoded workspaces. This edition runs independently of Capture.
 
+**1.5.6** · [Superfly strobe options and Wookie position cues](outputs/Live/Operator%20guide.md#superfly-and-position-cues) include a slow rotation default, optional FX blackout during strobe and local cue recall.
+
 **1.5.5** · [X-Touch strobe and pulse controls](outputs/Live/X-Touch.md) add GROUP tap and hold, SCRUB + jog rate preset and live Hz adjustment.
 
 **1.5.4** · [X-Touch bank diagrams](outputs/Live/X-Touch.md) cover eight banks, including AutoLoops and LED wall control. The XL stays at 1.5.2.0.

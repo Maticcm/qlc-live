@@ -154,7 +154,7 @@ class Mixer:
         0<patch['limit']<=255 and all(valid_axis(patch.get(k)) for k in axes))
   self.s['preferMicro']=self.s['patchReady'] and patch.get('preferMicro') is True
   self.s['mediaErrors']=show_media(P/'Live.qxw')
-  self.s.update(derby=False,derbyIndex=64,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
+  self.s.update(derby=False,derbyIndex=140,fxStrobe=True,fxLead=1,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
   self.gatePhase=0.;self.linkTime=0.;self.smart=None
   laser.init(self.s);self.laserClock=0.;self.laserCut=-1
   self.s.update(activeMotion=[0]*4,activeAim=[0]*4)
@@ -249,7 +249,9 @@ class Mixer:
   dt=max(0,t-self.last);self.last=t
   if self.s['strobing']:
    self.s['hz']=clamp(self.s['hz'],1.,20.)
-   self.gatePhase=(self.gatePhase+dt*self.s['hz'])%1
+   hz=self.s['hz']
+   if self.s['outputRoute']=='Micro':hz=40/int(40/hz+.5)
+   self.gatePhase=(self.gatePhase+dt*hz)%1
    if t-self.linkTime>1.5 or (self.smart and self.smart[0]=='xl' and t-self.deckSeen>1.5):self.endGate()
   delta=dt*self.s['bpm']/60
   a=self.wall.audio
@@ -326,6 +328,11 @@ class Mixer:
   if k in ('drop','pulseTap','shorten','loop','black','gate','sync','flash','beat','motion','look','show','stop','freeze'):
    self.wall.stamp(k,x)
    if k=='black' and not v[14]:self.wall.cut=t+.12
+  if k in ('fxStrobe','fxLead'):
+   if k=='fxStrobe' and type(x)==bool:s[k]=x
+   elif k=='fxLead' and type(x)==int and 0<=x<=2:s[k]=x
+   self.push.set()
+   return
   if k=='derbyIndex':
    self.s['derbyIndex']=clamp(int(x),6,255);return
   if k=='derby':
@@ -628,7 +635,7 @@ class Mixer:
   s['outputRGB']=[bytes(round(clamp(v)) for v in buf[1:]).hex() for buf in light]
   s['rigRGB']=[rig_color(i,c) for i,c in enumerate(s['outputRGB'])] if s['outputRoute']=='Micro' else []
   s['rigMaster']=bool(self.v[15] and self.wall.c['overall'])
-  s['whitePulse']=bool(s['outputRoute']=='Micro' and s['strobing'] and self.gateMask and s['strobeDepth'] and any(self.gateMask>>i&1 and level for i,level in enumerate(self.wall.base)) and self.gatePhase<.5 and self.v[15] and not self.v[14] and self.wall.c['overall'])
+  s['whitePulse']=bool(s['fxStrobe'] and s['outputRoute']=='Micro' and s['strobing'] and self.gateMask and s['strobeDepth'] and any(self.gateMask>>i&1 and level for i,level in enumerate(self.wall.base)) and self.gatePhase<.5 and self.v[15] and not self.v[14] and self.wall.c['overall'])
   s['gateMask']=self.gateMask
   s['loopClock']=round(self.auto.clock,3)
   s['loopProgress']={item[0]:round(self.auto.position(item)%(4*BOOK[item[0]][1]),3) for item in self.auto.prev if item}
@@ -694,7 +701,7 @@ class Mixer:
     state=self.state()
     if partial:
      if request.get('light') and request['rev']==self.revision:
-      state={k:state[k] for k in ('page','pageSeq','count','positions','meters','pulseGlow','pulsePhase','gm','black','live','strobing','locked','gateMask','hz','strobeDepth','whitePulse','rigMaster','laserOn','laserPattern','laserMode','laserSource','laserCue','laserRays')}
+      state={k:state[k] for k in ('page','pageSeq','count','positions','meters','pulseGlow','pulsePhase','gm','black','live','strobing','locked','gateMask','hz','strobeDepth','whitePulse','fxStrobe','fxLead','rigMaster','laserOn','laserPattern','laserMode','laserSource','laserCue','laserRays')}
      # A single local console receives only changed bindings. A lost reply forces a full refresh.
      sync=request['rev']==self.revision and self.revision!=0
      changed={k:v for k,v in state.items() if not sync or self.cache.get(k)!=v}
@@ -818,7 +825,9 @@ class Mixer:
    # Limit the underlying look, then apply the manual gate. The dark half
    # must not feed back into the next bright half or the wall's base level.
    guard.base[i]=dim
-   if s['strobing'] and self.gateMask>>i&1 and self.preview and self.gatePhase>=.5:
+   fxGate=i==7 and s['outputRoute']=='Micro' and s['strobing'] and self.gateMask and s['strobeDepth']
+   if fxGate and not s['fxStrobe']:dim=0
+   elif s['strobing'] and (self.gateMask>>i&1 or fxGate) and self.preview and self.gatePhase>=.5:
     dim=round(dim*(100-s['strobeDepth'])/100)
    self.sentLevels[i]=dim
    # Micro applies all selected masters atomically on its own frame clock.

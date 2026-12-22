@@ -10,6 +10,9 @@ struct ManualGate {
     using Clock = std::chrono::steady_clock;
     Clock::time_point expires{};
     bool whiteBank=false;
+    // -1 blanks both Superfly light sources. Otherwise lead the white bank
+    // by the configured number of 25 ms writer ticks at fast rates.
+    int fastLead=1;
     int mask=0, depth=0, period=0, step=0;
     void clear() { mask=0; }
     bool valid(Clock::time_point now) const { return mask && now<expires; }
@@ -17,7 +20,8 @@ struct ManualGate {
         if (selected<1 || selected>255 || !std::isfinite(hz) || hz<1 || hz>20 ||
             amount<1 || amount>100) { clear(); return; }
         const int frames=int(std::lround(40./hz));
-        if (!valid(now) || period!=frames || mask!=selected) step=0;
+        if (!valid(now) || mask!=selected) step=0;
+        else if (period!=frames) step=std::min(frames-1, (step*frames+period/2)/period);
         mask=selected;
         period=frames;
         depth=amount;
@@ -29,14 +33,20 @@ struct ManualGate {
         // The last digit changes response time even in CH5's steady bands.
         // On this unit 9/189 followed the gate. 0/180 and 0/255 missed
         // pulses. Lead by one writer tick to match measured lens transitions.
-        const int whitePhase=period>=8 ? (step+1)%period : step;
+        const bool darkFx=whiteBank && fastLead<0;
+        const int lead=period>=8 ? 1 : std::clamp(fastLead,0,2);
+        const int whitePhase=(step+lead)%period;
         bool lit=false;
         for (int i=0;i<8;++i)
             if ((mask & (1<<i)) && frame[masters[i]-1]) lit=true;
-        if (whiteBank && lit)
+        if (darkFx) {
+            frame[140]=0; // Keep motor position/speed, blank colored and white LEDs.
+            if (frame[144]) frame[144]=9;
+        } else if (whiteBank && lit)
             frame[144]=whitePhase<period/2 ? 189 : 9;
         for (int i=0;i<8;++i) {
-            if (!(mask & (1<<i))) continue;
+            // Do not leave a steady colored beam behind the synchronized white bank.
+            if (!(mask & (1<<i)) && !(i==7 && whiteBank && lit)) continue;
             const int a=masters[i]-1;
             if (!frame[a]) continue;
             // Keep the entire rig on one clock. The PicoSpot's free-running

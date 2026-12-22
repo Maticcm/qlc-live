@@ -223,6 +223,11 @@ bool SoundSwitchPlugin::retryMicro()
 
 void SoundSwitchPlugin::manualGate(int mask, double hz, int depth)
 {
+    manualGateFx(mask,hz,depth,1);
+}
+
+void SoundSwitchPlugin::manualGateFx(int mask, double hz, int depth, int fastLead)
+{
     if (!m_liveDesk) return;
     QMutexLocker lock(&m_mutex);
     SoundSwitchDevice *selected=nullptr;
@@ -235,7 +240,7 @@ void SoundSwitchPlugin::manualGate(int mask, double hz, int depth)
     }
     static const auto profile=SchoolRig::Patch::load();
     if (count==1 && m_presentDeviceUids.contains(selected->uid()))
-        selected->manualGate(mask,hz,depth,profile.derby && profile.limit>0);
+        selected->manualGate(mask,hz,depth,profile.derby && profile.limit>0,fastLead);
 }
 
 bool SoundSwitchPlugin::localCue(int action, const QVariantList &settings)

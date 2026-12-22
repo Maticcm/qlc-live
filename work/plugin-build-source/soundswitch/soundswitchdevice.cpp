@@ -451,12 +451,13 @@ bool SoundSwitchDevice::openPort(int port, bool retryInitial)
     return true;
 }
 
-void SoundSwitchDevice::manualGate(int mask, double hz, int depth, bool whiteBank)
+void SoundSwitchDevice::manualGate(int mask, double hz, int depth, bool whiteBank, int fastLead)
 {
     std::lock_guard<std::mutex> lock(m_dataMutex);
     if (!m_openPorts[0] || m_state.load()!=State::Streaming) mask=0;
     if (mask) m_cue.clear();
     m_gate.whiteBank=whiteBank;
+    m_gate.fastLead=std::clamp(fastLead,-1,2);
     m_gate.update(mask,hz,depth,ManualGate::Clock::now());
 }
 

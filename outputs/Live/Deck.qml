@@ -75,6 +75,8 @@ Rectangle {
   property var direct
   property var derby
   property var derbyIndex
+  property var fxStrobe
+  property var fxLead
   property var usbStatus
   property var preferMicro
   property var outputRoute
@@ -286,8 +288,11 @@ Rectangle {
     fallback=false
     acknowledged=batch;revision=update.rev;last=Date.now();online=true
     const gate=!!(route.usb && route.status==="Streaming" && s.live && !s.black && !s.show && s.strobing && s.rigMaster && s.gateMask)
-    if((gate||gateSent) && route.hardware && route.hardware.manualGate)
-     route.hardware.manualGate(gate?s.gateMask:0,s.hz||1,s.strobeDepth||0)
+    if((gate||gateSent) && route.hardware && route.hardware.manualGate){
+     if(route.hardware.manualGateFx)
+      route.hardware.manualGateFx(gate?s.gateMask:0,s.hz||1,s.strobeDepth||0,s.fxStrobe===false?-1:(s.fxLead===undefined?1:s.fxLead))
+     else route.hardware.manualGate(gate?s.gateMask:0,s.hz||1,s.strobeDepth||0)
+    }
     gateSent=gate
    }else revision=0
    if(queue.length||needsRead)pump()
@@ -991,12 +996,14 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      }
      Line{y:458;width:788}
      Cap{y:480;text:"SUPERFLY XS"}
-     Txt{x:0;y:515;width:788;height:25;font.pixelSize:14;color:canDerby?gold:dim
-      text:!route.usb?"Color and speed require a streaming Micro. FX only selects the effect lane.":canDerby?"Manual strobe includes fixed white LEDs. FX controls the colored derby.":"Stop playback, release blackout and go live on a streaming Micro to enable the derby."}
-     Btn{x:160;y:468;width:145;height:43;label:s.derby?"FX ON":"FX OFF";enabled:!!s.derby||canDerby;on:!!s.derby;onGo:cmd("derby",!s.derby)}
+     Btn{x:0;y:511;width:234;height:32;fs:14;label:s.fxStrobe?"Strobe · Sync FX":"Strobe · FX dark";on:!!s.fxStrobe;accent:gold;onGo:cmd("fxStrobe",!s.fxStrobe)}
+     Txt{x:247;y:511;width:178;height:32;verticalAlignment:Text.AlignVCenter;text:"Fast white lead";font.pixelSize:15;color:dim}
+     Repeater{model:["0 ms","25 ms","50 ms"]
+      Btn{x:427+index*120;y:511;width:115;height:32;fs:14;label:modelData;enabled:!!s.fxStrobe;on:s.fxLead===index;onGo:cmd("fxLead",index)}}
+     Btn{x:160;y:464;width:145;height:42;label:s.derby?"FX ON":"FX OFF";enabled:!!s.derby||canDerby;on:!!s.derby;onGo:cmd("derby",!s.derby)}
      Repeater{model:["Static","Slow","Fast"]
-      Btn{x:310+index*120;y:468;width:115;height:43;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
-     Btn{x:670;y:468;width:115;height:43;label:"FX only";on:s.mask===128;onGo:{cmd("group",7);cmd("select",7)}}
+      Btn{x:310+index*120;y:464;width:115;height:42;label:modelData;enabled:!!s.derby;on:s.derbyIndex===[64,140,200][index];onGo:cmd("derbyIndex",[64,140,200][index])}}
+     Btn{x:670;y:464;width:115;height:42;label:"FX only";on:s.mask===128;onGo:{cmd("group",7);cmd("select",7)}}
     }
     Item{visible:screen===3;anchors.fill:parent
      Choices{x:0;y:9;span:786;items:forms;field:"aim";enabled:heads.length>0}
@@ -1058,6 +1065,9 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
     Cap{x:421;y:366;text:"GOBO    /    WHEEL 1"}
     Choices{x:419;y:405;field:"gobo";span:349;items:route.usb?((s.mask&9)?["Open","G1"]:["Open","G1","G2","G3","G4","G5"]):["Open","Ray","Sky","Tribal","Rock","Ice"];enabled:heads.length>0}
     Cap{x:18;y:467;text:"POSITION MEMORY"}
+    Btn{x:419;y:452;width:349;height:34;visible:route.usb;fs:14
+     label:operatorPanel.hasPosition?"Wookie · Load position cue":"Wookie · Position cue"
+     onGo:laserEditor=true}
     Btn{x:18;y:491;width:113;height:42;label:writePos?"Pick slot":"Store";on:writePos;onGo:writePos=!writePos}
     Repeater{model:6
      Btn{x:140+105*index;y:491;width:99;height:42;label:s.labels&&s.labels[index]?s.labels[index]:"P 0"+(index+1);fs:14;fg:s.stored&&s.stored.pos[index]?mint:dim;enabled:writePos||!!(s.stored&&s.stored.pos[index]);onGo:{cmd(writePos?"storePos":"recallPos",index);writePos=false}}}
@@ -1160,6 +1170,33 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
     MouseArea{anchors.fill:parent}
     Rectangle {
      id:operatorPanel
+     objectName:"wookieOperator"
+     // Only a local operator can copy values to/from this session's cue book.
+     // Never derive projector DMX from moving-head angles or network presets.
+     property var cueBook:({})
+     readonly property string positionKey:heads.length?JSON.stringify([s.mask&15,heads.map(h=>[h.aim,h.xy,h.spread])]):""
+     readonly property bool hasPosition:!!positionKey && !!cueBook[positionKey]
+     property string notice:""
+     function storePosition(){
+      const v=settings()
+      if(!positionKey||v.length!==7||armed){notice="Select heads and fill all seven fields";return}
+      let next=Object.assign({},cueBook)
+      next[positionKey]=v.slice()
+      cueBook=next
+      notice="Saved for this position"
+     }
+     function loadPosition(){
+      if(!hasPosition||armed)return
+      const v=cueBook[positionKey]
+      for(let i=0;i<7;i++)parameters.itemAt(i).entry.text=String(v[i])
+      notice="Loaded · verify before arming"
+     }
+     onPositionKeyChanged:{
+      disarm()
+      notice=""
+      if(parameters && parameters.count===7)
+       for(let i=0;i<7;i++)if(parameters.itemAt(i))parameters.itemAt(i).entry.text=""
+     }
      anchors.fill:parent
      visible:route.usb
      color:surface
@@ -1197,7 +1234,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
         property alias entry:input
         Cap{text:modelData}
         Rectangle{y:28;width:102;height:52;color:field;border.color:input.activeFocus?mint:rule
-         TextInput{id:input;anchors.fill:parent;horizontalAlignment:TextInput.AlignHCenter;verticalAlignment:TextInput.AlignVCenter
+         TextInput{id:input;objectName:"cueField"+index;anchors.fill:parent;horizontalAlignment:TextInput.AlignHCenter;verticalAlignment:TextInput.AlignVCenter
           color:paper;font.pixelSize:22;readOnly:operatorPanel.armed;selectByMouse:true
           validator:IntValidator{bottom:index<2?1:0;top:index===0?13:127}
          }
@@ -1205,8 +1242,12 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
        }
       }
      }
-     Txt{x:24;y:258;width:770;height:55;wrapMode:Text.WordWrap;color:dim;font.pixelSize:16
-      text:"Pattern 1–13   ·   Size 1–127   ·   Rotation and position 0–127. All fields required. The visualizer's seven virtual beams are separate."}
+     Txt{x:24;y:248;width:770;height:27;color:dim;font.pixelSize:15
+      text:"Pattern 1–13   ·   Size 1–127   ·   Rotation and position 0–127   ·   Session only"}
+     Btn{x:24;y:280;width:207;height:40;fs:15;label:"Save for position";enabled:!!operatorPanel.positionKey&&!operatorPanel.armed;onGo:operatorPanel.storePosition()}
+     Btn{x:240;y:280;width:175;height:40;fs:15;label:"Load cue";enabled:operatorPanel.hasPosition&&!operatorPanel.armed;onGo:operatorPanel.loadPosition()}
+     Txt{x:426;y:280;width:368;height:40;color:mint;verticalAlignment:Text.AlignVCenter;font.pixelSize:15
+      text:operatorPanel.notice||(!operatorPanel.positionKey?"Select moving heads to link a cue":operatorPanel.hasPosition?"Position cue available":"No cue for this position")}
      Btn{x:24;y:332;width:295;height:78;label:operatorPanel.armed?"Disarm":"Verify and arm";enabled:operatorPanel.ready
       onGo:{
        if(operatorPanel.armed){operatorPanel.disarm();return}

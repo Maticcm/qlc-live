@@ -124,3 +124,11 @@ Use the locked key, XL Home → End strobe, X-Touch GROUP, SAVE or CANCEL, Black
 - [X-Touch mapping tables](X-Touch.md). Use the full-size controller in USB MC mode. MAIN stays on grand master. Printed DROP resynchronizes the clock. TOUCH fires the lighting drop.
 - [Stream Deck XL pages and installation](../Stream%20Deck%20XL/Guide.md). Top right always blacks out. Bottom left always stops. Tap BPM stays at bottom right. The neighboring key is Resync except on AutoLoops, where it selects Hold. The X-Touch handles continuous changes and the XL handles cues and selections.
 - See the physical patch and commissioning checklist in the distribution Documentation folder.
+
+## Superfly and position cues
+
+**Rhythm → Superfly XS** starts with Slow selected. Switch FX ON to run the colored derby. Static parks it. Slow and Fast use DMX 140 and 200 on channel 144. Use FX only before changing the color independently. The [Cameo five-channel table](https://portal.adamhall.com/api/v1/customer-dlc/article/download/d6775fba-a4c9-4534-8900-8a5f5602989d) distinguishes indexing from continuous rotation.
+
+**Strobe · Sync FX** lets the white bank follow the shared strobe and gates the colored derby with it. Switch to **Strobe · FX dark** to blank both sources during a manual strobe without disturbing the motor or the saved look. Stopping strobe restores the underlying state. These choices apply to console and X-Touch gestures. The fast white lead offers 0, 25 or 50 ms for periods shorter than eight writer ticks. Start at 25 ms. The writer rounds to 25 ms ticks and a lead equal to a full period wraps to zero. At lower speeds the previously measured 25 ms lead remains fixed. Actual optics can lag.
+
+**Positions → Wookie** opens the local operator panel on USB. A qualified operator can associate a verified cue with the selected heads and their base aim, XY and spread. Save for position stores the seven fields only for this session. Recall the same selection and position, open Wookie and use Load cue to review it. Changing that position clears the fields and disarms the previous cue. Recall never arms or emits. Rig geometry and containment must be checked independently. The head angles are not projector coordinates. The existing interlock, local verification and two-second hold requirement remain in force.

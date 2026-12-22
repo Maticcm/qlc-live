@@ -65,7 +65,7 @@ public:
     void updateIdentity(const SoundSwitchDeviceIdentity &identity);
     bool openPort(int port, bool retryInitial = false);
     QString outputState() const { return stateName(m_state.load()); }
-    void manualGate(int mask, double hz, int depth, bool whiteBank);
+    void manualGate(int mask, double hz, int depth, bool whiteBank, int fastLead);
     bool manualCue(int action,const OperatorCue::Values &values);
     void closePort(int port);
     bool hasOpenPorts() const;
