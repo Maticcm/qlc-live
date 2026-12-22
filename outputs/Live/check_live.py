@@ -148,6 +148,19 @@ def exercise(m, clock):
 async def midi(m):
     unit=surface.Surface(SimpleNamespace(mix=m,ready=True))
     m.act('group',0)
+    async def press(n):
+        await unit.input([144,n,127])
+        await unit.input([128,n,0])
+    def feedback():
+        out=[]
+        unit.next_display=0
+        unit.feedback(out.append)
+        return out
+    def resolve():
+        for i in range(8):m.auto.resolve(i,m.beat,mix.time.perf_counter())
+    m.linkTime=mix.time.perf_counter()
+    if m.v[14]:m.act('black')
+    if not m.armed:m.act('live')
     for bank,fields in enumerate(surface.FADERS):
         m.act('bank',bank)
         unit.next_display=0;unit.sent.clear();out=[]
@@ -155,10 +168,14 @@ async def midi(m):
         assert sum(224<=x[0]<=232 for x in out)==9
         assert sum(x[0]==240 for x in out)>=3
         assert sum(x[0]==176 and 48<=x[1]<=55 for x in out)==8
+        assert len([x for x in out if x[:6]==surface.MCU_HEADER+[18] and len(x)==64])==2
+        assert surface.MCU_HEADER+[114]+surface.COLORS[bank]+[247] in out
+        assert sum(x[0]==176 and 64<=x[1]<=75 for x in out)==12
+        assert not any(x[0] in (240,224,225,226,227,228,229,230,231,232) for x in feedback())
         for i,key in enumerate(fields):
             a,b=surface.RANGES.get(key,(0,100))
             await unit.input([144,surface.TOUCH+i,127])
-            m.act('bank',(bank+1)%6)
+            m.act('bank',(bank+1)%len(surface.FADERS))
             assert m.s['bank']==bank
             for value in (0,16383,0,8192):
                 await unit.input([224+i,value%128,value//128])
@@ -167,15 +184,150 @@ async def midi(m):
             await unit.input([128,surface.TOUCH+i,0])
             await unit.input([224+i,0,0])
             assert unit.read(key,i)[0]==target
-        for n in range(8,24):
-            await unit.input([144,n,127]);await unit.input([128,n,0])
-            key,v=surface.row(bank,n,m.s)
-            if key not in ('freeze','mirror','reverse','endPulse'):
-                assert surface.matches(m.s,key,v),(bank,n,key,v)
-    for i,k in enumerate(surface.ENCODERS):
-        unit.put(k,i,50)
-        await unit.input([176,16+i,1])
-        assert unit.read(k,i)[0]==51,k
+        for i,k in enumerate(surface.KNOBS[bank]):
+            lo,hi=surface.RANGES.get(k,(0,100))
+            unit.put(k,i,lo)
+            await unit.input([176,16+i,1])
+            assert unit.read(k,i)[0]==lo+max(1,round((hi-lo)/128)),(bank,i,k)
+            await unit.input([176,16+i,65])
+            assert unit.read(k,i)[0]==lo
+            unit.put(k,i,hi)
+            feedback()
+            assert unit.sent['v',i]==[176,48+i,43]
+        if bank<6:
+            for n in range(8,24):
+                await press(n)
+                key,v=surface.row(bank,n,m.s)
+                if key not in ('freeze','mirror','reverse','endPulse'):
+                    assert surface.matches(m.s,key,v),(bank,n,key,v)
+        elif bank==6:
+            m.act('loopQuant',0)
+            for page in range(2):
+                assert m.s['loopBank']==page
+                for n in range(8,20):
+                    await press(n)
+                    resolve()
+                    assert m.s['loops']==[12*page+n-8]*8,(page,n,m.s['loops'])
+                    feedback()
+                    assert unit.sent['b',n][2]==127
+                await press(20)
+            await press(21);await press(22)
+            assert m.s['loopMode'] and m.s['loopReverse']
+            await unit.input([144,8,127]);resolve()
+            assert m.s['loops']==[0]*8
+            await press(47)
+            assert m.s['bank']==7
+            await unit.input([128,8,0]);resolve()
+            assert m.s['loops']==[23]*8
+            await press(46);await press(23);resolve()
+            assert m.s['loops']==[-1]*8
+            await press(21)
+            m.act('loopQuant',2);m.beat=1.5
+            await press(8);resolve();feedback()
+            assert unit.sent['b',8][2]==1
+            await press(83);resolve()
+            assert m.s['queued']==[-1]*8
+        else:
+            c=m.wall.c
+            c.update(freeze=0,hold=0)
+            for n in range(8,16):
+                await press(n)
+                assert m.wall.pending==n-8
+                feedback()
+                assert unit.sent['b',n][2]==1
+            for n,field in enumerate(surface.WALL_KEYS,16):
+                if field in ('prev','next'):
+                    m.wall.pending=-1
+                    await press(n)
+                    assert m.wall.pending>=0
+                else:
+                    before=c[field]
+                    await press(n);assert c[field]==1-before
+                    await press(n);assert c[field]==before
+    for note,bank in surface.ASSIGN.items():
+        await press(note);feedback()
+        assert m.s['bank']==bank and unit.sent['b',note][2]==127
+    await press(40)
+    for i,mask in enumerate((255,15,112,6,9,51,76,0)):
+        await press(32+i);feedback()
+        assert m.s['mask']==mask and unit.sent['b',32+i][2]==127
+    for i in range(8):
+        await press(24+i);feedback()
+        assert unit.sent['b',24+i][2]==127
+    # Fixed functions and the second color palette.
+    for bank in (0,2):
+        m.act('bank',bank)
+        for j in range(8):
+            await press(54+j);feedback()
+            assert unit.sent['b',54+j][2]==127
+    for note,mask in ((62,85),(63,170),(64,85)):
+        await press(note);assert m.s['mask']==mask
+    await press(32)
+    side=m.s['side'];await press(65);assert side!=m.s['side']
+    blend=m.s['lanes'][0]['blend'];await press(66)
+    assert m.s['lanes'][0]['blend']==(blend+1)%5
+    for note in range(67,74):
+        await press(note);feedback()
+        assert unit.sent['b',note][2]==127,note
+    for n,key in ((50,'frozen'),(51,'darkMove')):
+        before=m.s[key];await press(n);assert before!=m.s[key]
+        await press(n)
+    for n in range(96,101):await press(n)
+    assert m.s['lanes'][0]['xy']==[0,0]
+    await press(102);assert unit.knobs(2)==surface.ENCODERS
+    await press(102);assert unit.knobs(2)==surface.FADERS[2]
+    await press(103);feedback()
+    assert m.s['mute']==255 and unit.sent['b',0][2]==1
+    await press(103);assert not m.s['mute']
+    await press(40)
+    for n in (*range(8),95):
+        await unit.input([144,n,127]);feedback()
+        assert unit.sent['b',n][2]==127,n
+        await unit.input([144,n,0]);feedback()
+        assert unit.sent['b',n][2]==0
+    await press(90);assert 9 in m.state()['held']
+    for n in (79,80,82):
+        m.s.update(strobing=True,locked=True)
+        await press(n)
+        assert not m.s['strobing']
+    for n in (88,92):
+        m.act('motion',4);await press(n)
+        assert not m.s['lanes'][0]['motion']
+    m.act('storeScene',1);m.act('level',41);m.act('recallScene',1)
+    await press(81);assert m.s['lanes'][0]['level']==41
+    await press(91);assert not m.armed
+    await press(94);assert m.armed
+    # Another surface moves a touched fader. Reacquire before writing again.
+    m.act('strip',[0,50])
+    await unit.input([144,104,127]);await unit.input([224,0,64])
+    m.act('strip',[0,90])
+    await unit.input([224,0,65])
+    assert unit.read('strip',0)[0]==90
+    assert not any(x[0]==224 for x in feedback())
+    await unit.input([224,0,116]);await unit.input([144,104,0])
+    assert unit.read('strip',0)[0]==91
+    await unit.input([144,112,127])
+    for p in (0,127,64):await unit.input([232,0,p])
+    await unit.input([128,112,0]);feedback()
+    assert m.s['gm']==50
+    await press(101);m.act('bpm',120);await unit.input([176,60,1])
+    assert m.s['bpm']==120.1
+    await press(101);await unit.input([176,60,65])
+    assert m.s['bpm']==119.1
+    m.act('rate',2);await press(48);assert m.s['rate']==1
+    await press(49);assert m.s['rate']==2
+    for n in (74,75,76,77,78,87,89):await press(n)
+    assert not m.s['pulse']
+    unit.qlc.ready=False;assert feedback()==[] and not unit.sent
+    unit.qlc.ready=True;assert sum(224<=x[0]<=232 for x in feedback())==9
+    await press(86);assert m.v[14]
+    await press(86);assert not m.v[14]
+    with patch.object(mix,'show_media',return_value={}):
+        for note,show in ((84,61),(85,161)):
+            await press(note);feedback()
+            assert m.s['show']==show and unit.sent['b',note][2]==127
+    await press(93);assert not m.s['show']
+    await press(94);assert m.armed
     m.linkTime=mix.time.perf_counter()
     if m.v[14]:m.act('black')
     if not m.armed:m.act('live')
@@ -186,7 +338,11 @@ async def midi(m):
     m.act('flash',[3,1]);await unit.input([144,3,127])
     m.act('flash',[3,0]);assert 3 in m.state()['held']
     await unit.input([128,3,0]);assert 3 not in m.state()['held']
-    print('6 virtual MCU banks, 48 faders, 96 row keys, 8 encoders and motor echo rejection passed')
+    await press(52);m.act('loopQuant',0);m.act('loopMode',1)
+    await unit.input([144,8,127]);assert m.auto.holds
+    unit.disconnect();assert not m.auto.holds and not unit.sent
+    assert sum(224<=x[0]<=232 for x in feedback())==9
+    print('8 MCU banks, 64 strip faders, MAIN, 64 encoder assignments, 24 loops, wall and reconnect passed')
 
 
 def accents(clock):
@@ -335,11 +491,16 @@ def failures(d):
     from unittest.mock import AsyncMock
     for port in (18490,18495):
         with socket.socket() as sock, patch.object(live,'check_patch',side_effect=AssertionError):
-            sock.bind(('127.0.0.1',port))
+            # Exercise real socket detection without probing a running production desk.
+            sock.bind(('127.0.0.1',0))
             sock.listen()
-            try:asyncio.run(live.run())
-            except RuntimeError as err:assert str(port) in str(err)
-            else:raise AssertionError(port)
+            probe=live.busy
+            def isolated(requested=18490):
+                return requested==port and probe(sock.getsockname()[1])
+            with patch.object(live,'busy',isolated):
+                try:asyncio.run(live.run())
+                except RuntimeError as err:assert str(port) in str(err)
+                else:raise AssertionError(port)
     xml=d/'test.qxw'
     xml.write_text('<Workspace><Function Type="Audio" ID="60"><Source>missing.wav</Source></Function>'
                    '<Function Type="Audio" ID="160"><Source>short.wav</Source></Function></Workspace>')

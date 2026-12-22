@@ -426,7 +426,7 @@ Rectangle {
  readonly property var pageIcons:["layout-dashboard","sliders-vertical","palette","crosshair","orbit","audio-lines","clapperboard","gauge","layers","infinity","scan-line"]
  readonly property var lookNames:["Atmosphere","Vocal","Breakdown","Build","Drop","Peak","Cinema","Techno","House","Festival","Minimal","Outro"]
  readonly property var lookIcons:["cloud","mic-vocal","eclipse","trending-up","arrow-down-to-line","mountain","film","boxes","house","sparkles","minus","sunset"]
- readonly property var banks:["Fixtures","Parameters","Color","Playback","Motion","Rhythm"]
+ readonly property var banks:["Fixtures","Parameters","Color","Playback","Motion","Rhythm","AutoLoops","Wall"]
  readonly property var forms:["Straight","Fan","Tight","Cross","Focus","High","Left","Right","Offset","Double X","Parallel"]
  readonly property color surface:"#232528"
  readonly property color field:"#17191c"
@@ -1134,7 +1134,7 @@ Btn{x:204;y:542;width:92;height:37;label:"Unmute";enabled:!!s.mute;onGo:cmd("unm
      
     Cap{x:20;y:78;text:s.midi?"X-TOUCH    /    CONNECTED":"X-TOUCH    /    OFFLINE";color:s.midi?mint:dim}
     Row{x:20;y:106;spacing:8
-     Repeater{model:["Fixtures","Parameters","Color","Playback","Motion","Rhythm"];Btn{width:117;label:modelData;on:s.bank===index;onGo:cmd("bank",index)}}
+     Repeater{model:deck.banks;Btn{width:86;fs:13;label:modelData;on:s.bank===index;onGo:cmd("bank",index)}}
     }
     Cap{x:20;y:176;text:"PLAYBACKS    /    RECALL AND TRIM"}
     Repeater{model:8

@@ -47,7 +47,7 @@ def pair(v):
  return isinstance(v,list) and len(v)==2
 ranges={k:(0,100) for k in 'level travel depth phase attack release fade slew zoom edge beatPhase hit pulseDepth strobeDepth'.split()}
 ranges.update(spread=(-35,35),transition=(100,1800),riseMs=(0,200),mirror=(0,1),reverse=(0,1))
-limits={'bank':5,'beatOrder':3,'order':3,'motion':12,'aim':10,'beat':9,'blend':4,
+limits={'bank':7,'beatOrder':3,'order':3,'motion':12,'aim':10,'beat':9,'blend':4,
         'mrate':6,'brate':6,'crate':6,'gobo':5,'easing':2,'look':11,'slot':7,
         'pair':7,'select':7,'group':10,'zone':5,'recallScene':7,'recallPos':5,
         'storeScene':7,'storePos':5,'save':5}
@@ -298,7 +298,7 @@ class Mixer:
     if str(x) in self.s['mediaErrors']:return
   if k=='restoreRig':
    restored=snapshot(x,True)
-   if type(x.get('bank'))!=int or not 0<=x['bank']<=5: return
+   if type(x.get('bank'))!=int or not 0<=x['bank']<=7: return
    x=dict(restored,bank=x['bank'])
 
   if k=='usbStatus':

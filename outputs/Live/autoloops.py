@@ -213,7 +213,7 @@ class Loops:
    item=(n,start,self.serial)
    if s['loopMode']:self.holds[str(token)]=(mask,item)
    else:
-    if str(token).startswith(('ui','xl')):
+    if str(token).startswith(('ui','xl','mcu')):
      self.presses[str(token)]=(now,{i:(self.base[i],self.pending[i],self.serial) for i in range(8) if mask>>i&1})
     off=all((self.pending[i] or self.base[i] or (-1,))[0]==n for i in range(8) if mask>>i&1)
     for i in range(8):

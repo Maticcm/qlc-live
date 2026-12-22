@@ -13,7 +13,7 @@ dll = Path(sys.argv[1]) if len(sys.argv)>1 else repo/'work/plugin-build/soundswi
 sha = hashlib.sha256(dll.read_bytes()).hexdigest().upper()
 if sha not in (here/'Setup.ps1').read_text(encoding='ascii'):
     raise SystemExit('Verify the native build and pin its SHA256 in Setup.ps1 first.')
-bundle = here/'QLC-Live-1.5.3.zip'
+bundle = here/'QLC-Live-1.5.4.zip'
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for folder in (live,live/'Fixtures',outputs/'Stream Deck XL'):
         for f in sorted(folder.iterdir()):
@@ -21,6 +21,19 @@ with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
             if not (folder.name=='Stream Deck XL' and f.suffix=='.png') and f.suffix not in {'.py','.qml','.glsl','.qxf','.md','.streamDeckPlugin','.streamDeckProfile'}:continue
             if f.suffix=='.py':compile(f.read_bytes(),str(f),'exec')
             z.write(f,f.relative_to(outputs).as_posix())
+    # A clean checkout omits generated XL binaries. This release intentionally
+    # ships the same 1.5.2.0 pair as 1.5.3. Never pull a user's active profile.
+    xl = ['Stream Deck XL/'+name for name in
+          ('local.qlc.livexl.streamDeckPlugin','QLC Live XL.streamDeckProfile')]
+    missing = [name for name in xl if name not in z.namelist()]
+    if missing:
+        if len(missing)!=2:
+            raise SystemExit('Rebuild both XL artifacts together.')
+        previous=here/'QLC-Live-1.5.3.zip'
+        if hashlib.sha256(previous.read_bytes()).hexdigest().upper()!='9D65C9F3E1E1D6FE4422E61DB414AAE9A867C5BC634AF63CCFA948846E083ED7':
+            raise SystemExit('Cannot verify the stock XL artifacts.')
+        with zipfile.ZipFile(previous) as base:
+            for name in xl:z.writestr(name,base.read(name))
     z.write(outputs/'prepare.py','prepare.py')
     z.write(dll,'App/Plugins/soundswitch.dll')
     for f in ('LICENSE','THIRD_PARTY_NOTICES.md'):

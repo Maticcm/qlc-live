@@ -1,20 +1,31 @@
 from pathlib import Path
 import asyncio, sys, time, tempfile
 sys.path.insert(0,str(Path('../../outputs/Live').resolve()))
-import mix
+import mix, surface, wall
+from types import SimpleNamespace
 async def run():
  with tempfile.TemporaryDirectory(dir='.') as tmp:
   d=Path(tmp).resolve()
   mix.lastMix=d/'snapshot.json'
   mix.memory=d/'memory.json'
   mix.custom=d/'colors.json'
+  wall.settings=d/'wall.json'
   m=mix.Mixer()
+  unit=surface.Surface(SimpleNamespace(mix=m,ready=True))
+  jog=[]
   mix.show_media=lambda _:{}  # Simulated transport, no WAV playback.
   m.s['mediaErrors']={}
   m.act('storeScene',0)
   act=m.act
   def edit(k,x=0):
-   if k=='simulateRotate':
+   if k=='simulateJog':
+    jog.append(asyncio.create_task(unit.input([176,60,1])))
+   elif k=='simulateFeedback':
+    unit.next_display=0
+    unit.feedback(lambda message:None)
+    m.s['simulatedXLamps']=[unit.sent['b',24+i][2] for i in range(8)]
+    m.s['simulatedXMotors']=[unit.sent['m',i][1:] for i in range(9)]
+   elif k=='simulateRotate':
     mix.key='secondSession'
     (d/'QLC DJ/live-session').write_text(mix.key)
    else:
@@ -47,5 +58,7 @@ deck.addEventListener('message',({data})=>{
    (d/'QLC DJ/live-session').write_text(mix.key)
    proc=await asyncio.create_subprocess_exec('node','simulate.cjs',str(d),str(port))
    assert not await proc.wait()
+   assert jog
+   await asyncio.gather(*jog)
 asyncio.run(run())
 

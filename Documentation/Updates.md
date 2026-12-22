@@ -1,4 +1,4 @@
-# Updating the school PC to QLC Live 1.5.3
+# Updating the school PC to QLC Live 1.5.4
 
 **One launcher for a new or existing PC**
 Close QLC+ and exit Stream Deck through the tray. Double-click **Install or Update.cmd** in the full private kit. INSTALL.cmd calls the same launcher. It looks for the desktop shortcut and installed kit marker before using the default folder. With several marked installations and no matching shortcut it asks for an explicit folder. Run from a local folder or a USB drive.
@@ -18,10 +18,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Update.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Update.ps1 -Root "D:\QLC Live"
 ```
 
-3. Wait for **Verified QLC Live 1.5.3**. Start Stream Deck, select the plugin-provided QLC Live XL profile and launch the QLC Live shortcut. The installer restores the plugin if missing. The .streamDeckPlugin file remains available for manual recovery. A previously imported static profile may still display the old layout. The plugin-provided profile supports page following. Keep the existing personal profiles.
+3. Wait for **Verified QLC Live 1.5.4**. Start Stream Deck, select the plugin-provided QLC Live XL profile and launch the QLC Live shortcut. The installer restores the plugin if missing. The .streamDeckPlugin file remains available for manual recovery. A previously imported static profile may still display the old layout. The plugin-provided profile supports page following. Keep the existing personal profiles.
 4. Check the output route before taking live. The updater preserves the existing preferMicro setting. Complete the [commissioning checks](Commissioning.md).
 
-The desktop QLC Live shortcut takes precedence over the default folder under LocalAppData/Programs. Use -Root if the intended shortcut is dated. The script prefers the adjacent QLC-Live-1.5.3.zip. Without it, it fetches the archive from this repository. For offline use copy the matching PS1 and ZIP together. SHA-256 is checked before extraction. No elevation, driver installation, permanent execution-policy change or Python download is needed for an update.
+The desktop QLC Live shortcut takes precedence over the default folder under LocalAppData/Programs. Use -Root if the intended shortcut is dated. The script prefers the adjacent QLC-Live-1.5.4.zip. Without it, it fetches the archive from this repository. For offline use copy the matching PS1 and ZIP together. SHA-256 is checked before extraction. No elevation, driver installation, permanent execution-policy change or Python download is needed for an update.
 
 The XL plugin and profile stay at 1.5.2.0 for this console release. Turn on Visuals Autopilot to follow the two songs. Enable loop linking for live material.
 
@@ -29,7 +29,7 @@ The XL plugin and profile stay at 1.5.2.0 for this console release. Turn on Visu
 
 - A checksum error means the ZIP and script do not match. Obtain both from the same commit. A missing dependency or mismatched QLC+ executable requires the complete private school kit.
 - If the route needs repair, close all senders and launch the original Live shortcut in isolation to restore the known loopback patch. Close cleanly before retrying. Do not edit the fixture addresses to bypass the check.
-- Files replaced during the update are backed up in `Backups/Pre-1.5.3-…` inside the installation. Failure during installation or validation runs a file rollback. Abrupt power loss or locked files can interrupt rollback. Keep the backup until commissioning is complete.
+- Files replaced during the update are backed up in `Backups/Pre-1.5.4-…` inside the installation. Failure during installation or validation runs a file rollback. Abrupt power loss or locked files can interrupt rollback. Keep the backup until commissioning is complete.
 - To revert after success, close both apps. Copy the contents of the backup's app folder back over the installation and the plugin folder over `%APPDATA%\Elgato\StreamDeck\Plugins\local.qlc.livexl.sdPlugin`. Consult changes.json for newly added files without predecessors. Preserve local changes before removing any such file.
 - The update changes application code, the project-built SoundSwitch module, XL files and manuals. It upgrades the two stock shows independently. A matching original sequence signature allows changes to those step values only. Edited sequences are skipped. The installer backs up Live.qxw when changing it. It excludes media, calibration, memories, saved mix, custom colors, wall settings, credentials and unrelated Elgato profiles. Keep custom source edits under version control. The backup includes changed source files.
 

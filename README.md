@@ -2,6 +2,8 @@
 
 A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wall, 24 AutoLoops, a Behringer X-Touch surface, a ten-page Stream Deck XL profile and two timecoded workspaces. This edition runs independently of Capture.
 
+**1.5.4** · [X-Touch bank diagrams](outputs/Live/X-Touch.md) cover eight banks, including AutoLoops and LED wall control. The XL stays at 1.5.2.0.
+
 **1.5.3** · Both native shows now have eased direction changes, scored rests and drop cues. AutoLoops anticipate the next formation and all wall scenes share the new beat response. [Playback and verification](Documentation/Regression.md) · [Install or update](Documentation/Updates.md)
 
 **1.5.2** · Use [Install or Update.cmd](installer/Install%20or%20Update.cmd) in the full private kit for a new PC or an existing school installation. This release fixes transient lights after blackout, simultaneous control gestures and missed wheel, key and tempo steps. [Results](Documentation/Regression.md)

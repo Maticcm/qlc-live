@@ -1,4 +1,8 @@
-# QLC Live 1.5.3 · release candidate
+# QLC Live 1.5.4 · X-Touch update
+
+The eight-bank surface passed simulated MCU input and feedback tests, including remote pickup, changed bank during a held loop, jog, show handoff, wall control and reinitialization. Qt interaction tests ran offscreen. The busy-port regression uses an ephemeral loopback socket so an active production listener cannot mask the result. No physical X-Touch was connected. Motor travel, capacitive touch, LCD colors, lamp timing and actual USB reconnect need hardware acceptance. See the X-Touch mapping reference in the Live folder.
+
+## 1.5.3 baseline
 
 [Playback evidence](Documentation/Regression.md) · [Register](QUALITY_AUDIT.md) · [Installation](Documentation/Updates.md) · [Physical checks](Documentation/Commissioning.md)
 

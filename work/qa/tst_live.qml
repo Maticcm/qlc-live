@@ -125,6 +125,14 @@ Item {
    press("Wall black");tryCompare(visual.c,"black",1)
    press("Wall black");tryCompare(visual.c,"black",0)
    mouseClick(desk,40,24);tryCompare(s,"page",0)
+   press("Banks");tryCompare(s,"page",1)
+   for(let i of [6,7,5,4,3,2,1,0]){
+    let key=findWidget(desk,o=>o.label===desk.banks[i]&&o.width===86&&o.go!==undefined)
+    verify(!!key,"Bank "+i)
+    mouseClick(key);tryCompare(s,"bank",i)
+    verify(s.live);compare(s.mask,15);compare(s.bpm,initial)
+   }
+   mouseClick(desk,40,24);tryCompare(s,"page",0)
    press("Stop all");tryCompare(s,"live",false)
   }
  }
