@@ -1,4 +1,8 @@
-# QLC Live 1.5.6 · Superfly timing and position cues
+# QLC Live 1.5.7 · Superfly live mix
+
+The mixer regression checks strip 8 outside the first beat of each eight-beat phrase in all 24 AutoLoops, blackout restore, explicit FX OFF and USB loss. The camera recorded Superfly flashes at a requested 9.9 Hz with 100% depth and 25 ms lead. A 30 fps feed cannot establish 25 ms alignment or verify full extinction on every cycle.
+
+## QLC Live 1.5.6 · Superfly timing and position cues
 
 The operator confirmed slow Superfly rotation on the Micro after switching from Static to Slow. Native frame tests exercised 6.0–20.0 Hz requests at 0.1 Hz increments with three white lead offsets and FX blackout. Qt tests covered position association, unarmed recall, unmatched positions, Sync FX and timing choices. The camera was unavailable for high-speed optical verification. No physical Wookie emission test was performed.
 

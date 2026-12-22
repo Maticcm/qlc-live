@@ -154,6 +154,7 @@ class Mixer:
         0<patch['limit']<=255 and all(valid_axis(patch.get(k)) for k in axes))
   self.s['preferMicro']=self.s['patchReady'] and patch.get('preferMicro') is True
   self.s['mediaErrors']=show_media(P/'Live.qxw')
+  self.derbyWanted=True
   self.s.update(derby=False,derbyIndex=140,fxStrobe=True,fxLead=1,riseMs=110,pulseGlow=0,pulseDepth=60,hz=6.0,strobeDepth=60,strobing=False,locked=False)
   self.gatePhase=0.;self.linkTime=0.;self.smart=None
   laser.init(self.s);self.laserClock=0.;self.laserCut=-1
@@ -238,6 +239,7 @@ class Mixer:
   if (i==10 and not value) or (i==14 and value):
    self.endGate();self.clearAccents();self.s['derby']=False
   if i in (10,14) and value==127:return
+  previous=self.v.get(i,0)
   self.v[i]=value
   if (i==10 and not value) or (i==14 and value) or (i==15 and not value):laser.cut(self)
   if i==10:
@@ -245,6 +247,11 @@ class Mixer:
    if not value:
     self.auto.clear(255)
     self.s.update(pulse=0,division=0,pulseGlow=0)
+  # Use actual Live/Restore edges, never an unsolicited USB reconnect.
+  if (i==10 and value and not previous) or (i==14 and previous and not value):
+   self.s['derby']=self.derbyWanted and self.derbyReady()
+ def derbyReady(self):
+  return bool(self.armed and self.v[10] and not self.v[14] and not self.s['show'] and self.s['outputRoute']=='Micro' and self.s.get('usbStatus')=='Streaming')
  def tick(self,t):
   dt=max(0,t-self.last);self.last=t
   if self.s['strobing']:
@@ -336,7 +343,8 @@ class Mixer:
   if k=='derbyIndex':
    self.s['derbyIndex']=clamp(int(x),6,255);return
   if k=='derby':
-   self.s['derby']=bool(x and self.armed and v[10] and not v[14] and not s['show'] and s['outputRoute']=='Micro' and s.get('usbStatus')=='Streaming');return
+   if self.derbyReady():self.derbyWanted=bool(x)
+   self.s['derby']=bool(x and self.derbyReady());return
   if k in ('stop','black','reset','outputRoute','show'):self.s['derby']=False
   if k=='outputRoute':
    self.endGate()
@@ -834,11 +842,10 @@ class Mixer:
    if s['outputRoute']=='Micro':dim=guard.base[i]
    values=([dim,pan//256,pan%256,tilt//256,tilt%256,round(2.55*l['edge']),round(2.55*l['zoom']),0,255-r,255-blue,255-g,0,[0,16,35,54,73,91][l['gobo']]]+[0]*8+[255,0] if i<4 else [dim,r,g,blue])
    for offset,x in enumerate(values):out[base+offset]=x
-  # The fourth legacy PAR bus is an explicit Superfly accent on USB.
+  # Strip eight follows the same mix envelope as every other fixture.
   out[135]=out[136]=0
   if s['outputRoute']=='Micro':
-   # Gate the effect to phrase starts in AutoLoops. Manual FX remain independent.
-   if not s['derby'] or (s['loops'][7]>=0 and self.auto.position(self.auto.prev[7])%8>=1):
+   if not s['derby'] or not self.derbyReady():
     out[131]=0
     self.sentLevels[7]=0
    self.wall.base[7]=out[131]

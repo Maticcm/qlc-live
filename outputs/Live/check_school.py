@@ -101,17 +101,36 @@ def check():
     assert not m.s['derby']
     m.act('usbStatus','Streaming')
     m.act('derby', 1)
+    m.event(10,0,t,m.send)
+    m.event(10,255,t,m.send)
+    assert m.s['derby']
+    m.event(14,255,t,m.send)
+    assert not m.s['derby']
+    m.event(14,0,t,m.send)
+    assert m.s['derby']
+    m.act('derby',0)
+    m.event(14,255,t,m.send)
+    m.event(14,0,t,m.send)
+    assert not m.s['derby']
+    m.act('derby',1)
+    m.act('usbStatus','Lost')
+    m.act('usbStatus','Streaming')
+    assert not m.s['derby']
+    m.act('derby',1)
     assert len(BOOK) == 24
     for k, score in enumerate(BOOK):
         m.s['mask'] = 255
         m.auto.clear(255)
         m.auto.command('loop', [k, str(k)], m.beat, t)
+        active=0
         for step in range(120):
             t += .04
             frame = m.frame(t)
+            if m.s["loops"][7]==k and frame[131] and m.auto.position(m.auto.prev[7])%8>=1:active+=1
             assert all(0 <= v <= 255 for v in frame.values())
             assert not any(frame.get(c) for c in range(301, 310))
         assert k in m.s['loops'], score[0]
+        assert active, score[0]
     m.act('stop')
     assert not m.s['derby']
     m.act('bpm', 127)

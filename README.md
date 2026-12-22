@@ -2,6 +2,8 @@
 
 A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wall, 24 AutoLoops, a Behringer X-Touch surface, a ten-page Stream Deck XL profile and two timecoded workspaces. This edition runs independently of Capture.
 
+**1.5.7** · Superfly now follows strip 8 throughout all 24 AutoLoops on the Micro.
+
 **1.5.6** · [Superfly strobe options and Wookie position cues](outputs/Live/Operator%20guide.md#superfly-and-position-cues) include a slow rotation default, optional FX blackout during strobe and local cue recall.
 
 **1.5.5** · [X-Touch strobe and pulse controls](outputs/Live/X-Touch.md) add GROUP tap and hold, SCRUB + jog rate preset and live Hz adjustment.
@@ -22,7 +24,7 @@ A Windows lighting console built into QLC+ 5.3.0 with a synchronized GPU LED wal
 
 Use the QLC Live shortcut. Opening Live.qxw alone bypasses the controller. **Live** runs the desk, **Shows** starts native timecode, and **Visuals** controls the wall. QLC+ sends the logical patch on loopback Art-Net port-address 0. The school profile can select a single ready Micro at startup with the rig stopped under blackout. Switching to USB requires Stop all and Blackout. A failed Micro needs operator recovery. Streaming does not prove optical output.
 
-The [physical rig](Documentation/Physical%20DMX%20Patch.md) has four moving heads, three PARs, Superfly and a separately inhibited Wookie. Strip 8 feeds the colored derby only when explicitly enabled. The physical laser never follows preview graphics or AutoLoops. Use the school plugin built from this tree. The historical MicroV2 updater, SHOW-PC handoff, legacy DJ Lighting project and standalone show launchers predate this release. Do not install those over Live.
+The [physical rig](Documentation/Physical%20DMX%20Patch.md) has four moving heads, three PARs, Superfly and a separately inhibited Wookie. Go Live enables the colored derby on strip 8 by default. FX OFF keeps it silent across loop changes and blackout restores. The physical laser never follows preview graphics or AutoLoops. Use the school plugin built from this tree. The historical MicroV2 updater, SHOW-PC handoff, legacy DJ Lighting project and standalone show launchers predate this release. Do not install those over Live.
 
 - [Operator guide](outputs/Live/Operator%20guide.md) and [AutoLoop mappings](outputs/Live/AutoLoops.md)
 - [Wall controls](outputs/Live/Visuals.md) and [scene director](outputs/Live/director.py)

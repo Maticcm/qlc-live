@@ -127,7 +127,7 @@ Use the locked key, XL Home → End strobe, X-Touch GROUP, SAVE or CANCEL, Black
 
 ## Superfly and position cues
 
-**Rhythm → Superfly XS** starts with Slow selected. Switch FX ON to run the colored derby. Static parks it. Slow and Fast use DMX 140 and 200 on channel 144. Use FX only before changing the color independently. The [Cameo five-channel table](https://portal.adamhall.com/api/v1/customer-dlc/article/download/d6775fba-a4c9-4534-8900-8a5f5602989d) distinguishes indexing from continuous rotation.
+**Rhythm → Superfly XS** starts with Slow selected. On Micro, Go Live enables the colored derby on strip 8. All 24 AutoLoops follow its programmed level and color throughout the phrase. FX OFF survives loop changes, Stop and blackout restore within the session. After USB loss, use FX ON to re-enable the derby. Static parks it. Slow and Fast use DMX 140 and 200 on channel 144. Use FX only before changing the color independently. The [Cameo five-channel table](https://portal.adamhall.com/api/v1/customer-dlc/article/download/d6775fba-a4c9-4534-8900-8a5f5602989d) distinguishes indexing from continuous rotation.
 
 **Strobe · Sync FX** lets the white bank follow the shared strobe and gates the colored derby with it. Switch to **Strobe · FX dark** to blank both sources during a manual strobe without disturbing the motor or the saved look. Stopping strobe restores the underlying state. These choices apply to console and X-Touch gestures. The fast white lead offers 0, 25 or 50 ms for periods shorter than eight writer ticks. Start at 25 ms. The writer rounds to 25 ms ticks and a lead equal to a full period wraps to zero. At lower speeds the previously measured 25 ms lead remains fixed. Actual optics can lag.
 
