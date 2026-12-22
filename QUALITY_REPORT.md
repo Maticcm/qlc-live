@@ -1,4 +1,8 @@
-# QLC Live 1.5.4 · X-Touch update
+# QLC Live 1.5.5 · X-Touch strobe and pulse
+
+Offline MCU regression passed for SCRUB and jog preset, tempo isolation, GROUP tap and hold, release, cancellation, blackout, disconnect and pulse subdivision limits. The XL keeps its cancel-only key. These checks do not measure physical light output.
+
+## 1.5.4 · X-Touch update
 
 The eight-bank surface passed simulated MCU input and feedback tests, including remote pickup, changed bank during a held loop, jog, show handoff, wall control and reinitialization. Qt interaction tests ran offscreen. The busy-port regression uses an ephemeral loopback socket so an active production listener cannot mask the result. No physical X-Touch was connected. Motor travel, capacitive touch, LCD colors, lamp timing and actual USB reconnect need hardware acceptance. See the X-Touch mapping reference in the Live folder.
 

@@ -2,7 +2,7 @@
 
 [AutoLoops, BPM holds and live Strobe](AutoLoops.md)
 
-**GROUP**, **SAVE** and **CANCEL** stop strobe. The printed **DROP** button resets beat timing. **TOUCH** triggers the lighting drop. **CYCLE** toggles Blackout.
+**GROUP** taps or holds strobe. **SAVE** and **CANCEL** always stop it. The printed **DROP** button resets beat timing. **TOUCH** triggers the lighting drop. **CYCLE** toggles Blackout.
 
 [Launch the console](Start%20Live.cmd) · [Operator guide](Operator%20guide.md) · [Mapping source](surface.py)
 
@@ -25,18 +25,18 @@ Use the full-size nine-fader X-Touch in MC mode over USB. Use the XL for creativ
 
 
 
-### Strobe feedback and cancel
+### Strobe and jog wheel
 
-Only the on-screen footer starts manual strobe. These keys cancel it.
+Select the fixtures first. Hold **SCRUB** and turn the wheel to preset Hz without starting strobe or changing BPM. Release SCRUB to return to the tempo display. A SCRUB tap still toggles fine adjustment. On **SEND**, fader 6 controls strobe depth and fader 5 controls pulse depth.
 
 | Printed key | MIDI note | Action |
 |---|---:|---|
-| GROUP | 79 | End strobe |
+| GROUP | 79 | Tap to latch, tap again to stop. Hold at least 350 ms for momentary strobe and release to end. |
 | SAVE | 80 | End strobe |
 | CANCEL | 82 | Stop strobe. Other layers keep running. |
-| Jog wheel | CC 60 | While strobing, adjust by 0.1 Hz per step from 1 to 20 Hz. Otherwise adjust BPM by one per step. |
+| Jog wheel | CC 60 | During strobe or while SCRUB is held, adjust by 0.1 Hz per step from 1 to 20 Hz. Otherwise adjust BPM by one per step or 0.1 in fine mode. |
 
-GROUP and SAVE indicate held and locked states. Disconnect clears the gate and releases held accents.
+GROUP lights during strobe. SAVE lights when latched. The clock digits show requested Hz while adjusting or strobing. Disconnect clears the gate and releases held accents.
 
 ### Build and drop
 

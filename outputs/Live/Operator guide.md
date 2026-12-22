@@ -115,7 +115,7 @@ The engine saves edits to **last-mix.json** after a short idle period and on ord
 
 Leave strobe off at the school dance. Even an on-screen preview can trigger photosensitive viewers. See the [Epilepsy Foundation guidance](https://www.epilepsy.com/what-is-epilepsy/seizure-triggers/photosensitivity).
 
-The footer dial requests 1–20 Hz in 0.1 Hz steps. Micro rounds to whole 40 Hz writer ticks. Tap to latch, press again to cancel or hold at least 350 ms and release. Depth scales the selected dimmers. The Superfly white LEDs are fixed intensity and independent of the colored derby. The wall link defaults off on new installs. Check existing settings under Visuals → Sync.
+X-Touch GROUP mirrors the strobe button. Hold SCRUB and turn the jog wheel to preset the rate, or turn the wheel during strobe. The footer dial requests 1–20 Hz in 0.1 Hz steps. Micro rounds to whole 40 Hz writer ticks. Tap to latch, press again to cancel or hold at least 350 ms and release. Depth scales the selected dimmers. The Superfly white LEDs are fixed intensity and independent of the colored derby. The wall link defaults off on new installs. Check existing settings under Visuals → Sync.
 
 Use the locked key, XL Home → End strobe, X-Touch GROUP, SAVE or CANCEL, Blackout or Stop all to end it. The gate expires on loss of the console heartbeat.
 

@@ -113,6 +113,7 @@ class Surface(legacy.XTouch):
         self.pressed = set()
         self.overlay = {}
         self.fine = False
+        self.scrubTurn = False
         self.classic = False
         self.tempoPress = {}
         self.contact = {}
@@ -136,6 +137,7 @@ class Surface(legacy.XTouch):
         self.pressed.clear()
         self.overlay.clear()
         self.fine = False
+        self.scrubTurn = False
         self.classic = False
         self.m.endGate()
         self.m.push.set()
@@ -228,7 +230,9 @@ class Surface(legacy.XTouch):
             d = (x&63)*(-1 if x&64 else 1)
             if not d: return
             if n==60:
-                if s['strobing']: act('strobeRate',round(s['hz']+.1*d,1))
+                if 101 in self.pressed: self.scrubTurn = True
+                if s['strobing'] or 101 in self.pressed:
+                    act('strobeRate',round(s['hz']+.1*d,1))
                 else: act('bpm',s['bpm']+d*(.1 if self.fine else 1))
             elif 16<=n<24:
                 i = n-16
@@ -245,12 +249,22 @@ class Surface(legacy.XTouch):
         self.next_display = 0
         down = status==144 and x!=0
         if down:
-            if n in self.pressed and n not in (79,80,82,83,93): return
+            if n in self.pressed and n not in (80,82,83,93): return
             self.pressed.add(n)
         else:
+            if n not in self.pressed and n in (79,101): return
             self.pressed.discard(n)
             if n in self.loop_keys:
                 act('loopUp',self.loop_keys.pop(n))
+        if n==79:
+            # Use the same gesture and selection snapshot as the console footer.
+            act('smartGate',['mcu',int(down)],source='mcu')
+            self.m.push.set()
+            return
+        if n==101:
+            if down: self.scrubTurn = False
+            elif not self.scrubTurn: self.fine = not self.fine
+            return
         if n in (74,89):
             if down:self.tempoPress[n]=(time.monotonic(),int(n==74 and not s['pulse']))
             else:self.tempoPress.pop(n,None)
@@ -280,7 +294,6 @@ class Surface(legacy.XTouch):
             if not self.touched:
                 act('bank',ASSIGN.get(n,clamp(b+(1 if n==47 else -1),0,len(FADERS)-1)))
         elif n==83: act('loopStop',0)
-        elif n==101: self.fine = not self.fine
         elif n==102:
             self.classic = not self.classic
             self.overlay.clear()
@@ -319,7 +332,7 @@ class Surface(legacy.XTouch):
         elif n==69: act('aim',8)
         elif 70<=n<=73: act('look',n-62)
         elif n in (75,76): act('shorten',1 if n==75 else -1)
-        elif n in (79,80): act('strobeOff',0)
+        elif n==80: act('strobeOff',0)
         elif n==90: act('flash',[9,1])
         elif n in (84,85): act('show',61 if n==84 else 161)
         elif 96<=n<=99: act('nudge',[[0,1],[0,-1],[-1,0],[1,0]][n-96])
@@ -384,7 +397,7 @@ class Surface(legacy.XTouch):
 
         # MCU timecode LEDs run right-to-left. Bank, clock (or strobe Hz), global rate.
         rate = ('0.25','0.50','1.00','2.00','4.00','8.00')[s['rate']]
-        value = s['hz'] if s['strobing'] else s['bpm']
+        value = s['hz'] if s['strobing'] or 101 in self.pressed else s['bpm']
         digits = f'{b+1:02d} {value:5.1f}  {rate}'
         encoded = []
         for c in digits:
@@ -395,12 +408,12 @@ class Surface(legacy.XTouch):
                  62:s['mask']==85,63:s['mask']==170,65:s['side']=='b',67:matches(s,'motion',9),
                  68:matches(s,'beat',9),69:matches(s,'aim',8),74:bool(s['pulse']),
                  75:s['division']>0,76:s['division']<0,77:10 in s['held'],78:bool(s['pulse']),
-                 79:self.m.heldGate,80:s['locked'],81:s['previous'],84:s['show']==61,
+                 79:s['strobing'],80:s['locked'],81:s['previous'],84:s['show']==61,
                  85:s['show']==161,86:s['black'],89:s['count']%1<.22,90:9 in s['held'],
                  93:not s['live'] and not s['show'],94:s['live'],95:8 in s['held']}
         lamps.update({32+j:s['mask']==sum(1<<i for i in masks[j]) for j in range(8)})
         lamps.update({64:False,66:any(s['lanes'][i]['blend']>=2 for i in self.m.selected()),
-                      82:s['strobing'],83:any(x>=0 for x in s['loops']+s['queued']),101:self.fine})
+                      82:s['strobing'],83:any(x>=0 for x in s['loops']+s['queued']),101:self.fine or 101 in self.pressed})
         for note, bank in ASSIGN.items(): lamps[note]=bank==b
         for note in (87,88,91,92,96,97,98,99,100): lamps[note]=note in self.pressed
         for note in range(70,74): lamps[note]=s['look']==note-62

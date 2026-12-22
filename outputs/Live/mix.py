@@ -305,7 +305,7 @@ class Mixer:
    self.s['usbStatus']=str(x)[:40]
    if self.s['outputRoute']=='Micro' and x!='Streaming':self.s['derby']=False;self.endGate()
    return
-  if k=='smartGate' and (not isinstance(x,list) or len(x)!=2 or x[0]!='ui'):return
+  if k=='smartGate' and (not isinstance(x,list) or len(x)!=2 or x[0]!=('mcu' if source=='mcu' else 'ui')):return
   if k=='wall':
    if not pair(x):return
    self.wall.change(*x,self.beat,self.s['bpm'])

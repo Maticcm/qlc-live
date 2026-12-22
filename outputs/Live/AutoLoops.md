@@ -6,7 +6,7 @@
 
 Launch Now, Beat or Bar. Each new launch starts its own phrase on the common clock. A rate change before a queued start does not move that boundary. Existing groups retain their running positions. Loop Rate is independent of the global multiplier.
 
-**Strobe** starts only in the console footer. Tap to latch or hold for 350 ms and release. XL Home row 2 key 6 ends it. GROUP, SAVE and CANCEL on X-Touch also end it. The wall link is independent.
+**Strobe** starts from the console footer or X-Touch GROUP. Hold SCRUB and turn the jog wheel to preset Hz. Tap to latch or hold for 350 ms and release. XL Home row 2 key 6 ends it. GROUP, SAVE and CANCEL on X-Touch also end it. The wall link is independent.
 
 **Tempo** follows the native QLC+ BPM by default. A manual BPM change or a second valid tap overrides it. Hold Tap BPM, BPM −/+, Follow QLC+ or Tap pulse for 600 ms to return to QLC+ tempo. A newly started roll ends on that hold. The XL uses the same gesture. X-Touch uses CLICK or READ/OFF. Follow matches speed. Use Resync on the downbeat to reset phase and restart the AutoLoop phrase. This cancels pending launches and temporary holds.
 

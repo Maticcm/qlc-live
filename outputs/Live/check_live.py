@@ -286,6 +286,39 @@ async def midi(m):
         await unit.input([144,n,0]);feedback()
         assert unit.sent['b',n][2]==0
     await press(90);assert 9 in m.state()['held']
+    # SCRUB+jog presets the rate without touching Follow, starting a gate or toggling fine.
+    m.linkTime=mix.time.perf_counter()
+    before=m.s['bpm'],m.s['follow']
+    m.act('strobeRate',6)
+    await unit.input([144,101,127]);await unit.input([176,60,3])
+    await unit.input([144,101,0])
+    assert not unit.fine and not m.s['strobing'] and m.s['hz']==6.3
+    assert (m.s['bpm'],m.s['follow'])==before
+    m.act('smartGate',['mcu',1])
+    assert not m.s['strobing']
+    await unit.input([144,79,127]);await unit.input([144,79,127])
+    assert m.heldGate and m.gateMask==m.s['mask']
+    await unit.input([128,79,0]);feedback()
+    assert m.s['locked'] and unit.sent['b',79][2]==unit.sent['b',80][2]==127
+    await unit.input([176,60,65]);assert m.s['hz']==6.2 and m.s['bpm']==before[0]
+    await press(79);assert not m.s['strobing']
+    await unit.input([144,79,127])
+    assert m.smart[0]=='mcu'
+    m.smart=('mcu',m.smart[1]-.4)
+    await unit.input([144,79,0]);assert not m.s['strobing']
+    for n in (80,82):
+        await unit.input([144,79,127]);await press(n);await unit.input([144,79,0])
+        assert not m.s['strobing']
+    await press(79);unit.disconnect();assert not m.s['strobing']
+    await press(86);await press(79);assert not m.s['strobing']
+    await press(86)
+    await press(74);assert m.s['pulse']==m.s['mask']
+    for _ in range(5):await press(75)
+    assert m.s['division']==3
+    for _ in range(7):await press(76)
+    assert m.s['division']==-2
+    await press(78);assert not m.s['pulse'] and m.s['division']==0
+    print('MCU strobe preset, latch, hold, cancel, blackout, disconnect and pulse buttons passed')
     for n in (79,80,82):
         m.s.update(strobing=True,locked=True)
         await press(n)
